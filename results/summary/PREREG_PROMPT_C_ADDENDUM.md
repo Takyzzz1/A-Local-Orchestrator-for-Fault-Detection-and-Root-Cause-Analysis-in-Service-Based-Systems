@@ -1,0 +1,3 @@
+# Bổ sung Prompt C · Phủ của OOF dùng đóng băng ngưỡng
+
+Xác minh hợp fit của 14 fold đã khóa chỉ cung cấp logit hiệu chỉnh OOF cho 724 trong số 735 ca dev. Không có logit OOF hiệu chỉnh đã đăng ký cho 11 ca còn lại. Dùng đúng 724 ca có khóa OOF để fit temperature và chọn ngưỡng đóng băng. Với GNN-P, số ca có nhãn đủ chấm còn chịu mask đã khóa. Không điền logit in-sample, không thay split hay tái chạy 126 lượt hiệu chỉnh. Refit các mô hình cơ sở và trọng số P1 vẫn dùng đủ 735 ca dev, với GroupKFold(2) riêng tạo logit OOF cho học trọng số. Ghi số ca hiệu chỉnh thực tế và số ca bị thiếu trong FREEZE.json. Resolver giữ hợp đồng đánh giá leave-one-system-out đã đăng ký.

@@ -167,7 +167,7 @@ function cover(sub) {
   const titleVi = '(Bộ điều phối cục bộ cho phát hiện lỗi và phân tích nguyên nhân gốc trong hệ thống dựa trên dịch vụ)';
   const k = [
     c('BỘ GIÁO DỤC VÀ ĐÀO TẠO', { bold: true, size: 28 }),
-    c('[TÊN TRƯỜNG ĐẠI HỌC]', { bold: true, size: 28, after: 1400 }),
+    c('TRƯỜNG ĐẠI HỌC ........................................', { bold: true, size: 28, after: 1400 }),
     c('TRƯƠNG ANH KỲ', { bold: true, size: 28, after: 1400 }),
     c(title, { bold: true, size: 30, after: 200 }),
     c(titleVi, { italics: true, size: 26, after: 1100 }),
@@ -175,7 +175,7 @@ function cover(sub) {
     c('ĐỊNH HƯỚNG ỨNG DỤNG', { bold: true, size: 26, after: sub ? 300 : 2600 }),
   ];
   if (sub) k.push(
-    c('Ngành: [TÊN NGÀNH]', { size: 26 }), c('Mã số: [MÃ SỐ NGÀNH]', { size: 26, after: 600 }),
+    c('Ngành: ........................................', { size: 26 }), c('Mã số: ........................................', { size: 26, after: 600 }),
     c('NGƯỜI HƯỚNG DẪN KHOA HỌC', { bold: true, size: 26 }), c('TS. TRẦN THANH TRÚC', { bold: true, size: 26, after: 1500 }));
   k.push(c('ĐÀ NẴNG – 2026', { bold: true, size: 26 }));
   return k;

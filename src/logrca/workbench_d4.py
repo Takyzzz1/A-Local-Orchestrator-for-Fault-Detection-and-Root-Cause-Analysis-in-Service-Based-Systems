@@ -15,7 +15,7 @@ RUN = FREEZE.parent
 FUSION = ROOT/'experiments/logrca-fusion-dense-20261209'
 BASE = ROOT/'experiments/logrca-base-dense-20261209'
 FIXTURES = ROOT/'web/logrca-v3/prompt-d-fixtures'
-SPLITS = ROOT/'runs/rcaeval-v2/gnn12-phaseA/SPLITS.json'
+SPLITS = ROOT/'data/rcaeval-dev/SPLITS.json'
 MODELS = ('P1', 'P3', 'P0', 'G2')
 
 

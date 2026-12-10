@@ -1,9 +1,0 @@
-{
-  "locked_at": "2026-12-05T12:06:13.027551+07:00",
-  "a4_sha256": "82d258d7399f49db490dd52509d77f28e88e3856a750ee5c969aa55f5683128d",
-  "evaluator_sha256": "3876fdf97db99cbc4013b27197d470c682c2f2dff194c2ff95b94801a9e7b859",
-  "invalid_round1_dev_sha256": "dd8b31d6586ed96f438cd1700485f8704972b0eaa49a19850bdbb6d5d4d5cc10",
-  "reason": "A4 dev R1 P3 used distinct learned fault outputs for fixed normal/fault slots, permitting phase-position leakage. No holdout opened.",
-  "single_change": "P3 forward the concatenated task logits one phase at a time through one shared meta model and one shared fault output; no phase slot input. Root and impact are supervised on symptom rows as before.",
-  "unchanged": "A4 split, candidate features, labels, base GATv2, folds, seeds, iterations, chain threshold and T3"
-}

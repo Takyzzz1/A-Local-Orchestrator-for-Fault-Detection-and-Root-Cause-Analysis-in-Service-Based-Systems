@@ -46,8 +46,6 @@ Bảng 1.1 trình bày vị trí và khoảng trống nghiên cứu.
 | Chia dữ liệu ngẫu nhiên hoặc theo khóa | Rò rỉ họ kịch bản làm điểm cao giả tạo | Giữ riêng theo họ, khoảng tin cậy ghép cặp, tiêu chí ghi trước |
 | Mô hình luôn trả lời | Nguy hiểm khi thiếu dữ liệu | `abstain`, `degraded`, `missing_telemetry` là đầu ra chính thức |
 | GNN nông, random walk ngắn | Không khai thác được cấu trúc sâu | Random walk đủ sâu theo đường kính, encoder toàn mạng |
-| Các mạng huấn luyện rời rạc | Không tận dụng tín hiệu giữa các nhiệm vụ | So sánh có kiểm soát P0, P1, P2, P3 |
-| Ít công bố kết quả âm | Khó biết cái gì không hiệu quả | Báo cáo đầy đủ các đối chứng và kết quả âm |
 
 **Đọc bảng:** Các hướng trước giải quyết từng lát cắt của sự cố. Khoảng trống của đề án nằm ở việc nối bằng chứng, xếp hạng và từ chối trong cùng một quy trình.
 
