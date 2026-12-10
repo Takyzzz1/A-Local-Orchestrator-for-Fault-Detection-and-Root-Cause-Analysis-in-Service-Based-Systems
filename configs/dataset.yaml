@@ -1,0 +1,23 @@
+schema_version: logrca-unified-v1
+source:
+  id: RCAEval-RE1-SS
+  uri: https://huggingface.co/datasets/phamquiluan/RCAEval
+  revision: 8b6c06a7a15bcecdbf70b611a13b789c5925dc17
+  license: MIT
+  suite: RE1-SS
+  modalities:
+    - metrics
+  excluded_modalities:
+    - logs
+    - traces
+split:
+  seed: 1305
+  source_table: data/raw/rcaeval-re1-ss/development-splits.parquet
+  allowed:
+    - train
+    - validation
+  test_access: disabled
+identity:
+  service_label_rule: metric column prefix documented as service in the pinned source README
+  representation: source_metric_subject
+  runtime_identity_resolution: unresolved

@@ -1,0 +1,15 @@
+[
+  {
+    "console": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+    "url": "http://127.0.0.1:8816/api/health",
+    "status": 200,
+    "bytes": 1768
+  },
+  {
+    "url": "http://127.0.0.1:8816/api/v3/workbench/sample?model=P1&edge=normal",
+    "status": 200,
+    "bytes": 27953
+  }
+]

@@ -1,0 +1,132 @@
+# CHƯƠNG 2. PHÂN TÍCH THỰC TRẠNG VÀ BÀI TOÁN
+
+Chương này trả lời câu hỏi: hệ thống ở giai đoạn trước đang làm được gì, chưa làm được gì, và vì sao. Từ đó xác định những yêu cầu mà giải pháp ở Chương 3 phải đáp ứng.
+
+## 2.1. Khó khăn của người vận hành khi xử lý sự cố
+
+Qua phân tích các tình huống sự cố điển hình trong hệ thống dựa trên dịch vụ, đề án ghi nhận năm khó khăn chính:
+
+- **Cảnh báo dồn dập.** Một lỗi ở dịch vụ phía sau làm các dịch vụ gọi tới nó thử lại (retry), sinh ra cảnh báo ở hàng đợi, gateway và nhiều dịch vụ khác. Người trực bị "ngập" trong cảnh báo và dễ bỏ sót dấu hiệu xuất hiện sớm nhất.
+- **Định danh không thống nhất.** Tên một bản chạy (instance) của dịch vụ có thể được dùng lại sau mỗi lần triển khai. Nếu chỉ nối dữ liệu theo tên, trạng thái của bản cũ có thể bị gán nhầm cho bản mới. Cần dùng mã định danh ổn định (UID) và thời điểm có bằng chứng.
+- **Thiếu dữ liệu quan sát.** Một kênh đo bị trống có thể do hệ thống bình thường hoặc do đã mất kết nối. Nếu điền số 0 cho kênh trống, mô hình không phân biệt được hai trường hợp này.
+- **Mô hình tự tin sai khi gặp tình huống mới.** Mô hình có thể đạt điểm cao vì nhận ra mẫu quen thuộc của bộ sinh dữ liệu, nhưng thất bại khi gặp một kiểu sự cố chưa từng thấy.
+- **Chẩn đoán khác với quyền thay đổi.** Biết một dịch vụ đang lỗi chưa đủ để được phép sửa cấu hình. Người phê duyệt cần biết phạm vi ảnh hưởng, căn cứ của gợi ý và phần nào còn thiếu.
+
+## 2.2. Phát biểu bài toán
+
+**Đầu vào** là một ảnh chụp có cấu trúc (JSON snapshot) của hệ thống tại thời điểm cắt t_c, gồm: danh sách thực thể có định danh, các quan hệ có kiểu và thời điểm xuất hiện, các cửa sổ telemetry (metric theo thời gian) kèm chỉ báo có/không có quan sát, và các khối probe, context tùy chọn.
+
+**Đầu ra** là một chuỗi kết quả theo từng công cụ, mỗi kết quả gắn với phần dữ liệu đã làm căn cứ và một trạng thái rõ ràng.
+
+
+Bảng 2.1 trình bày các công cụ trong hệ thống và câu hỏi mỗi công cụ trả lời.
+
+@T Bảng 2.1. Các công cụ trong hệ thống và câu hỏi mỗi công cụ trả lời
+
+| Công cụ | Câu hỏi | Mô hình | Đầu ra |
+|---|---|---|---|
+| Resolver | Thực thể thuộc loại nào, theo trường nguồn đáng tin? | Luật tất định | Loại thực thể hoặc abstain |
+| T0 | Thực thể thuộc loại/vai trò nào, theo telemetry và cấu trúc? | GATv2 | Xác suất theo lớp, đã hiệu chỉnh |
+| T1 | Có lỗi không, ở đâu? | GRU trên 3 cửa sổ / GATv2 | Điểm lỗi và ngưỡng theo tỷ lệ báo động giả |
+| T2 | Thành phần nào là ứng viên gốc? | GATv2 + hàm mất mát theo danh sách | Danh sách ứng viên xếp hạng |
+| TP | Lỗi lan đến đâu? | Baseline lan truyền và GATv2 | Tập thành phần bị ảnh hưởng |
+| T3 | Diễn giải thế nào? | JSON đề xuất | Diễn đạt theo mẫu hoặc Qwen local |
+| T4 | Nên kiểm tra gì? | Gốc, bằng chứng và họ lỗi | Hướng điều tra, bước xác nhận, đề xuất theo playbook |
+| Advisor | Người vận hành nên kiểm tra gì tiếp? | Luật + truy xuất tài liệu | Gợi ý gắn bằng chứng, cần người xác nhận |
+
+**Đọc bảng:** Gốc là câu hỏi về thứ hạng, còn ảnh hưởng là câu hỏi theo dịch vụ và horizon. Phân biệt hai đầu ra giúp tránh dùng một thước đo cho hai việc.
+
+
+
+Bảng 2.2 trình bày các trạng thái đầu ra của công cụ.
+
+@T Bảng 2.2. Các trạng thái đầu ra của công cụ
+
+| Trạng thái | Ý nghĩa | Ví dụ |
+|---|---|---|
+| `ok` | Công cụ chạy trên đầu vào tương thích | T2 trả danh sách ứng viên |
+| `abstain` | Không đủ bằng chứng, trả lời cũng không hơn đoán | Resolver không tìm được nguồn định danh |
+| `degraded` | Dùng nhánh dự phòng (luật, baseline) thay cho mô hình học | Thiếu khối probe nên dùng luật |
+| `missing_telemetry` | Thực thể không có dữ liệu đo dùng được | Không bao giờ hiển thị là "khỏe" |
+
+**Đọc bảng:** Từ chối do thiếu tin cậy và suy giảm do thiếu đầu vào có cách xử lý khác nhau. Cả hai cần lý do mà người vận hành có thể kiểm tra.
+
+
+@NOTE hệ thống được thiết kế để biết nói "tôi không chắc". Khi thiếu dữ liệu, nó báo rõ thiếu gì thay vì đoán bừa. Với người vận hành, một câu "chưa đủ bằng chứng" an toàn hơn nhiều so với một câu trả lời tự tin nhưng sai.
+
+## 2.3. Dữ liệu sử dụng
+
+### 2.3.1. Bộ benchmark công khai RCAEval v2
+
+RCAEval v2 [20] có ba hệ thống mẫu: Online Boutique (OB), Sock Shop (SS) và Train Ticket (TT). Danh mục development gồm 375 ca RE1, 270 ca RE2 và 90 ca RE3. Nhãn dịch vụ gốc lấy từ thông tin tiêm lỗi. Mức độ sẵn có của metric, log và trace khác nhau theo từng tập con.
+
+### 2.3.2. Giới hạn của RCAEval và vai trò của dữ liệu tự thu
+
+RCAEval cho nhóm một benchmark công khai để so sánh phát hiện lỗi (T1) và xếp hạng nguyên nhân gốc (T2) trên cùng nguồn dữ liệu. Kết quả sản phẩm trong đề án lấy từ kiểm định chéo trên RCAEval. Khi mở rộng sang nhận diện loại thực thể, đo ảnh hưởng và kiểm tra độ ổn định, nhóm cần những đơn vị quan sát mà benchmark này chưa cung cấp đầy đủ. Bảng 2.3 giải thích vì sao nhóm dùng thêm COHORT-26 và Corpus B.
+
+@T Bảng 2.3. Vai trò và giới hạn của dữ liệu tự thu
+
+| Khoảng trống trong phạm vi sử dụng RCAEval | Dữ liệu bổ sung và mục đích | Giới hạn còn lại |
+| Hợp đồng dữ liệu không có lịch sử loại thực thể như Deployment, Pod và Certificate đã phân giải | Corpus A (COHORT-26) bổ sung lịch sử để nghiên cứu phân loại thực thể ở giai đoạn đầu của T0 | Cạnh do bộ sinh sandbox tạo. Mức tăng trên dữ liệu này chưa được kiểm chứng trên dữ liệu thật |
+| TP cần nhãn ảnh hưởng sau thời điểm cắt để đánh giá dự báo | Corpus B bổ sung kết quả ảnh hưởng từ các lần chạy kịch bản có kiểm soát | Phép đo trong sandbox phụ thuộc kịch bản và cách quan sát. Nhãn suy từ telemetry của RCAEval cũng cần kiểm chứng độc lập |
+| DKG của OB và TT có trung vị 0 cạnh trong các ca được kiểm kê | Corpus B cung cấp đồ thị để thử phương pháp khi có quan hệ phụ thuộc | Quan hệ khai báo chưa bảo đảm có lưu lượng qua cạnh tại thời điểm sự cố |
+| Nhãn gốc RCAEval gắn với mục tiêu được tiêm lỗi. Kiểm định giữ riêng hệ thống chỉ có ba lượt | Corpus B bổ sung kịch bản do dự án thiết kế. Giữ riêng theo họ để đo độ ổn định | Các họ kịch bản không bổ sung hệ thống RCAEval. Tập chấm Corpus B đã mở trước đây chỉ là tham chiếu lịch sử |
+
+**Đọc bảng:** COHORT-26 giúp khảo sát *loại thực thể*, chẳng hạn Pod hoặc Deployment. T0 trong sản phẩm trả lời một câu hỏi khác: dịch vụ đảm nhận vai trò gì. Vì vậy, kết quả trên lịch sử thực thể giúp hiểu giới hạn của đầu vào, còn chất lượng bộ phân giải vai trò phải được chấm theo nhãn dịch vụ.
+
+Corpus B có 168 ca development, chia thành năm lượt giữ riêng theo họ kịch bản. Đề án dùng kết quả này để đo mức dao động khi đổi seed. Chẳng hạn, SD Hit@1 qua các seed của P1 ở T2 là 0,0751. Số đo chỉ mô tả độ ổn định trong sandbox. Bảng sản phẩm tiếp tục dùng RCAEval và giữ các kết quả âm, kể cả khi một biến thể có điểm cao hơn trên Corpus B.
+
+@NOTE RCAEval giống một bộ đề thi chuẩn để so điểm với người khác. Một số dạng bài của đề án, như theo dõi lịch sử thực thể, cần thêm đề luyện. Kết quả đề luyện giúp phát hiện chỗ yếu, còn bảng điểm chính vẫn lấy từ bộ đề chuẩn.
+
+## 2.4. Những thử nghiệm đã định hình giải pháp
+
+Mạng cũ chưa tận dụng tốt tín hiệu gần gốc. Đề án đo khoảng cách gốc–dịch vụ bị ảnh hưởng trước khi tăng số lớp. Phân vị dùng thiết kế cho K∗ = 2 bước, trong khi walk cũ thường dừng chưa tới một bước. Nhóm làm lại walk hai chiều và khởi động lại, sau đó đưa PPR theo ứng viên và RWPE vào đặc trưng.
+
+Tiếp theo, đề án đặt GATv2 FULL cạnh MLP dùng cùng bộ đặc trưng để hỏi phần truyền tin còn giúp được bao nhiêu. Kết quả của GATv2 FULL trên tìm gốc tốt hơn GATv2 cũ, song các thử nghiệm bỏ cạnh và xáo cạnh khiến kết luận về truyền tin phải thận trọng. Các kết quả này được trình bày ở Chương 4.
+
+Theo định hướng của người hướng dẫn, đề án tách huấn luyện độc lập, cộng logit, huấn luyện chung và kết hợp muộn. Huấn luyện chung dừng ở kiểm tra điều kiện đầu vào vì các nhiệm vụ có đơn vị và thời điểm dự đoán khác nhau. Kết hợp có cổng cũng được thử và giữ ở vai trò đối chứng. Cuối cùng, đề án hiệu chỉnh mức tin cậy để ứng dụng có thể từ chối ca khó.
+
+Kiểm toán định danh cho thấy danh mục đánh giá riêng ban đầu trùng 735/735 ca với tập refit. Nhóm bỏ bước mở danh mục và diễn giải toàn bộ RCAEval theo kiểm định chéo trên development. Tham chiếu Corpus B thuộc lịch sử sandbox và không chứng minh khả năng khái quát độc lập trên RCAEval.
+
+## 2.5. Phân tích nguyên nhân hạn chế
+
+Nút thắt chính nằm ở dữ liệu: cạnh gọi còn thiếu ở nhiều ca, nhãn ảnh hưởng cần kiểm chứng độc lập và phạm vi hệ thống còn hẹp. Các thay đổi kiến trúc dưới đây cải thiện cách dùng bằng chứng sẵn có trong những giới hạn đó.
+
+Kiểm tra mã cho thấy walk thường dừng ở nút cụt và cửa sổ ngữ cảnh ngắn. Lưới PPR cũ thường chọn biên có số bước kỳ vọng thấp, nên chưa khảo sát được khoảng phù hợp. Token chỉ dùng bậc của nút cũng không phân biệt được nơi bình thường với nơi có telemetry bất thường.
+
+Bảng 2.4 trình bày từ hạn chế đến hướng giải quyết.
+
+@T Bảng 2.4. Từ hạn chế đến hướng giải quyết
+
+| Hạn chế quan sát được | Nguyên nhân | Hướng giải quyết (Chương 3) |
+|---|---|---|
+| Walk thực tế 1–3 bước | Dừng ở nút cụt, cửa sổ ±3, α nhỏ | Thêm cạnh ngược, khởi động lại thay vì dừng, cửa sổ và độ dài theo đường kính đồ thị |
+| Walk không giúp tìm gốc | Token chỉ có bậc, không có telemetry | Token gồm bậc và mức bất thường (z-score) trước thời điểm cắt |
+| Tăng số lớp không giúp | Làm trơn quá mức | Jumping Knowledge, nút ảo, đặc trưng RWPE thay cho chồng nhiều lớp |
+| GATv2 thua RF và max_z | Mỗi mạng học riêng, không tận dụng mốc mạnh | P1: cộng logit các nguồn phù hợp trong cùng nhiệm vụ |
+| P3 bỏ cạnh còn tốt hơn có cạnh | Cần đối chứng xem mạng kết hợp dựa vào nguồn nào | P3 có thêm biến thể kết hợp bằng GATv2 và bắt buộc đối chứng xáo/bỏ cạnh |
+| Chưa biết đồ thị cần sâu bao nhiêu | Chưa đo | Bước 0: đo đường kính và khoảng cách gốc–nạn nhân |
+
+**Đọc bảng:** Những thay đổi ở Chương 3 xuất phát từ điểm yếu đã quan sát. Mỗi lần bỏ riêng một thành phần giúp kiểm tra giả thuyết tương ứng.
+
+
+## 2.6. Yêu cầu đối với giải pháp
+
+**Yêu cầu chức năng:**
+
+- Nhận JSON snapshot, kiểm tra cú pháp, định danh và loại bỏ bằng chứng xuất hiện sau thời điểm cắt.
+- Dựng đồ thị tri thức động, chạy lần lượt các công cụ T0, T1, T2, TP và Advisor.
+- Dùng phương pháp kết hợp được chọn theo quy tắc đã đăng ký cho từng nhiệm vụ, và cho phép chuyển sang phương pháp so sánh (P3 Late Fusion mạng Dense) để đối chiếu.
+- Hiển thị đồ thị 2D/3D, danh sách ứng viên gốc, phạm vi ảnh hưởng, bằng chứng và trạng thái từng tầng.
+- Giải thích kết quả: đường lan truyền từ gốc tới nút bị ảnh hưởng, trọng số đóng góp của từng mô hình trong P1.
+
+**Yêu cầu phi chức năng:**
+
+- Chạy hoàn toàn cục bộ, không gửi dữ liệu vận hành ra ngoài.
+- Chỉ đọc: không có nút thực thi thay đổi trên cluster; mọi gợi ý cần con người xác nhận.
+- Kiểm chứng được: mọi checkpoint và kết quả có mã băm SHA-256.
+- An toàn khi lỗi: thiếu checkpoint hoặc đầu vào không tương thích phải trả `abstain` hoặc `degraded`, không được dừng chương trình.
+
+## 2.7. Tiểu kết Chương 2
+
+Chương 2 cho thấy hệ thống giai đoạn trước đã có pipeline hoàn chỉnh với hợp đồng dữ liệu và trạng thái rõ ràng, nhưng các mô hình đồ thị chưa thể hiện giá trị vượt trội so với mốc đơn giản. Nguyên nhân chính không nằm ở việc thiếu lớp mạng mà ở chỗ random walk thực tế quá ngắn, không mang tín hiệu lỗi, và các mạng được huấn luyện rời rạc. Chương 3 trình bày giải pháp nhắm thẳng vào các nguyên nhân này.

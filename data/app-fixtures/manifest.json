@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "fixture_file": "data/app-fixtures/a4_incidents.jsonl",
+  "fixture_sha256": "038a67ea3af1c8f28bbe27a4ea93b40b4709c4b54dd8e9c0378b0c05ad970ebc",
+  "a4_policy_sha256": "82d258d7399f49db490dd52509d77f28e88e3856a750ee5c969aa55f5683128d",
+  "checkpoint_sha256": "46f070f14a76f6d53a7c0f1563571500b1edf4db130c68f4bd46365b580be95d",
+  "counts": {
+    "in_sample": 168,
+    "out_of_sample_t3_evaluated": 138,
+    "v4": 216,
+    "v5": 90
+  },
+  "t3_completed_at": "2026-12-05T14:32:59.920681+07:00",
+  "t3_holdout_metrics_sha256": {
+    "v4": "7b1064a7cdb668a3478b55e32f1a6d23fd90a8add39a26aedda7902e5111fd02",
+    "v5": "2f9b65374b7b3e6dadd7d4c073a29850305f317cef2267872bdb1438b2aab7f8"
+  },
+  "unopened_holdout_included": false,
+  "ground_truth_labels_in_fixture_inputs": false
+}

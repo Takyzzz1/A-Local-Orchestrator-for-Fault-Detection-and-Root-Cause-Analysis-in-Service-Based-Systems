@@ -1,0 +1,38 @@
+# TÀI LIỆU THAM KHẢO
+
+@REF [1] S. Brody, U. Alon, E. Yahav (2022), "How attentive are graph attention networks?", *International Conference on Learning Representations (ICLR)*.
+@REF [2] P. Veličković, G. Cucurull, A. Casanova, A. Romero, P. Liò, Y. Bengio (2018), "Graph attention networks", *ICLR*.
+@REF [3] W. Hamilton, Z. Ying, J. Leskovec (2017), "Inductive representation learning on large graphs", *Advances in Neural Information Processing Systems (NeurIPS)*.
+@REF [4] K. Xu, W. Hu, J. Leskovec, S. Jegelka (2019), "How powerful are graph neural networks?", *ICLR*.
+@REF [5] G. Corso, L. Cavalleri, D. Beaini, P. Liò, P. Veličković (2020), "Principal neighbourhood aggregation for graph nets", *NeurIPS*.
+@REF [6] A. Grover, J. Leskovec (2016), "node2vec: Scalable feature learning for networks", *ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)*.
+@REF [7] B. Perozzi, R. Al-Rfou, S. Skiena (2014), "DeepWalk: Online learning of social representations", *KDD*.
+@REF [8] L. Page, S. Brin, R. Motwani, T. Winograd (1999), "The PageRank citation ranking: Bringing order to the web", Technical Report, Stanford InfoLab.
+@REF [9] J. Gasteiger (Klicpera), A. Bojchevski, S. Günnemann (2019), "Predict then propagate: Graph neural networks meet personalized PageRank", *ICLR*.
+@REF [10] V. P. Dwivedi, A. T. Luu, T. Laurent, Y. Bengio, X. Bresson (2022), "Graph neural networks with learnable structural and positional representations", *ICLR*.
+@REF [11] K. Xu, C. Li, Y. Tian, T. Sonobe, K. Kawarabayashi, S. Jegelka (2018), "Representation learning on graphs with jumping knowledge networks", *International Conference on Machine Learning (ICML)*.
+@REF [12] J. Gilmer, S. S. Schoenholz, P. F. Riley, O. Vinyals, G. E. Dahl (2017), "Neural message passing for quantum chemistry", *ICML*.
+@REF [13] L. Rampášek, M. Galkin, V. P. Dwivedi, A. T. Luu, G. Wolf, D. Beaini (2022), "Recipe for a general, powerful, scalable graph transformer", *NeurIPS*.
+@REF [14] Q. Li, Z. Han, X.-M. Wu (2018), "Deeper insights into graph convolutional networks for semi-supervised learning", *AAAI Conference on Artificial Intelligence*.
+@REF [15] U. Alon, E. Yahav (2021), "On the bottleneck of graph neural networks and its practical implications", *ICLR*.
+@REF [16] A. Kendall, Y. Gal, R. Cipolla (2018), "Multi-task learning using uncertainty to weigh losses for scene geometry and semantics", *IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*.
+@REF [17] Z. Chen, V. Badrinarayanan, C.-Y. Lee, A. Rabinovich (2018), "GradNorm: Gradient normalization for adaptive loss balancing in deep multitask networks", *ICML*.
+@REF [18] D. H. Wolpert (1992), "Stacked generalization", *Neural Networks*, 5(2), 241–259.
+@REF [19] C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger (2017), "On calibration of modern neural networks", *ICML*.
+@REF [20] L. Pham và cộng sự (2025), "RCAEval: A benchmark for root cause analysis of microservice systems with telemetry data", arXiv:2412.17015; dữ liệu: doi:10.5281/zenodo.14590730.
+@REF [21] L. Zheng và cộng sự (2024), "LEMMA-RCA: A large multi-modal multi-domain dataset for root cause analysis", arXiv:2406.05375.
+@REF [22] X. Zhou, X. Peng, T. Xie, J. Sun, C. Ji, W. Li, D. Ding (2018), "Fault analysis and debugging of microservice systems: Industrial survey, benchmark system, and empirical study", *IEEE Transactions on Software Engineering*.
+@REF [23] P. He, J. Zhu, Z. Zheng, M. R. Lyu (2017), "Drain: An online log parsing approach with fixed depth tree", *IEEE International Conference on Web Services (ICWS)*.
+@REF [24] M. Du, F. Li, G. Zheng, V. Srikumar (2017), "DeepLog: Anomaly detection and diagnosis from system logs through deep learning", *ACM Conference on Computer and Communications Security (CCS)*.
+@REF [25] H. Guo, S. Yuan, X. Wu (2021), "LogBERT: Log anomaly detection via BERT", *International Joint Conference on Neural Networks (IJCNN)*.
+@REF [26] S. Sagawa, P. W. Koh, T. B. Hashimoto, P. Liang (2020), "Distributionally robust neural networks", *ICLR*.
+@REF [27] Y. Ganin và cộng sự (2016), "Domain-adversarial training of neural networks", *Journal of Machine Learning Research*, 17.
+@REF [28] A. K. Menon và cộng sự (2021), "Long-tail learning via logit adjustment", *ICLR*.
+@REF [29] C. J. Clopper, E. S. Pearson (1934), "The use of confidence or fiducial limits illustrated in the case of the binomial", *Biometrika*, 26(4), 404–413.
+@REF [30] B. Efron, R. J. Tibshirani (1993), *An Introduction to the Bootstrap*, Chapman & Hall.
+@REF [31] Bộ Giáo dục và Đào tạo (2021), Thông tư 23/2021/TT-BGDĐT ban hành Quy chế tuyển sinh và đào tạo trình độ thạc sĩ.
+@REF [32] L. Wu, J. Tordsson, E. Elmroth, O. Kao (2020), "MicroRCA: Root cause localization of performance issues in microservices", *IEEE/IFIP Network Operations and Management Symposium (NOMS)*.
+@REF [33] The Kubernetes Authors, *Kubernetes Documentation*, https://kubernetes.io/docs/.
+@REF [34] M. Fey, J. E. Lenssen (2019), "Fast graph representation learning with PyTorch Geometric", *ICLR Workshop on Representation Learning on Graphs and Manifolds*.
+@REF [35] L. Breiman (2001), "Random forests", *Machine Learning*, 45(1), 5–32.
+@REF [36] K. Cho và cộng sự (2014), "Learning phrase representations using RNN encoder–decoder for statistical machine translation", *EMNLP*.

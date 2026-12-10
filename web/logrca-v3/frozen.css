@@ -1,0 +1,34 @@
+﻿:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101923;color:#edf1f5;font-size:16px}
+body{margin:0} main{max-width:1120px;margin:auto;padding:28px 22px 48px}
+header,.controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #344758} header p,footer,.muted,#status{color:#acbdcb} a{color:#7be3bc}
+h1{font-size:clamp(1.75rem,4vw,2.6rem);margin:24px 0} h2{font-size:1.12rem;margin:0 0 12px}
+.controls{justify-content:flex-start;align-items:end} label{display:grid;gap:5px;color:#c1d1dc}
+select,button{font:inherit;border:1px solid #496277;padding:9px 12px;border-radius:6px;background:#182735;color:inherit}
+button{background:#76dcb4;color:#10241b;font-weight:650;cursor:pointer} button:disabled{opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+section{border:1px solid #344758;border-radius:8px;background:#15212d;padding:16px;overflow:auto}
+main>section{margin:14px 0} p{margin:8px 0} table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px;border-bottom:1px solid #344758} footer{margin-top:24px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+
+#recommendation button { margin: .25rem; }
+#recommendation button[aria-pressed=true] { outline: 2px solid currentColor; }
+@media print {
+  body * { visibility: hidden; }
+  #printableReport, #printableReport * { visibility: visible; }
+  #printableReport { display: block; position: absolute; inset: 0; color: black; background: white; }
+  #reportText { white-space: pre-wrap; font: 11pt serif; }
+}
+#recommendation { display: grid; gap: .65rem; }
+.recommend-card { background: #132333; border: 1px solid #35506a; border-radius: .65rem; padding: .75rem 1rem; }
+.recommend-card h3 { margin: 0 0 .35rem; color: #aee0ff; }
+.recommend-card p { margin: .35rem 0; }
+.risk-chip { display: inline-block; padding: .12rem .5rem; margin: 0 .3rem; border-radius: 1rem; background: #164e47; }
+.risk-chip.risk-high { background: #832f35; }
+.risk-chip.risk-medium { background: #765314; }
+@media (min-width: 880px) {
+  #recommendation { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+  #recommendation > p, #recommendation > details, #recommendation > h3 { grid-column: 1 / -1; }
+}
+

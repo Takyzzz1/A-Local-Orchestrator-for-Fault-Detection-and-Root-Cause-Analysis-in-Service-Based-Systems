@@ -1,0 +1,224 @@
+# CHƯƠNG 1. TỔNG QUAN VÀ CƠ SỞ LÝ THUYẾT
+
+## 1.1. Bài toán phân tích nguyên nhân gốc trong hệ thống dựa trên dịch vụ
+
+### 1.1.1. Hệ thống dựa trên dịch vụ và đồ thị phụ thuộc
+
+Trong kiến trúc dựa trên dịch vụ, ứng dụng được tách thành nhiều dịch vụ nhỏ giao tiếp qua mạng, ví dụ: cổng vào (gateway), giao diện (frontend), giỏ hàng, thanh toán, cơ sở dữ liệu. Các thành phần liên kết với nhau bằng nhiều loại quan hệ: quan hệ gọi (dịch vụ A gọi dịch vụ B), quan hệ triển khai (một dịch vụ chạy thành nhiều bản/instance) và quan hệ tham chiếu (dịch vụ đọc một tệp cấu hình). Toàn bộ các quan hệ này tạo thành một **đồ thị phụ thuộc có hướng**: nút là thành phần, cạnh là quan hệ. Đây là đối tượng mà mạng nơ-ron đồ thị trong đề án xử lý.
+
+Các hệ thống này thường được triển khai trên một nền tảng điều phối như Kubernetes [33]. Trong đề án, Kubernetes chỉ xuất hiện ở **một nguồn dữ liệu**: các corpus sandbox do dự án tự thu thập (mục 2.3.2), nơi nút của đồ thị là các đối tượng Kubernetes như Pod, Service, ConfigMap. Với bộ benchmark RCAEval, nút của đồ thị là các dịch vụ ứng dụng.
+
+### 1.1.2. Ba câu hỏi của người vận hành
+
+Khi sự cố xảy ra, người vận hành cần trả lời lần lượt ba câu hỏi. Thứ nhất, có sự cố hay không và nó biểu hiện ở đâu (phát hiện lỗi). Thứ hai, thành phần nào là nơi bắt đầu đáng kiểm tra nhất (xếp hạng nguyên nhân gốc). Thứ ba, những thành phần nào khác đã hoặc sẽ bị ảnh hưởng (phân tích lan truyền). Ba câu hỏi có đơn vị đánh giá khác nhau: phát hiện lỗi chấm trên cửa sổ thời gian của một thành phần; xếp hạng gốc chấm trong một sự cố giữa các ứng viên; lan truyền chấm trên các nút không phải gốc. Vì vậy đề án đánh giá riêng từng tầng thay vì gộp thành một con số duy nhất.
+
+
+Hình 1.1 minh họa chuỗi minh họa từ thay đổi cấu hình tới triệu chứng ở biên hệ thống (ví dụ trên môi trường Kubernetes của corpus sandbox).
+
+@IMG research_incident_vi.png | 14.5 | Hình 1.1. Chuỗi minh họa từ thay đổi cấu hình tới triệu chứng ở biên hệ thống (ví dụ trên môi trường Kubernetes của corpus sandbox)
+
+### 1.1.3. Thời điểm cắt và rò rỉ thông tin
+
+Một nguyên tắc quan trọng trong đánh giá chẩn đoán là chỉ được dùng thông tin có trước thời điểm ra quyết định. Nếu một sự kiện ghi nhận sau thời điểm cảnh báo được đưa vào đồ thị, mô hình có thể "nhìn thấy tương lai" và cho điểm cao giả tạo. Đề án gọi thời điểm ra quyết định là thời điểm cắt (cutoff) t_c và chỉ giữ các quan hệ có bằng chứng xuất hiện trước t_c.
+
+@NOTE giống như làm bài thi: chỉ được dùng thông tin có trước giờ thi. Thông tin xuất hiện sau giờ cắt (ví dụ một log ghi lại 10 phút sau khi cảnh báo nổ) không được đưa vào mô hình, dù nó có ích, vì lúc trực sự cố thật người vận hành chưa có nó.
+
+## 1.2. Các công trình liên quan
+
+### 1.2.1. Phân tích log và phát hiện bất thường
+
+Các công trình phân tích log thường bắt đầu từ thông điệp. Drain [23] tìm mẫu (template) lặp lại trong log. DeepLog [24] dùng LSTM học quy luật chuỗi sự kiện để phát hiện đoạn bất thường; LogBERT [25] dùng mô hình Transformer cho cùng mục đích. Một kết quả bất thường từ log có thể trở thành bằng chứng trong pipeline nếu nối được với đúng thực thể và đúng thời điểm. Đề án bắt đầu từ ảnh chụp có cấu trúc nên chưa đánh giá các bộ phát hiện từ log thô.
+
+### 1.2.2. Phân tích nguyên nhân gốc trên microservice
+
+MicroRCA [32] xây dựng đồ thị thuộc tính từ topology và metric, rồi dùng personalized PageRank để xếp hạng dịch vụ có khả năng là nguyên nhân. RCAEval [20] cung cấp bộ benchmark công khai gồm ba hệ thống Online Boutique, Sock Shop và Train Ticket với nhiều loại lỗi được tiêm có kiểm soát. LEMMA-RCA [21] cung cấp bộ dữ liệu đa nguồn quy mô lớn. Hệ thống Train Ticket [22] được dùng rộng rãi để tái lập các tình huống lỗi microservice. Các công trình này khác nhau về cách dựng ứng viên, công cụ thu thập và cách gán nhãn gốc, nên đề án dùng chúng để đối chiếu thiết kế và chọn RCAEval làm benchmark công khai chính.
+
+### 1.2.3. Khoảng trống nghiên cứu
+
+
+Bảng 1.1 trình bày vị trí và khoảng trống nghiên cứu.
+
+@T Bảng 1.1. Vị trí và khoảng trống nghiên cứu
+
+| Thực tế hiện nay | Khoảng trống | Đề án bổ sung |
+|---|---|---|
+| Phát hiện, xếp hạng gốc, lan truyền và khắc phục được nghiên cứu riêng | Không có hợp đồng chung giữa các bước | Pipeline công cụ với hợp đồng dữ liệu và trạng thái rõ ràng |
+| Chia dữ liệu ngẫu nhiên hoặc theo khóa | Rò rỉ họ kịch bản làm điểm cao giả tạo | Giữ riêng theo họ, khoảng tin cậy ghép cặp, tiêu chí ghi trước |
+| Mô hình luôn trả lời | Nguy hiểm khi thiếu dữ liệu | `abstain`, `degraded`, `missing_telemetry` là đầu ra chính thức |
+| GNN nông, random walk ngắn | Không khai thác được cấu trúc sâu | Random walk đủ sâu theo đường kính, encoder toàn mạng |
+| Các mạng huấn luyện rời rạc | Không tận dụng tín hiệu giữa các nhiệm vụ | So sánh có kiểm soát P0, P1, P2, P3 |
+| Ít công bố kết quả âm | Khó biết cái gì không hiệu quả | Báo cáo đầy đủ các đối chứng và kết quả âm |
+
+**Đọc bảng:** Các hướng trước giải quyết từng lát cắt của sự cố. Khoảng trống của đề án nằm ở việc nối bằng chứng, xếp hạng và từ chối trong cùng một quy trình.
+
+
+## 1.3. Mạng nơ-ron đồ thị
+
+### 1.3.1. Cơ chế truyền tin
+
+Một mạng nơ-ron đồ thị cập nhật biểu diễn h_i của nút i bằng cách tổng hợp thông tin từ các láng giềng N(i). Sau L lớp, mỗi nút nhận được thông tin từ vùng lân cận bán kính L bước, gọi là trường tiếp nhận (receptive field).
+
+@NOTE mỗi dịch vụ "hỏi thăm" các dịch vụ nối trực tiếp với nó, rồi cập nhật hiểu biết của mình. Một lớp GNN = một lượt hỏi thăm. Sau 2 lớp, dịch vụ biết tình hình của hàng xóm và hàng xóm của hàng xóm (2 bước). Nếu nguyên nhân nằm cách 4 bước, mô hình 2 lớp sẽ không "nghe" thấy. Các kiến trúc khác nhau chủ yếu ở phép tổng hợp: GraphSAGE [3] ghép trung bình láng giềng với đặc trưng của chính nút; GIN [4] dùng phép cộng để đạt sức biểu diễn mạnh; PNA [5] kết hợp nhiều thống kê có hiệu chỉnh theo bậc.
+
+### 1.3.2. GATv2
+
+GAT [2] dùng cơ chế chú ý (attention) để học trọng số khác nhau cho từng láng giềng. Brody và cộng sự [1] chỉ ra rằng GAT gốc chỉ tính được attention "tĩnh" (thứ tự ưu tiên láng giềng giống nhau với mọi nút nhận) và đề xuất GATv2 với attention "động" bằng cách đưa phép phi tuyến vào trước tích vô hướng:
+
+@EQ 1.1
+
+Trong đó, h_j và h_i là biểu diễn nút gửi và nút nhận. f_L và f_R là hai phép chiếu affine độc lập, mỗi phép gồm ma trận trọng số và độ lệch. Vector a đọc điểm e_ji. LeakyReLU là hàm chỉnh lưu có độ dốc nhỏ ở miền âm.
+
+Đổi nút nhận có thể đổi thứ tự láng giềng được ưu tiên.
+
+@EQ 1.2
+
+Trong đó, N_in(i) là tập nút gửi tới i, u chạy qua tập này và α_ji là tỷ trọng của j.
+
+Softmax biến điểm tương thích thành tỷ trọng cộng lại bằng một. Ví dụ cart nhận hai điểm ln(3) từ Redis và 0 từ frontend. Lấy mũ được 3 và 1, nên Redis nhận 0,75 và frontend nhận 0,25.
+
+@EQ 1.3
+
+Trong đó, o_i là đầu ra tổng hợp và b là độ lệch đầu ra. Giá trị gửi từ j là kết quả của f_L trên trạng thái h_j.
+
+Một đầu chú ý cộng các tín hiệu đến. Với giá trị 2 từ Redis, 0 từ frontend và b bằng 0, cart nhận 0,75 × 2 + 0,25 × 0 = 1,5. Đường tắt của nút nhận được cộng bên ngoài phép tích chập.
+
+Dùng cùng ca minh họa Redis xuyên suốt các chương. Hình 1.2 minh họa bước này.
+
+@IMG attention.png | 15.8 | Hình 1.2. Redis và frontend gửi tín hiệu tới cart theo trọng số chú ý
+
+
+
+Attention tĩnh và động khác nhau ở khả năng đổi thứ tự ưu tiên. Hình 1.3 minh họa bước này.
+
+@IMG gat_dynamic.png | 15.8 | Hình 1.3. Thứ tự ưu tiên láng giềng quan sát tại hai nút nhận
+
+
+@NOTE thay vì coi mọi hàng xóm quan trọng như nhau, GATv2 tự học xem nên "nghe" hàng xóm nào nhiều hơn. Công thức (1.1) chấm điểm mức liên quan giữa nút i và hàng xóm j; (1.2) đổi điểm thành tỷ lệ phần trăm (tổng bằng 1); (1.3) cộng thông tin của các hàng xóm theo tỷ lệ đó. Ví dụ, một dịch vụ đang lỗi sẽ chú ý nhiều hơn tới hàng xóm cũng có metric bất thường.
+
+GATv2 FULL dùng một đầu chú ý, tắt self-loop và để residual bên ngoài lớp tích chập. Hai phép chiếu gửi và nhận tách riêng. Với nhiều đầu, PyG ghép theo cấu hình mặc định, nhưng thiết lập này chỉ dùng một đầu. Cần lưu ý trọng số attention lớn chỉ là tham số phục vụ dự đoán, không chứng minh một quan hệ gây ra sự cố.
+
+### 1.3.3. Độ sâu, làm trơn quá mức và nén quá mức
+
+Tăng số lớp giúp mở rộng trường tiếp nhận nhưng gây hai hiện tượng. Làm trơn quá mức (over-smoothing) [14] xảy ra khi biểu diễn của các nút hội tụ về gần nhau sau nhiều lần lấy trung bình, khiến mô hình khó phân biệt nút gốc với nút lân cận. Nén quá mức (over-squashing) [15] xảy ra khi thông tin từ vùng lân cận tăng theo cấp số mũ nhưng phải nén vào một vector có kích thước cố định. Hai hiện tượng này giải thích vì sao chỉ tăng số lớp GATv2 thường không đủ để khai thác đồ thị sâu.
+
+@NOTE làm trơn quá mức giống trò "tam sao thất bản" ngược: nghe nhiều người kể lại quá, mọi người đều có cùng một câu chuyện, không còn phân biệt được ai là người gây chuyện. Nén quá mức giống nhét cả thư viện vào một tờ giấy nhớ: thông tin từ quá nhiều nút bị ép vào một vector nhỏ nên bị mất.
+
+Ba kỹ thuật thường dùng để giảm các hiện tượng trên là: kết nối tắt (residual), cho phép mỗi lớp chỉ học phần hiệu chỉnh; Jumping Knowledge [11], kết hợp biểu diễn của mọi lớp để mỗi nút tự chọn độ sâu phù hợp; và nút ảo (virtual node) [12] nối với mọi nút, tạo đường tắt thông tin qua một nút chung. GraphGPS [13] kết hợp truyền tin cục bộ với attention toàn cục và đặc trưng vị trí theo hướng tương tự.
+
+@EQ 1.4
+
+Trong đó, L là số lớp, h_i^(l) là trạng thái tại lớp l, dấu ghép nối nối các vector. W_JK và b_JK là phép chiếu đầu ra.
+
+Bộ mã hóa học cách giữ thông tin hữu ích từ các lớp nông và sâu cùng lúc.
+
+@NOTE residual giữ lại "ý kiến gốc" của nút để không bị đám đông lấn át. Jumping Knowledge giữ lại kết quả của mọi lượt hỏi thăm (1 bước, 2 bước, 3 bước…) để mô hình tự chọn nên tin tầm nhìn gần hay xa. Nút ảo giống một "bảng tin chung" mà mọi dịch vụ đều đọc và ghi được, nên hai nút bất kỳ có thể trao đổi qua nút chung sau hai lớp.
+
+## 1.4. Random walk trên đồ thị
+
+### 1.4.1. Random walk và node2vec
+
+Random walk là chuỗi các nút trong đó nút kế tiếp được chọn ngẫu nhiên trong láng giềng của nút hiện tại. DeepWalk [7] coi các walk như câu văn và học vector biểu diễn nút bằng skip-gram. node2vec [6] thêm hai tham số p, q để điều khiển walk thiên về khám phá cục bộ (giống BFS) hay đi xa (giống DFS). Khi walk vừa đi từ nút t sang nút v, trọng số chưa chuẩn hóa của bước tiếp theo tới x được xác định dưới đây. Công thức chỉ dùng để so sánh.
+
+@EQ 1.5
+
+Trong đó, t là nút trước, v là nút hiện tại, x là bước kế tiếp. d đo khoảng cách, p và q điều chỉnh thiên hướng quay lại hoặc đi xa.
+
+Đây là trọng số lý thuyết của node2vec để đối chiếu với walk hiện hành.
+
+trong đó d(t, x) là khoảng cách (số bước) giữa nút t và nút x.
+@NOTE random walk giống một người đi dạo trong đồ thị: đứng ở một dịch vụ, chọn ngẫu nhiên một cạnh để đi tiếp. Tham số p quyết định có hay quay đầu không; q quyết định thích loanh quanh gần nhà hay đi xa. Ghi lại những nơi đã đi qua sẽ cho biết "khu phố" xung quanh mỗi dịch vụ trông như thế nào.
+
+Độ "sâu" thực sự của walk phụ thuộc vào ba yếu tố: số bước tối đa, việc walk có bị dừng ở nút cụt hay không, và cửa sổ ngữ cảnh dùng để đếm đồng xuất hiện. Một walk 12 bước nhưng dừng sau 2 bước tại nút cụt, hoặc chỉ dùng cửa sổ ±3, thì thực tế chỉ khai thác được vùng lân cận rất gần.
+
+### 1.4.2. Personalized PageRank
+
+Personalized PageRank (PPR) [8] là random walk có khởi động lại: tại mỗi bước, walk đi tiếp theo cạnh với xác suất α và quay về phân phối khởi đầu e với xác suất 1 − α. Phân phối dừng thỏa mãn:
+
+@EQ 1.6
+
+Trong đó, p là phân phối dừng dạng cột, P là ma trận chuyển theo hàng, e là phân phối khởi đầu và α là xác suất tiếp tục.
+
+Mỗi bước pha trộn lượng xác suất đi theo cạnh với lượng trở về điểm khởi đầu. Công thức này trình bày trường hợp ma trận chuyển có tổng hàng bằng một.
+
+trong đó P là ma trận chuyển trạng thái. Độ dài kỳ vọng của một đoạn walk trước khi khởi động lại là α/(1 − α) bước. Ví dụ α = 0,55 tương ứng khoảng 1,2 bước; α = 0,9 tương ứng 9 bước. APPNP [9] dùng chính cơ chế này để lan truyền dự đoán của mạng nơ-ron xa hơn mà không cần thêm lớp. MicroRCA [32] dùng PPR để xếp hạng nguyên nhân gốc.
+
+@NOTE người đi dạo mỗi bước tung đồng xu: được α thì đi tiếp, không được thì quay về nhà. α càng lớn thì càng đi xa. Nếu mô hình luôn chọn α nhỏ, nghĩa là nó chỉ nhìn rất gần nhà, đúng với nhận xét "random walk quá ngắn" của người hướng dẫn.
+
+### 1.4.3. Đặc trưng vị trí từ random walk (RWPE)
+
+Dwivedi và cộng sự [10] đề xuất mã hóa vị trí bằng xác suất random walk quay về chính nút xuất phát sau k bước:
+
+@EQ 1.7
+
+Trong đó, A là ma trận kề, D là đường chéo tổng trọng số cạnh ra, P là ma trận chuyển, i là nút và K là số bước tối đa.
+
+Đường chéo của lũy thừa ma trận ghi khả năng quay lại nút xuất phát.
+
+Vector này mô tả vai trò cấu trúc của nút (nằm trong chu trình, ở nhánh lá, ở trung tâm) tới độ sâu K mà không cần chồng K lớp truyền tin. Đây là cách rẻ để đưa thông tin cấu trúc sâu vào GATv2.
+
+@NOTE hỏi "nếu thả một người đi dạo từ dịch vụ này, sau 1, 2, …, 16 bước thì khả năng người đó quay về đúng chỗ cũ là bao nhiêu?". Dịch vụ ở cuối nhánh (như cơ sở dữ liệu) và dịch vụ ở trung tâm (như gateway) sẽ có dãy số rất khác nhau. Dãy 16 con số này là một "dấu vân tay" về vị trí của dịch vụ trong toàn mạng, tính sẵn một lần rồi đưa vào GATv2 như một đặc trưng.
+
+## 1.5. Học đa nhiệm và kết hợp logit
+
+### 1.5.1. Logit, softmax và hiệu chỉnh nhiệt độ
+
+Mỗi mạng phân loại xuất ra vector logit z (trước softmax). Xác suất được tính bằng p = softmax(z/T), trong đó T là nhiệt độ. Hiệu chỉnh nhiệt độ [19] chọn T để cực tiểu log-likelihood âm trên dữ liệu hiệu chỉnh, giúp xác suất phản ánh đúng độ tin cậy mà không đổi thứ tự dự đoán. Khi kết hợp nhiều mạng, cần dùng logit trước softmax, vì softmax làm mất thông tin về độ lớn tương đối.
+
+@NOTE logit là "điểm thô" mà mạng chấm cho mỗi đáp án, chưa đổi sang phần trăm. Softmax đổi điểm thô thành phần trăm. Khi gộp ý kiến của nhiều mạng, ta gộp điểm thô vì nó giữ đủ thông tin hơn phần trăm.
+
+### 1.5.2. Bốn cách kết hợp theo định hướng của người hướng dẫn
+
+
+Bảng 1.2 trình bày bốn cách kết hợp các mạng.
+
+@T Bảng 1.2. Bốn cách kết hợp các mạng
+
+| | P0 Độc lập | P1 Cộng logit có trọng số | P2 Huấn luyện chung | P3 Late fusion |
+|---|---|---|---|---|
+| Ý tưởng | Mỗi mạng học riêng, softmax riêng | Cộng logit đã chuẩn hóa của nhiều mô hình | Một encoder chung, nhiều đầu ra | Ghép logit OOF của các mạng, đưa qua mạng kết hợp |
+| Hàm mất mát | L_i riêng | Học trọng số w trên phần fit | L = Σ λ_i · L_i | L_i ở giai đoạn 1, sau đó loss của mạng kết hợp |
+| Điều kiện | Không | Các logit cùng không gian nhãn | Hàng, nhóm, thời gian khớp nhau | Logit phải out-of-fold để tránh rò rỉ |
+| Rủi ro | Bỏ qua liên hệ giữa nhiệm vụ | Chọn sai chuẩn hóa | Nhiệm vụ lớn lấn át nhiệm vụ nhỏ | Lối tắt, rò rỉ nhãn |
+
+**Đọc bảng:** P1 yêu cầu cùng đối tượng chấm. P2 còn cần căn chỉnh dữ liệu giữa nhiệm vụ, trong khi P3 cần dự đoán OOF cho tầng kết hợp.
+
+
+@NOTE hãy hình dung bốn chuyên gia chẩn đoán. P0: mỗi người làm việc riêng, ai nấy báo cáo. P1: lấy ý kiến của nhiều người về cùng một câu hỏi rồi cộng có trọng số (người giỏi hơn được trọng số cao hơn). P2: cho cả nhóm học chung một lớp, mỗi người vẫn chuyên một môn. P3: mỗi người làm riêng xong, một "trưởng nhóm" đọc tất cả báo cáo và đưa ra kết luận cuối.
+
+Với P2, việc chọn λ bằng tay thường không ổn định. Kendall và cộng sự [16] đề xuất học trọng số theo độ bất định của từng nhiệm vụ:
+
+@EQ 1.8
+
+Trong đó, L_j là mất mát nhiệm vụ j, σ_j là tham số độ bất định và L là mất mát tổng.
+
+Dạng lý thuyết này minh họa cách cân bằng nhiệm vụ. P2 chưa có lượt chạy hợp lệ trong đề án.
+
+GradNorm [17] cân bằng độ lớn gradient của các nhiệm vụ trên lớp chung. Với P3, kỹ thuật tương ứng là stacked generalization [18]: mạng kết hợp chỉ được học trên dự đoán out-of-fold của các mạng gốc, nếu không nó sẽ học thuộc các dự đoán đã khớp với nhãn huấn luyện.
+
+## 1.6. Đánh giá có kiểm soát
+
+### 1.6.1. Các chỉ số
+
+@EQ 1.9
+
+Trong đó, N là số ca, r_i là hạng của gốc thật ở ca i, k là số ứng viên đầu và 1(·) là hàm chỉ báo.
+
+Hit@k đếm số lần tìm trúng trong nhóm đầu. MRR thưởng vị trí càng gần đầu danh sách.
+
+@EQ 1.10
+
+Trong đó, C là số lớp. TP, FP, FN là đúng dương, dương giả và âm giả. R_j và P_j là recall và precision ở điểm j trên đường cong.
+
+Macro-F1 cho các lớp trọng số như nhau. AP tóm tắt chất lượng đưa dịch vụ dương lên trước qua các ngưỡng.
+
+@NOTE Hit@1 = tỷ lệ lần mô hình đoán đúng gốc ngay ở vị trí số 1. MRR thưởng cả khi gốc đứng thứ 2, thứ 3 (được 1/2, 1/3 điểm). Macro-F1 lấy trung bình đều giữa các lớp, nên lớp hiếm cũng quan trọng như lớp phổ biến. AUC = xác suất mô hình chấm một ca lỗi cao hơn một ca bình thường (0,5 là đoán bừa, 1,0 là hoàn hảo). AUC đo khả năng xếp ca lỗi lên trên ca bình thường qua mọi ngưỡng; FAR và recall mô tả một điểm vận hành cụ thể.
+
+### 1.6.2. Giữ riêng theo họ và khoảng tin cậy ghép cặp
+
+Nếu chia dữ liệu ngẫu nhiên, các ca cùng một kịch bản sinh lỗi có thể nằm ở cả phần huấn luyện và phần kiểm tra, khiến mô hình học thuộc dấu vết của kịch bản. Giao thức giữ riêng theo họ (LOFO) giữ toàn bộ một họ kịch bản ra ngoài khi huấn luyện. Khoảng tin cậy được ước lượng bằng bootstrap [30] lấy mẫu lại theo cụm họ, và hiệu số giữa hai cấu hình được tính ghép cặp trên cùng mẫu bootstrap để giữ tương quan giữa chúng.
+
+@NOTE nếu cho học sinh ôn đúng đề thi rồi kiểm tra bằng chính đề đó thì điểm cao không có ý nghĩa. LOFO giống việc giấu hẳn một dạng đề, học xong mới cho làm dạng đề đó. Khoảng tin cậy cho biết kết quả có thể dao động bao nhiêu; nếu khoảng tin cậy của mức cải thiện chứa số 0 thì chưa chắc phương pháp mới thật sự tốt hơn.
+
+## 1.7. Tiểu kết Chương 1
+
+Chương 1 đã trình bày bài toán phân tích nguyên nhân gốc trên hệ thống dựa trên dịch vụ, các công trình liên quan và cơ sở lý thuyết cho hướng cải tiến của đề án: GATv2, giới hạn của độ sâu, random walk (node2vec, PPR, RWPE) và các cách kết hợp logit P0–P3. Một điểm then chốt rút ra là độ sâu thực sự của random walk không chỉ do số bước quy định mà còn do việc dừng ở nút cụt, cửa sổ ngữ cảnh và tham số khởi động lại. Chương 2 sẽ phân tích thực trạng của hệ thống ở giai đoạn trước dưới góc nhìn này.

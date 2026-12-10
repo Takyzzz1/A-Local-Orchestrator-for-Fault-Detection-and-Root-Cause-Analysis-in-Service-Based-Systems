@@ -1,0 +1,13 @@
+{"timestamp": "2026-12-05T11:59:07.353197+07:00", "event": "started", "pid": 13228, "scheduled": "14:30+07:00", "order": ["26R", "26R2", "v4", "v5", "v3 fallback if eligible"]}
+{"timestamp": "2026-12-05T12:00:23.807820+07:00", "event": "started", "pid": 12224, "scheduled": "14:30+07:00", "order": ["26R", "26R2", "v4", "v5", "v3 fallback if eligible"]}
+{"timestamp": "2026-12-05T14:30:18.471366+07:00", "event": "command_finished", "script": "train_a4.py", "args": ["freeze"], "exit_code": 0}
+{"timestamp": "2026-12-05T14:31:32.618906+07:00", "event": "command_finished", "script": "freeze_phase4x_holdouts.py", "args": ["freeze"], "exit_code": 0}
+{"timestamp": "2026-12-05T14:31:32.690605+07:00", "event": "opening", "scope": ["26R", "26R2"]}
+{"timestamp": "2026-12-05T14:31:57.415664+07:00", "event": "command_finished", "script": "freeze_phase4x_holdouts.py", "args": ["open"], "exit_code": 0}
+{"timestamp": "2026-12-05T14:31:57.416440+07:00", "event": "opening", "scope": ["v4"]}
+{"timestamp": "2026-12-05T14:32:20.549768+07:00", "event": "command_finished", "script": "train_a4.py", "args": ["v4"], "exit_code": 0}
+{"timestamp": "2026-12-05T14:32:20.550299+07:00", "event": "opening", "scope": ["v5"]}
+{"timestamp": "2026-12-05T14:32:41.944279+07:00", "event": "command_finished", "script": "train_a4.py", "args": ["v5"], "exit_code": 0}
+{"timestamp": "2026-12-05T14:32:41.944690+07:00", "event": "opening", "scope": ["v3 fallback"]}
+{"timestamp": "2026-12-05T14:32:59.917760+07:00", "event": "command_finished", "script": "train_t2_lite_root.py", "args": ["--evaluate-once", "--legacy-fallback"], "exit_code": 0}
+{"timestamp": "2026-12-05T14:32:59.918066+07:00", "event": "t3_sequence_finished"}

@@ -1,0 +1,1 @@
+{"task":"impact","method":"max_z","temperature":0.9469398792488246,"threshold":null,"dev_cases":735,"calibration_oof_cases":724,"calibration_cases":159,"calibration_missing_cases":11,"calibration_accuracy":null,"offset":1.0,"eligibility":"0 <= max_z < 3","horizons":3}

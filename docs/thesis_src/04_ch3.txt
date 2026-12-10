@@ -1,0 +1,467 @@
+# CHƯƠNG 3. GIẢI PHÁP ĐỀ XUẤT
+
+Chương này trình bày giải pháp theo thứ tự đi từ dữ liệu đến ứng dụng: cách dựng đồ thị, cách đo xem đồ thị cần "nhìn" sâu bao nhiêu, cách làm cho random walk đủ sâu, kiến trúc GATv2 dùng chung cho toàn mạng, các cách kết hợp logit, cách đánh giá và cuối cùng là thiết kế ứng dụng.
+
+## 3.1. Tổng quan giải pháp
+
+Sau khi đo độ sâu và phát hiện walk cũ dừng sớm, đề án sửa cách đi qua đồ thị rồi đưa đặc trưng đó vào hai kiến trúc đối chiếu. P1 được chọn cho phát hiện lỗi và xếp hạng gốc sau khi thử Dense và kết hợp có cổng. Tầng tin cậy được đặt sau dự đoán để người vận hành biết lúc nào nên kiểm tra thêm.
+
+
+Hình 3.1(A) minh họa cách dựng đồ thị tri thức động trước thời điểm cắt. Hình 3.1(B) cho thấy một lớp GATv2 tổng hợp thông tin tại nút i và vị trí của mốc MLP. Hình 3.1(C) theo dõi điểm P1 qua hiệu chỉnh, quyết định trả lời hoặc từ chối và đề xuất xử lý T4.
+
+@IMG fig_kientruc_3khung.png | 16 | Hình 3.1. Kiến trúc LogRCA: (A) dựng đồ thị tri thức động có thời điểm cắt, (B) đặc trưng đồ thị và hai mô hình gốc, (C) kết hợp logit P1, hiệu chỉnh và quyết định trả lời/từ chối.
+
+Luồng xử lý gồm bảy khối:
+
+1) **Tiền xử lý và đồ thị tri thức động (DKG):** nhận JSON snapshot, loại bỏ thông tin sau thời điểm cắt, dựng đồ thị có bằng chứng.
+2) **Bước 0 – đo độ sâu cần thiết:** đo đường kính đồ thị và khoảng cách từ gốc lỗi tới các thành phần bị ảnh hưởng, rút ra độ sâu K∗ cần dùng.
+3) **Random walk đủ sâu:** sửa random walk để thực sự đi được tới độ sâu K∗, đồng thời mang tín hiệu lỗi.
+4) **Hai mô hình gốc cho mỗi nhiệm vụ:** MLP baseline (không truyền tin qua cạnh) và GATv2 FULL (encoder toàn mạng), cùng nhận đặc trưng telemetry và đặc trưng random walk.
+5) **Bốn nhiệm vụ:** T0, T1, T2, TP; mỗi mô hình gốc xuất logit out-of-fold cho từng nhiệm vụ.
+6) **Kết hợp logit P0–P3:** gộp logit của MLP, GATv2 và các mốc tham chiếu (RF, max_z). P1 (cộng logit có trọng số) là phương pháp chính của sản phẩm; P3 Late Fusion mạng Dense là phương pháp so sánh.
+7) **Hiệu chỉnh và ngưỡng sản phẩm:** hiệu chỉnh nhiệt độ và chọn ngưỡng theo mục tiêu độ tin cậy 70% trên các ca được trả lời; ca dưới ngưỡng được trả `abstain`.
+
+Bao ngoài toàn bộ luồng là **Orchestrator**, bộ điều phối kiểm tra đầu vào của từng công cụ, ghi lại trạng thái và chuyển kết quả cho Advisor và ứng dụng web.
+
+
+Hình 3.2 minh họa chuỗi công cụ và lớp điều phối của LogRCA.
+
+@IMG pipeline_vi.png | 14.5 | Hình 3.2. Chuỗi công cụ và lớp điều phối của LogRCA
+
+Bảng 3.1 đối chiếu tên nhiệm vụ, tên mã ban đầu và phương pháp trong Workbench.
+
+@T Bảng 3.1. Tên nhiệm vụ và phương pháp trong ứng dụng
+| Nhiệm vụ | Tên mã ban đầu | Phương pháp sản phẩm |
+| T0 – Nhận diện vai trò dịch vụ | GNN0 | Bộ luật, học máy chỉ gợi ý |
+| T1 – Phát hiện lỗi | GNN1 | P1 có đầu ra GATv2 FULL |
+| T2 – Xếp hạng nguyên nhân gốc | GNN2 | P1 có đầu ra GATv2 FULL |
+| TP – Dự báo lan truyền ảnh hưởng | GNN-P | max_z sớm, GATv2 dùng để so sánh |
+| T3 – Giải thích bằng LLM | GNN3 | Thăm dò diễn đạt từ dữ liệu có cấu trúc |
+| T4 – Đề xuất xử lý | — | Hướng dẫn điều tra từ playbook |
+
+**Đọc bảng:** Tên mã phản ánh thiết kế ban đầu. Phương pháp sản phẩm được chọn theo mục 3.7.3. Hai nhiệm vụ cốt lõi T1 và T2 vẫn dựa trên GNN vì P1 dùng đầu ra GATv2 FULL.
+
+## 3.2. Hợp đồng dữ liệu và đồ thị tri thức động
+
+### 3.2.1. Lọc theo thời điểm cắt
+
+Mỗi quan hệ e chỉ được đưa vào đồ thị nếu bằng chứng của nó xuất hiện trước thời điểm cắt:
+
+@EQ 3.1
+
+Trong đó, V là tập nút, E là tập cạnh sử dụng, E_obs là cạnh quan sát, t(e) là thời điểm sự kiện và t_c là cutoff cấu trúc.
+
+Cạnh tài liệu được ghi nguồn riêng. Tín hiệu quan sát phát sinh sau cutoff không được thêm vào cấu trúc.
+
+Log và metric cho thấy triệu chứng. Trace hoặc tài liệu cung cấp quan hệ gọi. Hình 3.3 minh họa bước này.
+
+@IMG dkg_cutoff.png | 15.8 | Hình 3.3. Từ telemetry tới đồ thị trước khi chèn lỗi
+
+Nút là các thành phần của hệ thống; cạnh là các quan hệ gọi, triển khai và tham chiếu. Nội dung tùy nguồn dữ liệu. Với RCAEval, nút là dịch vụ ứng dụng. Cạnh có nguồn observed hoặc documented; với corpus sandbox, nút là các đối tượng Kubernetes (Pod, Service, ConfigMap…). Mỗi cạnh lưu lại nguồn bằng chứng (ví dụ: mã định danh ổn định của nền tảng triển khai, đặc tả triển khai, hay tài liệu kiến trúc) để người vận hành kiểm tra lại được.
+
+### 3.2.2. Giá trị và chỉ báo quan sát
+
+Mỗi kênh telemetry được biểu diễn bằng hai phần: giá trị đo và một bit cho biết kênh đó có quan sát hợp lệ hay không.
+
+@EQ 3.2
+
+Trong đó, v là dịch vụ, t là khung. x̃ là vector giá trị, m là mặt nạ quan sát và dấu ghép nối giữ hai vector cạnh nhau.
+
+Mặt nạ cho mạng biết giá trị nào thực sự được quan sát.
+
+Cùng một thay đổi độ trễ có thể đáng kể ở dịch vụ ổn định và bình thường ở dịch vụ dao động mạnh. Đề án so từng khung với cửa sổ neo để đưa mức lệch về cùng thang.
+
+@EQ telemetry
+
+Trong đó, x là trung vị khung, μ là trung vị neo, MAD là độ lệch tuyệt đối trung vị ở neo, d là thang đo và z_tel là độ lệch đã cắt trần của tensor.
+
+Độ lệch đo riêng theo kênh làm tín hiệu giữa các dịch vụ dễ so sánh hơn. Nhánh max_z riêng dùng độ lệch chưa cắt.
+
+Trong đó m bằng 1 nếu kênh có quan sát hợp lệ và bằng 0 nếu không.
+@NOTE số 0 có thể nghĩa là "đo được và bằng 0" (không có lưu lượng) hoặc "không đo được". Bit m giúp mô hình phân biệt hai trường hợp này. Thực thể không có kênh nào đo được sẽ mang trạng thái `missing_telemetry` và không bao giờ được hiển thị là "khỏe".
+
+### 3.2.3. Kiểm tra tương thích
+
+Trước khi gọi một mô hình học, Orchestrator kiểm tra đầu vào có đúng hợp đồng đặc trưng mà checkpoint đã được huấn luyện hay không. Nếu thiếu, Orchestrator không ép mô hình chạy mà chuyển sang nhánh luật (trạng thái `degraded`) hoặc trả `abstain`, kèm lý do cụ thể.
+
+
+Hình 3.4 minh họa kiểm tra request, tính tương thích và trạng thái của Orchestrator.
+
+@IMG research_contract_vi.png | 14 | Hình 3.4. Kiểm tra request, tính tương thích và trạng thái của Orchestrator
+
+## 3.3. Bước 0 – Đo độ sâu cần thiết của đồ thị
+
+Trước khi "làm sâu" mô hình, cần biết dữ liệu thật sự cần sâu bao nhiêu. Đề án đo bốn đại lượng trên dữ liệu development:
+
+- **Quy mô và hình dạng đồ thị** của từng hệ thống, từng họ: số nút, số cạnh, tỷ lệ nút cụt (không có cạnh ra) và đường kính.
+- **Khoảng cách từ gốc thật tới các nút bị ảnh hưởng**, tính theo cả đồ thị có hướng và vô hướng; báo tỷ lệ sự cố có khoảng cách ≤ 1, 2, 3 và ≥ 4 bước.
+- **Độ dài thực tế của random walk** trong cài đặt cũ: trung bình, trung vị, phân vị 10% và 90%, và tỷ lệ walk dừng trước 3 bước.
+- **Độ sâu cần thiết K∗:** lấy bằng phân vị 90% của khoảng cách gốc–nạn nhân (làm tròn lên).
+
+@NOTE Bước 0 giống việc đo chiều dài con đường trước khi chọn xe. Nếu 90% sự cố có gốc cách nạn nhân không quá 2 bước, thì mô hình 2 lớp là đủ và vấn đề nằm ở chỗ khác. Nếu nhiều sự cố cách 4–5 bước, thì random walk ngắn chắc chắn bỏ sót. Con số K∗ sẽ được dùng để đặt tham số cho các bước sau, thay vì chọn theo cảm tính.
+
+**Kết quả đo:** K∗ = 2. Trên 229 sự cố RCAEval có nút bị ảnh hưởng, 86,9% có nạn nhân xa nhất cách gốc 1 bước, 93,0% trong vòng 2 bước, và 100% trong vòng 3 bước. Trên Corpus B, 100% nằm trong vòng 2 bước. Dữ liệu vì vậy **không cần nhìn rất sâu**; độ sâu 2–3 bước là đủ. Đồng thời, walk cũ thực tế chỉ dài trung bình 0,3–0,6 bước (chi tiết ở mục 4.3), nên ngay cả 2 bước cũng chưa đạt được. Từ đó, lưới ngữ cảnh cho bước sau được đặt là K ∈ {2, 3, 4}.
+
+## 3.4. Random walk đủ sâu
+
+
+Hình 3.5(A) minh họa random walk trước và sau khi sửa trên một đồ thị dịch vụ minh họa.
+
+@IMG fig_randomwalk_3khung.png | 16 | Hình 3.5. (A) Walk cũ dừng ở nút cụt so với walk mới hai chiều có khởi động lại, (B) PPR theo ứng viên xuất phát từ Redis, (C) RWPE phân biệt vị trí nút.
+
+### 3.4.1. Walk không bị cắt
+
+Đồ thị được bổ sung cạnh ngược với nhãn quan hệ riêng: mỗi cạnh "A gọi B" sinh thêm cạnh "B bị gọi bởi A". Khi walk tới một nút không còn đường đi, thay vì dừng, walk khởi động lại từ nút xuất phát. Cài đặt cũ (chỉ đi theo chiều gọi, dừng ở nút cụt) được giữ lại làm đối chứng.
+
+### 3.4.2. Độ dài và cửa sổ theo độ sâu cần thiết
+
+Cửa sổ ngữ cảnh được mở rộng thành ±K với K ∈ {2, 3, 4} (theo K∗ = 2 đo ở Bước 0) và độ dài walk tối thiểu 4 bước; K được chọn trên phần huấn luyện của từng fold. Như vậy độ sâu của walk được quyết định bởi dữ liệu, không còn cố định ở 3.
+
+### 3.4.3. Token mang tín hiệu lỗi
+
+Mỗi nút trên walk được mô tả bằng một token gồm ba thành phần: nhóm bậc vào, nhóm bậc ra và nhóm mức bất thường của telemetry trước thời điểm cắt (z-score). Nhờ đó walk đi qua một vùng nhiều dịch vụ bất thường sẽ khác hẳn walk đi qua vùng bình thường.
+
+@NOTE trước đây, mô tả mỗi trạm dừng trên đường đi chỉ là "trạm có bao nhiêu lối vào, lối ra". Bây giờ thêm "trạm đó có đang báo động không". Người đi dạo vì thế mang về được thông tin hữu ích cho việc tìm gốc lỗi.
+
+### 3.4.4. Đặc trưng vị trí RWPE
+
+Với mỗi nút, tính xác suất random walk quay về chính nó sau k bước, k = 1…16, trên đồ thị theo chiều gọi và đồ thị đối xứng:
+
+@EQ 3.3
+
+Trong đó, i là nút, k là số bước, P_call chỉ dùng chiều gọi, P_sym thêm chiều ngược với cùng trọng số.
+
+Hai dãy quay về giúp phân biệt nút nằm trên chu trình và nút ở cuối nhánh.
+
+Dãy quay về của frontend, gateway và Redis trong Hình 3.5(C) cho thấy ảnh hưởng của vị trí và hướng cạnh.
+
+
+Đặc trưng này được tính một lần cho mỗi đồ thị và ghép vào vector đầu vào của GATv2.
+
+### 3.4.5. PPR theo từng ứng viên, đi hai chiều
+
+Với mỗi ứng viên gốc c, chạy PPR khởi động lại tại c trên đồ thị hai chiều, trong đó chiều ngược có trọng số β riêng:
+
+@EQ 3.4
+
+Trong đó, c là ứng viên, e_c đặt toàn bộ khối lượng tại c, p_c là phân phối dừng, P_β chuẩn hóa theo hàng, d đánh dấu nút cụt. β = 0,2 là trọng số chiều ngược so với 1 ở chiều gọi.
+
+α = 0,15 là xác suất đi tiếp trong cấu hình tìm gốc được chọn. Khi bắt đầu tại Redis, cạnh ngược Redis → cart là lối duy nhất. Một bước để lại 0,85 tại Redis và đưa 0,15 tới cart. Từ cart, trọng số ra là 1 tới Redis và 0,2 tới frontend, nên lượt tiếp theo để khoảng 0,869 tại Redis, 0,128 tại cart và 0,004 tại frontend sau làm tròn. Đây là xác suất ghé qua của walk.
+
+Màu trên mỗi nút biểu diễn khối lượng dừng từ ứng viên Redis. Hình 3.5(B) minh họa bước này.
+
+
+Điểm p_c(v) đo mức liên hệ theo đồ thị của v với c. Điểm này chưa xác nhận lan truyền sự cố. Đề án dùng hai loại đặc trưng rút ra từ p_c: (a) với T2, mức trùng khớp giữa p_c và vùng đang bất thường, nghĩa là c có "giải thích" được các triệu chứng quan sát hay không; (b) với TP, p_c(v) từ gốc dự đoán, dùng làm điểm ảnh hưởng cho từng nút v. Lưới α được mở rộng thành {0,15; 0,3; 0,55; 0,75; 0,9; 0,95}, tương ứng từ khoảng 0,2 tới 19 bước kỳ vọng, để không còn bị giới hạn ở biên như trước.
+
+@NOTE ý tưởng giống điều tra viên đặt giả thuyết: "nếu thủ phạm là dịch vụ c, thì lỗi sẽ lan tới những đâu?". Giả thuyết nào giải thích được nhiều triệu chứng thực tế nhất thì đáng nghi nhất. Cho walk đi cả chiều ngược giúp không bị kẹt ở nhánh lá và giảm khả năng bị "nhân chứng giả" ở gần kéo lệch.
+
+### 3.4.6. Đánh giá từng đặc trưng
+
+Mỗi đặc trưng mới (walk không cắt, cửa sổ mới, token mới, RWPE, PPR theo ứng viên) được thêm **lần lượt từng cái một** vào Random Forest và vào GATv2 hiện có, rồi so với bản cũ và với bản xáo cạnh. Cách làm này cho biết chính xác thay đổi nào có tác dụng.
+
+## 3.5. Hai mô hình gốc: MLP baseline và GATv2 FULL
+
+Mỗi nhiệm vụ có hai mô hình gốc được huấn luyện độc lập (P0) trên **cùng một bộ đặc trưng đầu vào**: một MLP baseline và một GATv2 FULL. Cách đặt cặp này cho phép trả lời câu hỏi: khi đã có đặc trưng random walk, việc truyền tin qua cạnh của GATv2 có thêm được gì hay không.
+
+### 3.5.1. MLP baseline
+
+MLP gồm hai lớp ẩn, nhận vector đặc trưng của từng nút (telemetry, bit quan sát, RWPE, PPR, embedding walk) và **không trao đổi thông tin với nút khác**. Lưu ý: vì đặc trưng random walk được tính từ cạnh, MLP vẫn gián tiếp "biết" cấu trúc đồ thị. Do đó so sánh GATv2 với MLP đo giá trị của **truyền tin**, còn giá trị của **cấu trúc đồ thị** được đo bằng đối chứng bỏ cạnh và xáo cạnh.
+
+@NOTE MLP giống một bác sĩ chỉ đọc hồ sơ của từng bệnh nhân. GATv2 giống bác sĩ đọc hồ sơ và hỏi thêm về những người tiếp xúc gần. Nếu hai bác sĩ chẩn đoán như nhau, việc "hỏi thêm" chưa mang lại giá trị.
+
+
+
+Trong hình, cart giữ nguyên vector của mình ở bước suy luận. RWPE và PPR đã được tính từ đồ thị trước đó. Hình 3.6 minh họa bước này.
+
+@IMG mlp.png | 15.8 | Hình 3.6. MLP xử lý vector của cart qua các lớp ẩn
+
+### 3.5.2. Cạnh có hướng nhiều loại
+
+Encoder FULL dùng bốn loại cạnh: gọi, bị gọi, đi vào nút ảo và đi ra từ nút ảo. Mỗi cạnh có one-hot r và đi qua phép chiếu chung W_E. Hai phép chiếu affine của nút giữ nguyên qua mọi loại cạnh.
+
+@EQ 3.5
+
+Trong đó, r_ji là vector one-hot của loại cạnh và W_E chiếu nó vào phép tính điểm. Các ký hiệu còn lại dùng như ở Chương 1.
+
+Chiều gọi và chiều bị gọi có thể nhận trọng số khác nhau dù dùng chung ma trận chiếu nút.
+
+@NOTE "A gọi B bị lỗi" và "B bị A gọi" mang ý nghĩa khác nhau khi truy tìm nguyên nhân: lỗi thường lan ngược theo chiều gọi (dịch vụ phía sau hỏng thì dịch vụ phía trước báo lỗi). Phân biệt loại cạnh giúp mô hình học đúng chiều lan này.
+
+### 3.5.3. Residual, Jumping Knowledge và nút ảo
+
+Mỗi lớp GATv2 có kết nối tắt và chuẩn hóa:
+
+@EQ u_res
+
+Trong đó, l là chỉ số lớp, E và R là cạnh và thuộc tính loại cạnh. ELU tác động lên phần thông điệp và LayerNorm chuẩn hóa tổng.
+
+Đường tắt giữ trạng thái trước khi cộng thông điệp mới. Chuẩn hóa diễn ra sau phép cộng.
+
+Đầu ra của mọi lớp được kết hợp bằng Jumping Knowledge (công thức 1.4). Một nút ảo được thêm vào đồ thị và nối hai chiều với mọi nút; ở mỗi lớp, nút ảo tổng hợp thông tin toàn đồ thị rồi gửi lại cho từng nút.
+
+@EQ 3.6
+
+Trong đó, v_* là nút ảo, u_* là token học được, E⁺ là đồ thị đã thêm cạnh và i là nút thật.
+
+Nút ảo nhận và gửi thông tin bằng các lớp chú ý cùng mô hình. Gửi từ một dịch vụ qua nút ảo tới dịch vụ khác cần hai lần truyền.
+
+Hình theo dõi cart qua phép cộng residual, chuẩn hóa và ghép trạng thái giữa các lớp. Hình 3.7 minh họa bước này.
+
+@IMG full.png | 15.8 | Hình 3.7. Khối GATv2 FULL, nút ảo và đầu ra ghép nhiều lớp
+
+
+### 3.5.4. Đầu vào và đầu ra
+
+Đầu vào của mỗi nút gồm: đặc trưng telemetry kèm bit quan sát, RWPE, các đặc trưng PPR và embedding walk. Cùng một kiến trúc GATv2 FULL được dùng cho mọi nhiệm vụ; ở P0, mỗi nhiệm vụ có một encoder riêng. Mỗi nhiệm vụ xuất logit trước softmax:
+
+
+Bảng 3.2 trình bày các nhiệm vụ, đơn vị dự đoán và hàm mất mát.
+
+@T Bảng 3.2. Các nhiệm vụ, đơn vị dự đoán và hàm mất mát
+
+| Đầu | Đơn vị dự đoán | Đầu ra | Hàm mất mát |
+|---|---|---|---|
+| T0 | Mỗi thực thể | C logit (C loại/vai trò) | Cross-entropy |
+| T1 | Mỗi đồ thị cửa sổ | 1 logit lỗi | Binary cross-entropy |
+| T2 | Mỗi ứng viên trong một sự cố | 1 điểm | Listwise (softmax trên danh sách ứng viên) |
+| TP | Cặp dịch vụ–horizon có nhãn đủ điều kiện | 1 logit / tầm | Binary cross-entropy có mask |
+
+**Đọc bảng:** Phát hiện lỗi chấm một cửa sổ, tìm gốc chấm một danh sách ứng viên và ảnh hưởng chấm theo cặp. Hàm mất mát được chọn theo đơn vị của từng việc.
+
+
+Hàm mất mát listwise của T2 cho sự cố i với tập ứng viên C_i và gốc thật c∗:
+
+@EQ 3.7
+
+Trong đó, i là ca, C_i là tập ứng viên, c* là gốc thật, a chạy qua các ứng viên và s là logit.
+
+Mất mát thưởng việc đưa gốc thật lên trên các ứng viên cùng ca.
+
+@NOTE T2 không học "dịch vụ này có phải gốc không" một cách riêng lẻ, mà học "trong các ứng viên của sự cố này, ai đáng nghi nhất". Điều này khớp với cách người vận hành làm việc: luôn so sánh các ứng viên với nhau.
+
+### 3.5.5. Các thí nghiệm loại bỏ (ablation)
+
+Để biết thành phần nào có ích, mỗi lần chỉ bỏ một thành phần: số lớp L ∈ {2, 3, 4, 6} (L chính thức được chọn trên phần huấn luyện); bỏ Jumping Knowledge; bỏ nút ảo; bỏ RWPE; bỏ PPR; bỏ embedding walk; bỏ toàn bộ đặc trưng random walk; cạnh vô hướng; bỏ cạnh (nút cô lập); xáo cạnh.
+
+## 3.6. Kết hợp logit theo định hướng của người hướng dẫn
+
+Nguyên tắc chung cho mọi cách kết hợp: dùng logit trước softmax, chỉ dùng dự đoán **out-of-fold** (mô hình chưa từng thấy nhãn của mẫu đó lúc huấn luyện), và chỉ cộng logit khi chúng cùng không gian nhãn.
+
+### 3.6.1. P0 – Huấn luyện độc lập
+
+Mỗi mô hình gốc (MLP, GATv2 FULL) được huấn luyện riêng cho từng nhiệm vụ với hàm mất mát của nhiệm vụ đó. P0 là mốc chuẩn để so sánh các cách kết hợp. Logit out-of-fold của P0 được lưu lại để dùng cho P1 và P3.
+
+### 3.6.2. P1 – Cộng logit có trọng số trong cùng nhiệm vụ
+
+Ở giai đoạn trước, P1 bị đánh giá "không áp dụng" vì các nhiệm vụ có không gian nhãn khác nhau. Đề án áp dụng P1 **bên trong từng nhiệm vụ**, nơi các mô hình khác nhau cùng chấm điểm cho cùng một tập đối tượng:
+
+Với mỗi nhiệm vụ, điểm cuối của đối tượng x (ứng viên gốc, cửa sổ hoặc cặp dịch vụ–horizon) là tổng có trọng số của điểm đã chuẩn hóa từ tập nguồn 𝓜:
+
+@EQ p1_norm
+
+Trong đó, m là nguồn, x là đối tượng, z_m là logit thô, μ_m và σ_m là trung bình và độ lệch chuẩn tổng thể trong phạm vi chuẩn hóa, d_m là mẫu số an toàn.
+
+T1 lấy thống kê của cửa sổ trên fit rồi áp cho val. T2 chuẩn hóa giữa các ứng viên mỗi ca. TP chuẩn hóa giữa các nút trong từng horizon của mỗi ca.
+
+@EQ 3.8
+
+Trong đó, M là tập nguồn, w_m là trọng số không âm và s là điểm kết hợp.
+
+Ví dụ trong hình, xét theo thứ tự Redis, cart, frontend, checkout. Ba kênh GATv2, MLP, RF tại Redis có điểm chuẩn hóa 1, 1, 1. Với trọng số 0,5, 0,25, 0,4, Redis được 1,15. Cộng tương tự cho ba nút còn lại cho −0,15, −0,65 và −0,35. Hệ số minh họa không bị ép có tổng bằng một.
+
+Tập nguồn theo từng nhiệm vụ: T1 dùng {GATv2 FULL, MLP, RF_diagnostic}; T2 dùng {GATv2 FULL, MLP, RF_full}; TP dùng {GATv2 FULL, MLP, RF_diagnostic, max_z}; T0 dùng {GATv2 FULL, MLP, RF_STRICT}.
+
+Bộ tối ưu L-BFGS-B học hệ số trên logit OOF của phần fit, dùng loss theo nhiệm vụ và phạt L2. T2 dùng loss theo danh sách ứng viên. T1 và TP dùng mất mát nhị phân. Khi áp lên val, mô hình dùng đúng hợp đồng chuẩn hóa đã định. Tỷ trọng nguồn mô tả cách model dùng điểm, còn đối chứng mới kiểm tra giá trị riêng của truyền tin.
+
+@NOTE Mỗi nguồn chấm trên một thang khác nhau. P1 quy về cùng thang, nhân hệ số và cộng. Có thể kiểm tra từng số hạng trong tổng, nên người vận hành thấy nguồn nào đẩy điểm của Redis lên.
+
+
+Cột max_z được giữ để đối chiếu với bài toán ảnh hưởng. P1 T2 chỉ cộng ba nguồn đầu. Hình 3.8(A) minh họa bước này, còn Hình 3.8(B) đặt các phương pháp kết hợp cạnh nhau theo Hit@1.
+
+@IMG fig_ketHop_hieuChinh_3khung.png | 16 | Hình 3.8. (A) P1 tính tay tại Redis, (B) bốn cách kết hợp P0–P3 và G1–G3 với Hit@1 tìm gốc, (C) hiệu chỉnh nhiệt độ và ngưỡng từ chối trên 100 cặp dự báo ảnh hưởng.
+
+
+
+Đường dữ liệu tách điểm nguồn, điểm kết hợp và xác suất đã hiệu chỉnh. Hình 3.9 minh họa bước này.
+
+@IMG candidate_flow.png | 15.8 | Hình 3.9. Từ đặc trưng của Redis đến quyết định trả lời
+
+
+
+### 3.6.3. P2 – Huấn luyện chung với loss tổng có trọng số
+
+Bốn nhiệm vụ dùng chung một encoder và được huấn luyện cùng lúc với L = Σ λ_i · L_i, với ba cách chọn λ: cố định, theo độ bất định (công thức 1.8) và GradNorm. Điều kiện bắt buộc là dữ liệu của các nhiệm vụ phải khớp nhau theo ca, nhóm và thời điểm. Trên RCAEval, điều kiện này **không thỏa**: T0 dùng snapshot cấp hệ thống, T1 dùng hai cửa sổ thời gian, còn T2 và TP dùng snapshot sớm theo ca. Vì vậy P2 bốn nhiệm vụ được ghi nhận là **bị chặn (BLOCKED)** và chuyển sang hướng phát triển.
+
+### 3.6.4. P3 – Late Fusion bằng mạng Dense
+
+Đây là kiến trúc theo sơ đồ của người hướng dẫn. Với mỗi đối tượng x, ghép logit out-of-fold của MLP, GATv2 FULL, RF (và logit của nhiệm vụ liên quan khi khóa ca, danh mục và thời điểm cắt khớp nhau, ví dụ T2–TP) thành vector u(x), rồi đưa qua mạng Dense một lớp ẩn để ra kết quả cuối của từng nhiệm vụ:
+
+@EQ 3.9
+
+Trong đó, u là vector logit đã ghép rồi chuẩn hóa và chặn theo thống kê fit. W_1, W_2 và b_1, b_2 là trọng số và độ lệch của hai phép chiếu. z_Dense là logit cuối.
+
+Trong ví dụ một chiều ẩn, lấy hai đầu vào chuẩn hóa của Redis là (1, 1). Hàng trọng số (1, −0,5) cho 0,5. ELU giữ 0,5; khi suy luận, dropout tắt. Nếu hệ số ra bằng 2 và độ lệch bằng 0 thì logit là 1.
+
+Cùng điểm đầu vào ở Redis có thể tạo tương tác khác nhau qua lớp ẩn. Hình 3.10 minh họa bước này.
+
+@IMG dense.png | 15.8 | Hình 3.10. P1 cộng tuyến tính, Dense học tương tác giữa điểm nguồn
+
+@NOTE Dense có thể học rằng hai nguồn đồng ý mạnh mới đáng tin. Đổi lại, cách giải thích theo từng trọng số nguồn kém trực tiếp hơn P1.
+
+Đề án thử hai biến thể đầu kết hợp:
+
+- **(a) P3-Dense:** mạng Dense (một lớp ẩn 32 neuron, ELU, dropout 0,10 khi học) xử lý từng đối tượng độc lập; T2 dùng hàm mất mát listwise theo sự cố.
+- **(b) P3-GATv2:** thay mạng Dense bằng một lớp GATv2, cho phép các nút trao đổi logit với hàng xóm.
+
+Ba đối chứng bắt buộc cho P3-Dense: thay logit GATv2 bằng logit GATv2 **bỏ cạnh**; thay bằng logit GATv2 **xáo cạnh**; và **bỏ hẳn** kênh GATv2 (chỉ còn MLP + RF). Đây là bài học trực tiếp từ giai đoạn trước, khi bản P3 bỏ cạnh lại cho điểm cao hơn bản có cạnh.
+
+### 3.6.5. Kết hợp có cổng (gated fusion)
+
+P1 dùng một bộ hệ số cho cả nhiệm vụ. Gated fusion thử cho bộ kết hợp xem thông tin của từng đối tượng trước khi quyết định mức tin vào các nguồn. Cả ba biến thể chỉ học từ điểm OOF đã lưu.
+
+@EQ gate1
+
+Trong đó, G chỉ GATv2, R chỉ RF, i là đối tượng, b là tham số cổng dùng chung và s_i là điểm kết hợp.
+
+Cổng dùng một tỷ lệ cố định cho mọi đối tượng trong cùng nhiệm vụ và lượt fit.
+
+@EQ u_gate
+
+Trong đó, m_i là vector mô tả đối tượng, v và b là tham số tuyến tính và g_i là hệ số GATv2.
+
+Cổng có thể đổi tỷ trọng giữa hai nguồn khi độ bất thường hoặc vị trí thay đổi.
+
+@EQ gate3
+
+Trong đó, W và b tạo điểm chọn nguồn, π_i,m là tỷ trọng của nguồn m và s_i là tổng điểm.
+
+Softmax cho từng nguồn một phần của tổng tỷ trọng bằng một. max_z chỉ là nguồn bổ sung cho TP.
+
+Đặc trưng meta gồm bậc, quy mô cạnh, điểm PPR, chênh lệch điểm giữa các nguồn, độ tin cậy dẫn xuất và mặt nạ quan sát. G1 dùng hệ số chung, G2 cho hệ số biến thiên, còn G3 cho nhiều nguồn tham gia. Kết quả của các biến thể được đặt cạnh P1 để xem sự đánh đổi giữa hai trục.
+
+
+Hình đặt cạnh nhau trọng số cố định, cổng theo nút và hỗn hợp chuyên gia. Hình 3.11 minh họa bước này.
+
+@IMG gates.png | 15.8 | Hình 3.11. Ba cổng nhận cùng điểm nguồn nhưng phân bổ trọng số khác nhau
+
+
+
+### 3.6.6. Chống rò rỉ
+
+Nếu một logit đưa vào P1 hoặc P3 không phải out-of-fold, chương trình dừng và báo lỗi. Đây là kiểm tra bắt buộc, không phải khuyến nghị.
+
+@NOTE nếu "trưởng nhóm" (mạng kết hợp) được xem báo cáo mà các chuyên gia viết sau khi đã biết đáp án, trưởng nhóm sẽ học cách tin mù quáng vào họ. Vì vậy chỉ được dùng báo cáo viết khi chuyên gia chưa biết đáp án (out-of-fold).
+
+## 3.7. Quy trình đánh giá và so sánh
+
+### 3.7.1. Giao thức
+
+- Toàn bộ 735 ca RCAEval được dùng cho development và đánh giá bằng **kiểm định chéo**: 3 fold giữ riêng theo hệ thống (OB, SS, TT) và 11 fold giữ riêng theo loại lỗi. Các fold chồng lặp nhau (trục loại lỗi có 466 ca duy nhất trên 1.575 lượt chấm; trục hệ thống có 221 ca duy nhất trên 295 lượt), nên mọi bảng báo kèm số ca duy nhất. Corpus B dùng 5 họ giữ riêng (LOFO). Đề án **không có tập kiểm tra RCAEval độc lập** (xem mục 4.10).
+- Mỗi thí nghiệm có tệp đăng ký trước, chứa mã băm SHA-256 của mọi dữ liệu đầu vào, được commit trước khi chạy.
+- Ba seed 1305, 1306, 1307; cùng số epoch cho mọi biến thể; mỗi lần chỉ thay đổi một yếu tố.
+
+### 3.7.2. Cách so sánh các phương pháp
+
+Bảng 3.3 nêu mốc mạnh dùng để đọc kết quả của từng nhiệm vụ.
+
+@T Bảng 3.3. Mốc so sánh theo nhiệm vụ
+
+| Nhiệm vụ | Chỉ số chính | Mốc mạnh |
+| T0 | Macro-F1 | RF_STRICT |
+| T1 | AUC, FAR, recall | Luật probe đơn |
+| T2 | Hit@1, MRR | RF_full |
+| TP | AP | max_z |
+
+**Đọc bảng:** Mỗi phương pháp được so với mốc phù hợp trên cùng ca và fold. Khoảng tin cậy bootstrap ghép cặp cho biết độ bất định của chênh lệch. Độ lệch chuẩn giữa seed và kết quả theo từng hệ thống bổ sung thông tin về độ ổn định.
+
+Đối chứng bỏ cạnh hoặc xáo cạnh cho thấy phần kết quả thay đổi khi sửa quan hệ đầu vào của mạng. Khi các nguồn điểm vẫn giữ đặc trưng random walk, chỉ mức thay đổi của bước truyền tin được khảo sát. So sánh này cần được đọc cùng phép loại bỏ toàn bộ đặc trưng walk.
+
+### 3.7.3. Chọn phương pháp cho ứng dụng
+
+Ứng dụng ưu tiên kết quả development tốt nhất theo chỉ số của từng nhiệm vụ. Khi các phương pháp gần nhau, đề án xem độ ổn định giữa seed và khả năng giải thích kết quả. P1 dễ truy lại trọng số từng nguồn. P3-Dense dùng làm đối chiếu trên cùng ca. Với nhiệm vụ có từ chối, độ chính xác trên phần trả lời và độ phủ quyết định phương án nào hữu ích hơn.
+
+### 3.7.4. Hiệu chỉnh và ngưỡng tin cậy
+
+Hình 3.8(C) minh họa cách ngưỡng tin cậy chia 100 cặp dự báo ảnh hưởng thành ba nhóm: trả lời đúng, trả lời sai và từ chối.
+
+Độ tin cậy thô của mạng chưa phản ánh đúng tần suất dự đoán trúng. Đề án fit nhiệt độ trên dự đoán OOF của phần fit rồi áp nguyên nhiệt độ lên val.
+
+@EQ temperature
+
+Trong đó, z là vector điểm, p_j là xác suất cho lớp hoặc ứng viên j, T là nhiệt độ dương, NLL_OOF là mất mát log âm trên dự đoán ngoài fold của phần fit.
+
+Ví dụ thu gọn về Redis và cart, chênh logit là 2 thì T = 1 cho xác suất Redis khoảng 0,881. T = 2 cho khoảng 0,731. Redis vẫn đứng trước cart. Với đầu ra nhị phân, mã dùng sigmoid(z/T).
+
+@EQ ece
+
+Trong đó, B_b là bin độ tin cậy thứ b, N là số quyết định, acc là tỷ lệ đúng, conf là độ tin cậy trung bình.
+
+ECE cộng độ lệch giữa lời dự báo độ tin cậy và tỷ lệ đúng quan sát được, có trọng số theo số mẫu mỗi bin.
+
+Mục tiêu độ tin cậy của ứng dụng là 70% độ chính xác trên phần trả lời. Đề án chọn ngưỡng giữ được nhiều quyết định nhất trong số các ngưỡng có accuracy fit từ mức mục tiêu trở lên.
+
+@EQ 3.11
+
+Trong đó, γ là ngưỡng, Acc_fit là tỷ lệ đúng trong phần trả lời và Cov_fit là tỷ lệ được trả lời trên OOF của fit.
+
+Ví dụ độ tin cậy đã sắp xếp là 0,90, 0,80, 0,73 và 0,60, với ba quyết định đầu đúng. Ngưỡng 0,60 giữ cả bốn quyết định và đạt 75%, nên phủ rộng hơn các ngưỡng cao. Nếu quyết định ở 0,73 cũng sai, ngưỡng được chọn là 0,80, giữ hai quyết định đúng. Các mẫu bằng đúng ngưỡng được giữ cùng nhau.
+
+Gọi c(x) là độ tin cậy sau hiệu chỉnh của quyết định x. Ca có độ tin cậy dưới ngưỡng, hoặc không tìm được ngưỡng đủ điều kiện, được trả `abstain`. Mỗi kết quả sản phẩm vì vậy luôn đi kèm hai con số: **độ chính xác trên các ca được trả lời** và **tỷ lệ ca được trả lời (coverage)**.
+
+@NOTE giống một bác sĩ chỉ kết luận khi đủ chắc, còn ca chưa chắc thì chuyển hội chẩn. Con số "86% / 99,8%" nghĩa là: hệ thống trả lời 99,8% số ca, và trong các ca đó đúng 86%.
+
+## 3.8. Thiết kế ứng dụng
+
+### 3.8.1. Kiến trúc phần mềm
+
+
+Bảng 3.4 trình bày các thành phần phần mềm của ứng dụng.
+
+@T Bảng 3.4. Các thành phần phần mềm của ứng dụng
+
+| Thành phần | Công nghệ | Vai trò |
+|---|---|---|
+| API | Python, FastAPI, chạy bằng uvicorn tại 127.0.0.1 | Nhận snapshot, gọi Orchestrator, trả kết quả JSON |
+| Orchestrator | Python | Kiểm tra hợp đồng, gọi công cụ theo thứ tự, ghi trạng thái và vết |
+| Mô hình | PyTorch, PyTorch Geometric, scikit-learn | GATv2, RF và các mô-đun kết hợp |
+| Giao diện | HTML/JS, Three.js đóng gói cục bộ | Đồ thị 2D/3D, bảng điều tra, chat và vết công cụ |
+| Kiểm chứng | SHA-256, manifest | Mỗi checkpoint được kiểm tra mã băm trước khi nạp |
+| LLM giải thích (thăm dò) | Qwen2.5-3B, llama.cpp chạy cục bộ | Diễn giải kết quả bằng ngôn ngữ tự nhiên, không chọn công cụ |
+
+**Đọc bảng:** Lớp điều phối kiểm tra dữ liệu và giữ lý do của mỗi quyết định. Giao diện đọc trạng thái đó để trình bày ca được trả lời hay cần xem xét tiếp.
+
+
+### 3.8.2. Luồng xử lý một yêu cầu
+
+1) Người dùng tải JSON snapshot hoặc chọn một ca phát lại (replay).
+2) Orchestrator kiểm tra cú pháp, định danh, lọc theo thời điểm cắt và dựng đồ thị.
+3) Lần lượt chạy resolver (T0), T1 (P1), T2 (P1 hoặc P3-Dense), TP (max_z theo cặp hoặc P3-Dense) theo cấu hình đóng băng trong FREEZE.json.
+4) Mỗi tầng trả kết quả kèm trạng thái `ok`, `abstain`, `degraded` hoặc `missing_telemetry`.
+5) Advisor tạo gợi ý kiểm tra, mỗi gợi ý gắn bằng chứng và ghi rõ "cần con người xác nhận".
+6) Giao diện hiển thị đồ thị, ứng viên gốc, vùng ảnh hưởng, vết công cụ và lời giải thích.
+
+### 3.8.3. Các chức năng giải thích mới
+
+- **Đường lan truyền:** từ gốc dự đoán tới các nút bị ảnh hưởng, theo trọng số attention hoặc điểm PPR, hiển thị tối đa ba đường mạnh nhất.
+- **Đóng góp từng nguồn:** với P1 là trọng số và điểm của GATv2, MLP, RF; với P3-Dense là điểm của từng nguồn đầu vào.
+- **Công tắc phương pháp:** chuyển giữa "P1 (chính)" và "Late Fusion Dense (so sánh – thăm dò)" cho T2 và TP trên cùng một sự cố.
+- **Độ sâu đang dùng:** vùng lân cận và số bước mà mô hình đã sử dụng cho mỗi ứng viên.
+
+### 3.8.4. Nguyên tắc an toàn
+
+- Ứng dụng chỉ đọc, không có nút thực thi thay đổi lên cluster.
+- Kết quả phát lại (replay) và kết quả suy luận trực tiếp được gắn nhãn khác nhau, không lẫn lộn.
+- Phương pháp so sánh (P3-Dense) hiển thị nhãn "thăm dò"; mọi số liệu được ghi là "development – kiểm định chéo".
+- Thiếu checkpoint, sai mã băm hoặc đầu vào không tương thích đều dẫn tới `abstain` hoặc `degraded` có lý do, không làm dừng ứng dụng.
+
+### 3.8.5. Đề xuất xử lý sau chẩn đoán
+
+T4a bắt đầu từ luật chọn nhóm chỉ số lệch nhất tại dịch vụ do T2 xếp đầu. Đề án kiểm tra luật với cả gốc P1 và gốc thật, rồi thử hồi quy logistic và Random Forest trên độ lệch từng metric, thời điểm bắt đầu lệch, thống kê log và tín hiệu láng giềng. Tầng từ chối chọn ngưỡng từ dự đoán ngoài mẫu của phần fit trước khi chấm validation. Kết quả ở mục 4.9.6 quyết định quyền phát hành.
+
+T4b dùng playbook chung để hướng dẫn điều tra, kèm bằng chứng và các dịch vụ ưu tiên theo dõi. Khi T2 từ chối, playbook hướng dẫn thu thêm bằng chứng. Với snapshot đã đối chiếu, Workbench hiện họ lỗi LR, xác suất và nguồn fold. Ca trên ngưỡng đã lưu có nhãn Chắc chắn cao cùng bước kiểm tra và hành động theo họ. Ca dưới ngưỡng giữ hành động chung và thêm bước xác nhận. Mọi quyết định thuộc người vận hành.
+
+T3 ở chế độ thăm dò nhận đúng bản đề xuất JSON. Bộ kiểm tra chỉ chấp nhận câu có nguyên văn trong JSON, kể cả tên dịch vụ, con số và hành động. Nếu T2 từ chối hoặc kết quả sinh gặp lỗi, ứng dụng dùng mẫu cố định.
+
+## 3.9. Tiểu kết Chương 3
+
+Chương 3 đã trình bày giải pháp gồm: đồ thị tri thức động có bằng chứng; Bước 0 đo độ sâu cần thiết (K∗ = 2); các cải tiến để random walk thực sự đi được và mang tín hiệu lỗi; hai mô hình gốc MLP baseline và GATv2 FULL có cạnh nhiều loại, Jumping Knowledge và nút ảo; bốn cách kết hợp logit P0–P3, trong đó P1 là phương pháp chính và P3 Late Fusion mạng Dense là phương pháp so sánh; so sánh kết quả với đối chứng cạnh; hiệu chỉnh và mục tiêu độ tin cậy 70%; và thiết kế ứng dụng cục bộ có giải thích. Chương 4 trình bày việc triển khai và kết quả.

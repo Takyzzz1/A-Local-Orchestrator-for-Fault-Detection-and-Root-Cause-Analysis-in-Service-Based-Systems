@@ -1,0 +1,22 @@
+﻿{
+  "schema_version": "logrca-gnn12-sandbox-protocol-v1",
+  "class_config": "results/gnn0-development-v8/config.json",
+  "class_config_sha256": "b780c5c53774657eafcbe545c36c572891fe3d01be311b59d68735070375950d",
+  "pilot": {
+    "scenario_id": "deployment-scale-zero-service-unavailable",
+    "root_class": "Deployment",
+    "affected_class_candidate": "KubernetesService",
+    "observed_topology_class": "Pod",
+    "train_groups": 3,
+    "validation_groups": 2,
+    "normal_check": "Deployment available and TCP memcached version probe succeeds",
+    "fault_check": "Deployment scales to zero, Service has no ready endpoints, and TCP application probe fails",
+    "recovery_check": "Same Deployment and Service UIDs, replacement Pod and application probe succeeds"
+  },
+  "minimum_pilot_reviewed_groups_per_train_cell": 3,
+  "minimum_pilot_reviewed_groups_per_validation_cell": 2,
+  "minimum_full_cohort_reviewed_groups_per_train_cell": 20,
+  "minimum_full_cohort_reviewed_groups_per_validation_cell": 10,
+  "test_materialized": false,
+  "scope": "Minimum evidence floors selected for planning, not statistical acceptance thresholds"
+}

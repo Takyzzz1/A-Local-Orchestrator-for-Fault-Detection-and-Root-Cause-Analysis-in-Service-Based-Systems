@@ -1,0 +1,516 @@
+# CHƯƠNG 4. TRIỂN KHAI, THỰC NGHIỆM VÀ ĐÁNH GIÁ
+
+Chương này trình bày kết quả theo đúng thứ tự thực hiện: đo độ sâu (Bước 0), sửa random walk (Bước 1), hai mô hình gốc MLP và GATv2 FULL (Bước 2), các cách kết hợp logit (Bước 3), chọn và đóng băng sản phẩm (Bước 4), rồi đến ứng dụng. Mọi con số là kết quả **development – kiểm định chéo**, có mã băm SHA-256 lưu trong kho mã.
+
+## 4.1. Môi trường triển khai
+
+
+Bảng 4.1 trình bày môi trường phần mềm và phần cứng.
+
+@T Bảng 4.1. Môi trường phần mềm và phần cứng
+
+| Hạng mục | Cấu hình |
+|---|---|
+| Máy chạy | Máy cá nhân Windows, suy luận và huấn luyện bằng CPU |
+| Ngôn ngữ | Python 3 |
+| Thư viện chính | PyTorch, PyTorch Geometric, scikit-learn, NumPy, PyArrow |
+| Ứng dụng | FastAPI, uvicorn và giao diện web chạy cục bộ |
+| Kiểm thử | pytest và jsonschema |
+| Huấn luyện | 3 seed (1305, 1306, 1307), 15 epoch như nhau cho GATv2 và MLP |
+| Quản lý kết quả | Kho Git `LogRCA`; mỗi bước có tệp đăng ký trước và manifest SHA-256 |
+
+**Đọc bảng:** Các lượt chạy báo cáo dùng CPU cục bộ. Kết quả thời gian ở phần ứng dụng bao gồm kiểm tra tệp và nạp checkpoint.
+
+
+@NOTE toàn bộ huấn luyện và suy luận chạy được trên CPU của máy cá nhân. Mô hình nhỏ, phù hợp mục tiêu chạy cục bộ, không cần GPU hay dịch vụ đám mây.
+
+## 4.2. Giao thức thực nghiệm
+
+Mỗi lượt giữ riêng một hệ thống hoặc một loại lỗi như Hình 4.1(A). Hai trục có thể chứa cùng ca. Hình 4.1(B) mô tả các bước học trên fit và chấm trên val. Hình 4.1(C) ghi kết quả kiểm toán trùng ID giữa danh mục từng dự kiến dành riêng và tập refit.
+
+@IMG fig_giaothuc_danhgia_3khung.png | 16 | Hình 4.1. Giao thức đánh giá: (A) hai trục kiểm định chéo, (B) học trên fit và chấm trên val trong mỗi fold, (C) kiểm toán phát hiện “holdout” trùng 735/735 ca.
+
+
+
+
+Bảng 4.2 trình bày cách chia dữ liệu cho thực nghiệm.
+
+@T Bảng 4.2. Cách chia dữ liệu cho thực nghiệm
+
+| Bộ dữ liệu | Cách chia | Số fold | Số ca duy nhất / lượt chấm | Dùng cho |
+|---|---|---|---|---|
+| RCAEval v2 (735 ca) | Giữ riêng theo loại lỗi | 11 | 466 / 1.575 | T1, T2, TP |
+| RCAEval v2 (735 ca) | Giữ riêng theo hệ thống (OB, SS, TT) | 3 | 221 / 295 | T1, T2, TP |
+| Corpus B (168 sự cố) | Giữ riêng từng họ (LOFO) | 5 | 168 / 168 | T1, T2, TP |
+
+**Đọc bảng:** Đếm ca duy nhất riêng với lượt val làm rõ việc lặp ca qua các fold. Corpus B cung cấp một phép kiểm tra độ ổn định theo họ khác với RCAEval.
+
+
+Trong mỗi fold, mọi tham số (độ sâu L, cửa sổ K, hệ số α, trọng số kết hợp, nhiệt độ, ngưỡng) chỉ được chọn trên phần **fit**; phần **val** chỉ dùng để chấm từng lượt. Tổng hợp development vẫn được dùng để chọn phương pháp. Khoảng tin cậy 95% được tính bằng bootstrap ghép cặp theo fold hoặc họ.
+
+@NOTE "giữ riêng theo hệ thống" nghĩa là: học trên hai hệ thống, kiểm tra trên hệ thống thứ ba chưa từng thấy. Đây là phép thử khó và gần với thực tế: đưa công cụ sang một hệ thống mới.
+
+## 4.3. Kết quả Bước 0 – Độ sâu cần thiết
+
+
+Bảng 4.3 trình bày quy mô đồ thị (trung vị theo ca) và khoảng cách từ gốc tới nạn nhân xa nhất.
+
+@T Bảng 4.3. Quy mô đồ thị (trung vị theo ca) và khoảng cách từ gốc tới nạn nhân xa nhất
+
+| Tập / hệ thống | Số nút | Số cạnh | Nút cụt | Đường kính có hướng / vô hướng | Ca có ảnh hưởng |
+|---|---|---|---|---|---|
+| RCAEval · OB | 13 | 0 | 13 | 0 / 0 | 33 |
+| RCAEval · SS | 21 | 12 | 14 | 3 / 6 | 161 |
+| RCAEval · TT | 70 | 0 | 70 | 0 / 0 | 35 |
+| RCAEval · tổng | 21 | 9 | 14 | 2 / 3 | 229 |
+| Corpus B | 7 | 5 | 4 | 1 / 4 | 168 |
+
+**Đọc bảng:** Sock Shop có đồ thị quan sát dày hơn trên thước đo trung vị. Khoảng cách trong các ca có ảnh hưởng giúp chọn độ sâu thử nghiệm, còn đường kính chỉ mô tả cấu trúc.
+
+
+
+Bảng 4.4 trình bày độ dài thực tế của random walk (số bước đi qua cạnh, trung bình qua 3 seed).
+
+@T Bảng 4.4. Độ dài thực tế của random walk (số bước đi qua cạnh, trung bình qua 3 seed)
+
+| Hệ thống | Walk cũ: trung bình bước đi qua cạnh | Walk mới: trung bình bước đi qua cạnh |
+|---|---|---|
+| OB | 0,31 | 7,64 |
+| SS | 0,60 | 11,14 |
+| TT | 0,40 | 4,88 |
+
+**Đọc bảng:** Walk mới đi được nhiều cạnh hơn, với mức tăng khác nhau giữa hệ thống. Tỷ lệ walk ngắn còn cao ở Train Ticket, phù hợp với đồ thị thưa.
+
+
+Ba nhận xét chính:
+
+- **Walk cũ gần như không đi được bước nào.** Dù cho phép tối đa 12 bước, trung bình chỉ đi được 0,3–0,6 bước vì dừng ngay ở nút cụt. Nhận định "random walk quá ngắn" của người hướng dẫn được xác nhận bằng số liệu.
+- **Dữ liệu không cần nhìn sâu.** Độ sâu cần thiết K∗ = 2 (phân vị 90% của 567 cặp gốc–nạn nhân). Không có sự cố nào cần từ 4 bước trở lên. 16 ca cần 3 bước đều thuộc Train Ticket.
+- **Đồ thị RCAEval rất thưa.** Trung vị số cạnh của OB và TT bằng 0: phần lớn sự cố ở hai hệ thống này không có cạnh gọi nào trong đồ thị, vì RCAEval không cung cấp trace cho mọi hệ thống và cạnh phải lấy từ tài liệu kiến trúc. Chỉ Sock Shop có đồ thị đủ dày. Đây là giới hạn quan trọng khi đọc các kết quả về đóng góp của truyền tin.
+
+@NOTE nếu tòa nhà chỉ có hai tầng thì thang máy đi được 20 tầng cũng không giúp gì thêm. Walk mới đã đi được xa (7–11 bước ở OB, SS), nhưng vì gốc thường chỉ cách nạn nhân 1–2 bước, phần đi xa hơn chủ yếu mang thông tin cấu trúc chung chứ không trực tiếp chỉ ra gốc.
+
+## 4.4. Kết quả Bước 1 – Random walk đủ sâu
+
+Trên RCAEval, PPR chọn **α = 0,15 ở cả 14/14 fold**, tương ứng khoảng 0,18 bước kỳ vọng. Lưới đã được mở rộng xuống 0,15 mà dữ liệu vẫn chọn giá trị nhỏ nhất, nhất quán với kết quả Bước 0: tín hiệu tìm gốc nằm rất gần dịch vụ gốc.
+
+
+Bảng 4.5 trình bày gNN2 – Hit@1 khi thêm từng đặc trưng random walk vào GATv2 hai lớp (trục loại lỗi / trục hệ thống).
+
+@T Bảng 4.5. T2 – Hit@1 khi thêm từng đặc trưng random walk vào GATv2 hai lớp (trục loại lỗi / trục hệ thống)
+
+| Biến thể | Cạnh thật | Xáo cạnh | Bỏ cạnh |
+|---|---|---|---|
+| GATv2 gốc (không đặc trưng walk) | 0,7457 / 0,7524 | 0,7436 / 0,7511 | 0,7637 / 0,7703 |
+| + Walk hai chiều và restart | 0,7642 / 0,7569 | 0,7565 / 0,7525 | 0,7606 / 0,7706 |
+| + PPR theo ứng viên | 0,7811 / 0,7612 | 0,7703 / 0,7585 | 0,8230 / 0,7971 |
+| RF_full (mốc mạnh nhất) | 0,8322 / 0,8647 | – | – |
+| RF + PPR | 0,8455 / 0,8857 | – | 0,8467 / 0,8907 |
+
+**Đọc bảng:** PPR nâng điểm GATv2 trong bước thử đặc trưng, nhưng bản bỏ cạnh cũng có thể đạt điểm cao hơn. Kết quả này dẫn tới việc giữ đối chứng trong các bước sau.
+
+
+Các kết quả khác của Bước 1: với T0, biến thể GATv2 tốt nhất chỉ đạt Macro-F1 0,2417 so với RF_STRICT 0,3462. Với T1 trên Corpus B, GATv2 + PPR đạt AUC 0,9612 so với luật probe 0,9467, nhưng khoảng tin cậy chạm 0 (CI [0; +0,0437]). Bước 1 cho thấy **PPR là đặc trưng có ích nhất**, nên được giữ cho Bước 2.
+
+## 4.5. Kết quả Bước 2 – MLP baseline và GATv2 FULL
+
+
+Bảng 4.6 trình bày kết quả hai mô hình gốc (P0) trên development.
+
+@T Bảng 4.6. Kết quả hai mô hình gốc (P0) trên development
+
+| Nhiệm vụ / trục | Ca duy nhất | Mốc mạnh nhất | MLP | GATv2 cũ | GATv2 FULL | Bỏ cạnh | Xáo cạnh |
+|---|---|---|---|---|---|---|---|
+| T1 · RCAEval · loại lỗi (AUC) | 466 | RF 0,9402 | 0,9352 | 0,9375 | 0,9600 | 0,9420 | 0,9588 |
+| T1 · RCAEval · hệ thống (AUC) | 221 | MLP 0,9668 | 0,9668 | 0,9597 | 0,9770 | 0,9774 | 0,9776 |
+| T2 · RCAEval · loại lỗi (Hit@1) | 466 | RF_full 0,8316 | 0,8099 | 0,7457 | 0,8412 | 0,8063 | 0,8193 |
+| T2 · RCAEval · hệ thống (Hit@1) | 221 | RF_full 0,8676 | 0,8331 | 0,7524 | 0,8621 | 0,8314 | 0,8518 |
+| TP · RCAEval · loại lỗi (AP) | 466 | max_z 0,9654 | 0,9443 | 0,9564 | 0,9578 | 0,9517 | 0,9541 |
+| TP · RCAEval · hệ thống (AP) | 221 | RF 0,9497 | 0,9271 | 0,9145 | 0,9329 | 0,9350 | 0,9294 |
+| T0 · RCAEval · hệ thống (Macro-F1) | 89 | RF_STRICT 0,3296 | 0,1972 | 0,1993 | 0,1507 | 0,1345 | 0,1501 |
+| T1 · Corpus B (AUC) | 168 | MLP 0,9476 | 0,9476 | 0,9529 | 0,9443 | 0,9531 | 0,9418 |
+| T2 · Corpus B (Hit@1) | 168 | MLP 0,8156 | 0,8156 | 0,3333 | 0,8156 | 0,3333 | 0,3481 |
+| TP · Corpus B (AP) | 168 | MLP 0,9631 | 0,9631 | 0,9506 | 0,9722 | 0,9511 | 0,9654 |
+
+**Đọc bảng:** GATv2 FULL cải thiện đáng kể so với GATv2 cũ ở tìm gốc, với nhiều thay đổi cùng lúc. So cùng bộ đặc trưng với MLP giúp xem phần truyền tin còn có ích bao nhiêu.
+
+
+RCAEval thiếu dữ liệu probe để dùng mốc tương ứng của T1.
+
+
+Bảng 4.7 trình bày gNN2 – ablation GATv2 FULL trên RCAEval (Hit@1, trục loại lỗi / trục hệ thống).
+
+@T Bảng 4.7. T2 – ablation GATv2 FULL trên RCAEval (Hit@1, trục loại lỗi / trục hệ thống)
+
+| Cấu hình | Hit@1 | Thay đổi so với FULL |
+|---|---|---|
+| GATv2 FULL (L chọn trên fit) | 0,8412 / 0,8621 | – |
+| Độ sâu L = 2 / 3 / 4 / 6 | 0,8340 / 0,8356 / 0,8493 / 0,8445 (loại lỗi) | – |
+| | 0,8596 / 0,8598 / 0,8824 / 0,8811 (hệ thống) | – |
+| Bỏ Jumping Knowledge | 0,8231 / 0,8355 | −0,018 / −0,027 |
+| Bỏ nút ảo | 0,8225 / 0,8346 | −0,019 / −0,028 |
+| Bỏ RWPE | 0,8299 / 0,8517 | −0,011 / −0,010 |
+| Bỏ PPR | 0,8011 / 0,7992 | −0,040 / −0,063 |
+| Bỏ embedding walk | 0,8376 / 0,8672 | −0,004 / +0,005 |
+| Bỏ toàn bộ đặc trưng random walk | 0,8006 / 0,7955 | −0,041 / −0,067 |
+| Cạnh vô hướng | 0,8302 / 0,8620 | −0,011 / 0,000 |
+| Bỏ cạnh (nút cô lập) | 0,8063 / 0,8314 | −0,035 / −0,031 |
+| Xáo cạnh | 0,8193 / 0,8518 | −0,022 / −0,010 |
+| MLP baseline (cùng đặc trưng) | 0,8099 / 0,8331 | −0,031 / −0,029 |
+
+**Đọc bảng:** Bỏ toàn bộ đặc trưng walk làm giảm Hit@1 trên cả hai trục. Bỏ PPR cũng làm điểm giảm, nhưng các mô hình đối chứng có thể dùng thông tin trùng nhau.
+
+
+Đọc kết quả:
+
+- **GATv2 FULL tăng mạnh so với GATv2 cũ:** +0,096 / +0,110 Hit@1. Hai cấu hình khác nhau ở cả kiến trúc và đặc trưng đầu vào.
+- **Random walk có đóng góp đo được:** bỏ toàn bộ đặc trưng random walk làm mất 0,041 / 0,067; bỏ riêng PPR cũng làm điểm giảm đáng kể. Các mức giảm của từng đối chứng không cộng dồn. Jumping Knowledge và nút ảo mỗi thành phần đóng góp thêm khoảng 0,02–0,03.
+- **GATv2 FULL hơn MLP** khoảng 0,03 trên cả hai trục: truyền tin có giá trị nhất định khi đã có đặc trưng random walk.
+- **Độ sâu:** L = 4 cho điểm cao nhất trên val, nhưng đề án **không** chọn lại L theo điểm val (để tránh chọn theo dữ liệu chấm); L chính thức vẫn được chọn trên fit.
+- **So với mốc:** GATv2 FULL gần RF_full trong T2. TP và T0 vẫn dưới mốc mạnh nhất.
+
+
+
+So sánh dưới đây lấy FULL đã chọn độ sâu trên fit làm mốc. Hình 4.2 minh họa bước này.
+
+@IMG ablation.png | 15.8 | Hình 4.2. Hit@1 giảm khi bỏ đặc trưng walk, JK, nút ảo và cạnh
+
+## 4.6. Kết quả Bước 3 – Các cách kết hợp logit
+
+
+Bảng 4.8 trình bày so sánh các cách kết hợp trên RCAEval (trục loại lỗi / trục hệ thống).
+
+@T Bảng 4.8. So sánh các cách kết hợp trên RCAEval (trục loại lỗi / trục hệ thống)
+
+| Nhiệm vụ (chỉ số) | Mốc mạnh nhất | MLP (P0) | GATv2 FULL (P0) | P1 | P3-Dense | P3-GATv2 |
+|---|---|---|---|---|---|---|
+| T1 (AUC) | 0,9402 / 0,9668 | 0,9352 / 0,9668 | 0,9600 / 0,9770 | 0,9594 / **0,9815** | 0,9588 / 0,9812 | 0,9555 / 0,9670 |
+| T2 (Hit@1) | 0,8316 / 0,8676 | 0,8099 / 0,8331 | 0,8412 / 0,8621 | **0,8607 / 0,8814** | 0,8231 / 0,8549 | 0,8040 / 0,8372 |
+| TP (AP) | **0,9654** / 0,9497 | 0,9443 / 0,9271 | 0,9578 / 0,9329 | 0,9430 / 0,9361 | 0,9499 / 0,9345 | 0,9463 / 0,9216 |
+| T0 (Macro-F1) | – / **0,3296** | – / 0,1972 | – / 0,1507 | – / 0,1753 | – / 0,2303 | – / 0,2048 |
+
+**Đọc bảng:** P1 đứng đầu các cách fusion đã chạy cho T2 trên hai trục. P2 dừng ở điều kiện dữ liệu, vì vậy không có điểm để so trực tiếp.
+
+
+
+Bảng 4.9 trình bày p3 Late Fusion mạng Dense và các đối chứng (trục loại lỗi / trục hệ thống).
+
+@T Bảng 4.9. P3 Late Fusion mạng Dense và các đối chứng (trục loại lỗi / trục hệ thống)
+
+| Nhiệm vụ | P3-Dense | Dense không có GATv2 | Dense với GATv2 bỏ cạnh | Dense với GATv2 xáo cạnh |
+|---|---|---|---|---|
+| T1 (AUC) | 0,9588 / 0,9812 | 0,9493 / 0,9759 | 0,9524 / 0,9822 | 0,9582 / 0,9809 |
+| T2 (Hit@1) | 0,8231 / 0,8549 | 0,8120 / 0,8280 | 0,8170 / 0,8504 | 0,8168 / 0,8537 |
+| TP (AP) | 0,9499 / 0,9345 | 0,9497 / 0,9544 | 0,9543 / 0,9373 | 0,9496 / 0,9319 |
+| T0 (Macro-F1) | – / 0,2303 | – / 0,1817 | – / 0,2422 | – / 0,2567 |
+
+**Đọc bảng:** Dense nhạy với bài toán và nguồn bên dưới. Các biến thể bỏ, xáo hoặc bỏ hẳn kênh GATv2 giúp tách những thay đổi khác nhau.
+
+
+
+Bảng 4.10 trình bày trọng số học được trong P1 (trung bình qua fold và seed).
+
+@T Bảng 4.10. Trọng số học được trong P1 (trung bình qua fold và seed)
+
+| Nhiệm vụ / trục | w GATv2 FULL [CI 95%] | w MLP | w RF | w max_z |
+|---|---|---|---|---|
+| T1 · loại lỗi | 1,1802 [1,1035; 1,2571] | 0,6185 | 1,2395 | – |
+| T1 · hệ thống | 1,0524 [1,0133; 1,1167] | 0,5082 | 1,4008 | – |
+| T2 · loại lỗi | 1,1637 [1,0087; 1,3079] | 0,0424 | 1,6470 | – |
+| T2 · hệ thống | 0,8241 [0,7059; 0,9331] | 0,1925 | 1,9639 | – |
+| TP · loại lỗi | 0,4451 [0,3364; 0,5503] | 0,1524 | 0,8579 | 0,9407 |
+| TP · hệ thống | 0,3781 [0,0521; 0,6026] | 0,0175 | 0,6255 | 0,4386 |
+| T0 · hệ thống | 0,1084 [0,0000; 0,1886] | 0,2493 | 0,0000 | – |
+
+**Đọc bảng:** Trọng số đo cách P1 phối hợp các điểm đã chuẩn hóa. Một trọng số dương cần được đọc cùng đối chứng cạnh trước khi diễn giải vai trò của truyền tin.
+
+
+
+Bảng 4.11 trình bày độ ổn định giữa các seed – T2 trên Corpus B (Hit@1).
+
+@T Bảng 4.11. Độ ổn định giữa các seed – T2 trên Corpus B (Hit@1)
+
+| Phương pháp | Seed 1305 | Seed 1306 | Seed 1307 | Độ lệch chuẩn |
+|---|---|---|---|---|
+| MLP (P0) | 0,8200 | 0,8133 | 0,8133 | 0,0038 |
+| GATv2 FULL (P0) | 0,7533 | 0,9467 | 0,7467 | 0,1136 |
+| P1 | 0,8200 | 0,9467 | 0,8133 | 0,0751 |
+| P3-Dense | 0,7267 | 0,9467 | 0,8800 | 0,1128 |
+| P3-GATv2 | 0,9200 | 0,9533 | 0,6733 | 0,1529 |
+
+**Đọc bảng:** Kết quả T2 Corpus B vẫn đổi theo seed. P1 có SD thấp hơn Dense trên các lượt ghi trong bảng.
+
+
+**P2 (huấn luyện chung bốn nhiệm vụ)** không chạy được trên RCAEval vì dữ liệu của bốn nhiệm vụ không khớp nhau theo ca, nhóm và thời điểm (mục 3.6.3); kết quả được ghi là bị chặn.
+
+
+
+Các mốc GATv2 cũ, RF_full, FULL, P1 và Dense được đặt trên cùng thang. Hình 4.3 minh họa bước này.
+
+@IMG hit1.png | 15.8 | Hình 4.3. Hit@1 T2 theo hai trục và khoảng bootstrap theo fold
+
+### 4.6.1. Kết hợp trọng số thích nghi (G1, G2, G3)
+
+
+Bảng 4.12 trình bày kết hợp trọng số thích nghi so với P1 và P3-Dense trên RCAEval (trục loại lỗi / trục hệ thống).
+
+@T Bảng 4.12. Kết hợp trọng số thích nghi so với P1 và P3-Dense trên RCAEval (trục loại lỗi / trục hệ thống)
+
+| Nhiệm vụ (chỉ số) | P1 | P3-Dense | G1 | G2 | G3 |
+|---|---|---|---|---|---|
+| T1 (AUC) | 0,9594 / 0,9815 | 0,9588 / 0,9812 | 0,9608 / 0,9797 | 0,9623 / 0,9800 | 0,9570 / 0,9794 |
+| T2 (Hit@1) | 0,8607 / 0,8814 | 0,8231 / 0,8549 | 0,8500 / 0,8724 | 0,8545 / 0,8837 | 0,8458 / 0,8759 |
+| TP (AP) | 0,9430 / 0,9361 | 0,9499 / 0,9345 | 0,9435 / 0,9330 | 0,9523 / 0,9296 | 0,9432 / 0,9308 |
+
+**Đọc bảng:** Một cách phân bổ trọng số có thể khá hơn ở một trục rồi mất điểm ở trục khác. Các chênh lệch so với P1 còn nhỏ khi xét chung hai trục.
+
+
+Biến thể tốt nhất là G2, nhưng chênh lệch so với P1 (trung bình hai trục) đều nhỏ và khoảng tin cậy chứa 0: T1 +0,0007 [−0,0010; +0,0025], T2 −0,0019 [−0,0066; +0,0030], TP +0,0013 [−0,0061; +0,0078]. Với T2 trên trục hệ thống, G2 đạt 0,8837 nhưng bản dùng GATv2 xáo cạnh còn đạt 0,8844. Trên Corpus B, G3 đạt T2 Hit@1 0,8600 với độ lệch chuẩn 0,0751, bằng P1; G1 và G2 dao động nhiều hơn (SD 0,1136). P1 giữ vai trò chính vì có kết quả cân bằng hơn giữa hai trục.
+
+
+Hình 4.4 minh họa phân phối trọng số dành cho GATv2 của G2 theo hệ thống (OB, SS, TT) cho ba nhiệm vụ.
+
+@IMG g2_histogram.png | 15 | Hình 4.4. Phân phối trọng số dành cho GATv2 của G2 theo hệ thống (OB, SS, TT) cho ba nhiệm vụ
+
+
+Các đường phân phối cho thấy bộ kết hợp dùng GATv2 nhiều hay ít tùy nhiệm vụ và hệ thống. Đây là trọng số học được trên development. Chúng không phải là xác suất mô hình đúng hay phép đo đóng góp nhân quả của cạnh.
+
+### 4.6.2. Đọc kết quả các cách kết hợp
+
+- **P1 đạt điểm cao nhất trong các cách fusion được xét cho T2 và vượt mốc RF_full đăng ký:** Hit@1 0,8607 / 0,8814 so với RF_full 0,8316 / 0,8676, mức tăng +0,0291 (CI 95% [0,0154; 0,0440]) và +0,0138 (CI [0,0065; 0,0248]). Mức hơn RF đầy đủ ổn định theo phép lấy mẫu lại các fold của development.
+- **P1 sử dụng kênh điểm GATv2:** trọng số của GATv2 dương rõ rệt ở T1, T2 và TP (khoảng tin cậy không chứa 0). Trọng số này mô tả đầu vào được dùng. Cần xét đối chứng để quy phần cải thiện cho truyền tin.
+- **Đối chứng fusion chưa chứng minh đóng góp riêng của truyền tin:** khi thay GATv2 bằng bản bỏ cạnh, P1 vẫn đạt 0,8580 / 0,8791, chỉ giảm 0,0027 / 0,0024. Đối chứng thay logit GATv2 và vẫn giữ đặc trưng walk ở các nguồn theo hợp đồng thí nghiệm. So sánh này chưa tách định lượng phần tăng riêng của từng nguồn. Các kết quả hỗ trợ giá trị của đặc trưng random walk và kết hợp nguồn. Giá trị riêng của truyền tin cần được nghiên cứu thêm.
+- **P3-Dense gần P1 ở T1** (0,9588 / 0,9812 so với 0,9594 / 0,9815) **nhưng kém hơn ở T2** và dao động giữa các seed nhiều hơn. Trên tập dữ liệu cỡ vài trăm ca, cộng có trọng số (ít tham số) ổn định hơn mạng Dense (nhiều tham số hơn).
+- **TP:** không phương pháp kết hợp nào vượt max_z trên trục loại lỗi; trên trục hệ thống, Dense không có GATv2 đạt 0,9544, cao hơn mốc RF 0,9497.
+- **T0:** mọi cách kết hợp đều dưới 0,3; nhiệm vụ này vẫn cần resolver luật.
+
+@NOTE P1 tổng hợp các nguồn quan sát. Trọng số cho thấy từng điểm đi vào kết quả ra sao. Thay điểm từ bản bỏ cạnh giúp kiểm tra riêng ảnh hưởng của truyền tin.
+
+## 4.7. Kết quả Bước 4 – Chọn, hiệu chỉnh và đóng băng sản phẩm
+
+
+Bảng 4.13 trình bày kết quả tốt nhất hiện đạt và đánh đổi của phương án thay thế. Nguồn là development – kiểm định chéo.
+
+@T Bảng 4.13. Kết quả tốt nhất hiện đạt
+
+| Nhiệm vụ | Phương pháp đang dùng | Loại lỗi: đúng / phủ | Hệ thống: đúng / phủ | Phương án thay thế và đánh đổi |
+| T1 | P1 | 79,78% / 99,83% | 85,88% / 100% | P3-Dense có AUC gần P1, đổi lại khó truy từng trọng số nguồn |
+| T2 | P1 | 86,30% / 99,83% | 88,31% / 99,55% | Dense phủ 100% cả hai trục, đúng 82,50% / 85,31% |
+| TP | max_z sớm | 77,90% / 100% | 79,93% / 86,73% | E1-GATv2 đúng 86,60% / 87,27%, phủ 51,82% / 47,10% |
+| T0 | Bộ luật | — | 100% / 58,43% | GATv2 kết hợp luật đúng 99,37%, phủ 59,18% |
+| T4a | LR theo snapshot đã đối chiếu | 74,37% / 100% | 82,82% / 100% | Các mức chọn lọc của LR/RF tương ứng trong Bảng 4.19 |
+
+**Đọc bảng:** Với TP, max_z ưu tiên độ phủ, còn E1-GATv2 chính xác hơn trên phần trả lời. Độ phủ 100% của T4a là chế độ chấm bắt buộc, không biểu thị phạm vi có kết quả LR lưu sẵn trên giao diện.
+
+Ghi chú: T1 và T2 chấm theo ca (T1 phải đúng cả hai cửa sổ của ca); TP chấm theo từng cặp dịch vụ–horizon có nhãn; T0 chấm theo dịch vụ. Với TP trên trục hệ thống, fold giữ riêng Sock Shop từ chối toàn bộ nên coverage còn 86,73%.
+
+
+Bảng 4.14 trình bày chọn phương pháp cho sản phẩm (điểm development trung bình hai trục).
+
+@T Bảng 4.14. Chọn phương pháp cho sản phẩm (điểm development trung bình hai trục)
+
+| Nhiệm vụ | Phương pháp chọn | Điểm | Các ứng viên gần nhất |
+|---|---|---|---|
+| T1 | P1 | AUC 0,9705 (SD 0,0006) | P3-Dense 0,9700; GATv2 FULL 0,9685 |
+| T2 | P1 | Hit@1 0,8711 (SD 0,0027) | GATv2 FULL 0,8517; RF_full 0,8496 |
+| TP | max_z sớm | AP 0,9565 (SD 0) | P3-Dense không GATv2 0,9520; RF 0,9476 |
+| T0 | Resolver luật | – | Mô hình tốt nhất (RF_STRICT) chỉ 0,3296; mô hình chỉ làm gợi ý |
+
+**Đọc bảng:** P1 được chọn cho phát hiện lỗi và tìm gốc. Phân tích ảnh hưởng giữ max_z sớm và vai trò dịch vụ giữ resolver.
+
+
+
+Bảng 4.15 trình bày cấu hình đã đóng băng cho sản phẩm.
+
+@T Bảng 4.15. Cấu hình đã đóng băng cho sản phẩm
+
+| Nhiệm vụ | Phương pháp | L / K / α | Nhiệt độ T | Ngưỡng tin cậy | Ghi chú |
+|---|---|---|---|---|---|
+| T1 | P1 (GATv2 FULL, MLP, RF) | 6 / 4 / 0,15 | 0,8834 | 0,5013 | Refit trên 735 ca dev |
+| T2 | P1 (GATv2 FULL, MLP, RF_full) | 6 / 3 / 0,15 | 1,0193 | 0,1751 | Refit trên 735 ca dev |
+| TP | max_z sớm theo cặp | – | 0,8767 | 0,5000 | Hiệu chỉnh trên 813 cặp từ 159 ca |
+| T0 | Resolver v2-rule | – | – | 0,5000 | Bảng tầng tin cậy khóa theo mã băm |
+| T2, TP | P3-Dense (so sánh) | – | – | theo fit | Refit trong 97 giây CPU, kiểm tra nạp lại khớp logit |
+
+**Đọc bảng:** Temperature và ngưỡng được đóng băng theo từng nhiệm vụ. Giá trị ghi trong bảng là cấu hình sản phẩm chứ không phải ngưỡng tối ưu riêng trên từng val.
+
+
+Hiệu chỉnh nhiệt độ thay đổi ECE rất ít: T1 từ 0,0360 lên 0,0402 (loại lỗi) và từ 0,0406 xuống 0,0383 (hệ thống); T2 từ 0,0745 lên 0,0765 và từ 0,0761 lên 0,0770. Xác suất của P1 vốn đã gần đúng với tần suất thực tế, nên nhiệt độ gần 1.
+
+@NOTE kết quả sản phẩm đọc như sau: khi gặp một sự cố ở hệ thống chưa từng thấy, công cụ tìm gốc trả lời 99,6% số ca và đúng 88,3% trong số đó; các ca còn lại được báo "chưa đủ chắc chắn" để người vận hành tự kiểm tra.
+
+
+
+Ví dụ một lượt val T2 giữ riêng Sock Shop. Ngưỡng đánh dấu được chọn từ fit. Hình 4.5 minh họa bước này.
+
+@IMG calibration.png | 15.8 | Hình 4.5. Reliability trước và sau temperature scaling, cùng đường risk–coverage
+
+
+
+Mỗi dấu biểu diễn một nhiệm vụ trên một trục development. Hình 4.6 minh họa bước này.
+
+@IMG product.png | 15.8 | Hình 4.6. Độ chính xác trên phần được trả lời và coverage của các nhiệm vụ
+
+### 4.7.1. Vì sao TP dùng max_z thay vì GNN
+
+TP so sánh các chỉ số ở cửa sổ sớm với nền trước tiêm lỗi.
+
+@EQ tp_max
+
+Trong đó, s_i là điểm của dịch vụ i, j là nhóm chỉ số, t là khung quan sát và O_i là tập cặp chỉ số–khung có dữ liệu. x là giá trị đo, μ là giá trị nền và d là thang robust của công thức (3.3). Max_z dùng tỷ số trước khi cắt trần. Ví dụ thu gọn, nếu độ trễ, CPU và bộ nhớ của cart lệch lần lượt 5, 2 và 1 đơn vị robust z, điểm của cart là 5 và bằng chứng mạnh nhất là độ trễ.
+
+Trong Prompt C, max_z dẫn đầu theo AP trên nhóm mới bị ảnh hưởng với 0,9565 và SD giữa seed bằng 0. P3-Dense đạt 0,9520, còn RF đạt 0,9476. Prompt E bổ sung khoảng cách, hướng lan và đặc trưng liên quan đến gốc do P1 dự đoán. Bảng 4.16 cho thấy phương án này thay đổi độ chính xác và độ phủ ra sao.
+
+@T Bảng 4.16. Độ chính xác và độ phủ của TP trong Prompt E
+| Phương pháp | Loại lỗi (accuracy / coverage) | Hệ thống (accuracy / coverage) | Coverage Sock Shop |
+| max_z v1 | 0.7790 / 1.0000 | 0.7993 / 0.8673 | 0.0000 |
+| E1-GATv2/system | 0.8660 / 0.5182 | 0.8727 / 0.4710 | 0.0296 |
+| E2-P1/system | 0.8164 / 0.7005 | 0.8011 / 0.7168 | 0.0889 |
+| no_edge | 0.8929 / 0.6935 | 0.8812 / 0.5959 | — |
+
+**Đọc bảng:** E1-GATv2 chính xác hơn trên phần được trả lời, nhưng chỉ trả lời khoảng một nửa số cặp. Max_z trả lời trên phạm vi rộng hơn ở cả hai trục. Bản bỏ cạnh tăng cả độ chính xác và độ phủ so với cạnh thật trên cả hai trục. CI 95% bootstrap theo ca được báo trong E_SUMMARY.md.
+
+Đồ thị thưa làm giảm số ca có thể tận dụng quan hệ gọi. Ở Bước 0, số cạnh trung vị của Online Boutique và Train Ticket bằng 0. Đối chứng thay gốc P1 bằng gốc ngẫu nhiên cũng chưa cho thấy lợi ích nhất quán trên cả độ chính xác và độ phủ.
+
+Hình 4.7 đặt các ứng viên trên cùng trục độ phủ và độ chính xác. Max_z giữ độ phủ lớn nhất. E1-GATv2 trả lời ít hơn với độ chính xác cao hơn trên phần trả lời.
+
+@IMG tp_prompt_e.png | 14 | Hình 4.7. Độ chính xác và độ phủ của các phương pháp dự báo ảnh hưởng
+
+Fold giữ riêng Sock Shop có 45 cặp dịch vụ–horizon có nhãn. Max_z từ chối cả 45 vì độ tin cậy sau hiệu chỉnh dưới ngưỡng. Sản phẩm giữ max_z vì phương pháp này ổn định giữa các seed và dễ kiểm tra qua chỉ số bất thường. Thu thêm trace sẽ cho phép kiểm định riêng một phương án kết hợp trong đó GATv2 chỉ trả lời khi đủ độ tin cậy.
+
+### 4.7.2. Vì sao T0 giữ bộ luật
+
+Trong kiểm định chéo theo hệ thống trên 89 dịch vụ, bộ luật đúng 100% trong phần đã gán vai trò và đạt độ phủ 58,43%. Khi thêm GATv2 cho phần luật từ chối, độ phủ tăng lên 59,18%, tức 0,75 điểm phần trăm. Độ phủ tăng nhẹ, trong khi độ đúng trên phần trả lời giảm. Với số dịch vụ có nhãn hiện tại, mô hình học máy vẫn chỉ gợi ý vai trò trong Workbench.
+
+## 4.8. Trả lời gợi ý của người hướng dẫn
+
+
+Bảng 4.17 trình bày tóm tắt câu trả lời cho các gợi ý của người hướng dẫn.
+
+@T Bảng 4.17. Tóm tắt câu trả lời cho các gợi ý của người hướng dẫn
+
+| Câu hỏi | Trước khi cải tiến | Sau khi cải tiến |
+|---|---|---|
+| Random walk có quá ngắn không? | Walk thường dừng ở nút cụt | Walk mới đi trung bình 4,88–11,14 bước |
+| Dữ liệu có cần nhìn sâu hơn 2 bước không? | Chưa đo | Không: K∗ = 2; 93% ca trong vòng 2 bước, 100% trong vòng 3 bước |
+| Đặc trưng random walk có giúp GATv2 không? | – | Có: bỏ toàn bộ đặc trưng walk làm mất 0,041 / 0,067 Hit@1; PPR đóng góp nhiều nhất |
+| Encoder toàn mạng (JK, nút ảo) có giúp không? | GATv2 cũ 0,7457 / 0,7524 | GATv2 FULL 0,8412 / 0,8621; JK và nút ảo mỗi thành phần +0,02–0,03 |
+| Kết hợp logit có giúp không? | Chưa chứng minh (mọi CI chứa 0) | Có: P1 vượt RF_full với CI dương (+0,029 / +0,014); P3-Dense và các cách dùng trọng số biến thiên cho kết quả so sánh |
+| Truyền tin qua cạnh có đóng góp riêng không? | – | Chưa chứng minh: bỏ cạnh chỉ làm P1 giảm khoảng 0,003; G2 không tin GATv2 hơn khi có cạnh; đồ thị OB và TT gần như không có cạnh |
+
+**Đọc bảng:** Kết quả tích cực rõ nhất nằm ở cải thiện thứ hạng T2 và cách sử dụng điểm có từ chối. Mức giảm khi bỏ cạnh còn nhỏ, nên giá trị riêng của bước truyền tin vẫn chưa rõ.
+
+
+@NOTE câu trả lời tổng hợp: gợi ý của người hướng dẫn đúng ở cả hai điểm. Random walk cũ thật sự quá ngắn, và việc sửa nó cùng với kết hợp logit đã đưa mô hình đồ thị từ chỗ thua RF tới chỗ vượt RF khi kết hợp. Điều chưa chứng minh được là phần "truyền tin qua cạnh" của GATv2, do đồ thị của dữ liệu quá thưa.
+
+## 4.9. Kết quả ứng dụng
+
+### 4.9.1. Giao diện
+
+@PENDING Trang suy luận snapshot đã dùng các mô hình đóng băng. Luồng nạp log, metric hoặc trace và dựng DKG trên Workbench đầy đủ chưa nối với cùng pipeline. Các ảnh bên dưới ghi rõ trang và phạm vi của từng màn hình.
+
+Ứng dụng web chạy cục bộ. Trang **Pipeline RCAEval** (`/v3/frozen.html`) chạy pipeline đã đóng băng trên các ca demo, với công tắc chọn **P1 (chính)** hoặc **Late Fusion Dense (so sánh – thăm dò)** cho T2 và các kết quả đối chiếu TP. Max_z là đầu ra TP chính. Giao diện hiển thị độ tin cậy đã hiệu chỉnh, điểm của từng nguồn (GATv2, MLP, RF), tối đa ba đường gọi từ gốc dự đoán, và lý do từ chối khi thiếu đặc trưng, sai mã băm hoặc dưới ngưỡng.
+
+Hai ảnh chụp suy luận trực tiếp dưới đây dùng snapshot development trên Workbench. Ảnh đồ thị và vết công cụ của giao diện phát lại được ghi riêng để phân biệt nguồn bằng chứng.
+
+Ngoài trang pipeline, ứng dụng có bàn làm việc sự cố với 14 mục, chia thành ba nhóm Giám sát, Phân tích và AI & nghiên cứu. Các ảnh dưới đây là giao diện chung, chụp ở chế độ phát lại (replay).
+
+
+Hình 4.8 cho thấy một ca Sock Shop đi qua P1. Bảng xếp hạng trình bày độ tin cậy sau hiệu chỉnh; panel ảnh hưởng và các đường gọi mô tả vùng cần kiểm tra tiếp.
+
+@IMG wb_rcaeval_p1.png | 13.5 | Hình 4.8. Suy luận trực tiếp P1 trên ca Sock Shop development. Đường gọi mang tính mô tả
+
+
+Hình 4.9 minh họa đồ thị tri thức động hiển thị dạng 3D trong bàn làm việc sự cố.
+
+@IMG workbench-3d-20261205.png | 12.5 | Hình 4.9. Đồ thị tri thức động hiển thị dạng 3D trong bàn làm việc sự cố
+
+
+Hình 4.10 dùng một ca Train Ticket để minh họa cách chế độ Dense hiển thị số cặp bị từ chối theo ngưỡng thay vì đưa ra phán đoán cho mọi cặp.
+
+@IMG wb_rcaeval_dense.png | 13.5 | Hình 4.10. Suy luận trực tiếp Dense trên ca Train Ticket development, có cặp bị từ chối
+
+
+Hình 4.11 minh họa vết công cụ: mỗi tầng ghi lại đầu vào, trạng thái và bằng chứng.
+
+@IMG workbench-trace-20261205.png | 12.5 | Hình 4.11. Vết công cụ: mỗi tầng ghi lại đầu vào, trạng thái và bằng chứng
+
+### 4.9.2. Hiệu năng trên CPU
+
+
+Bảng 4.18 trình bày thời gian xử lý một snapshot trên CPU (trung vị, sau khi khởi động).
+
+@T Bảng 4.18. Thời gian xử lý một snapshot trên CPU (trung vị, sau khi khởi động)
+
+| Snapshot | Số nút | Số cạnh | P1 (giây) | P3-Dense (giây) |
+|---|---|---|---|---|
+| Train Ticket – có cặp bị từ chối theo ngưỡng | 70 | 0 | 0,086 | 0,193 |
+| Sock Shop – ảnh hưởng nhiều tầng | 21 | 12 | 0,095 | 0,204 |
+| Online Boutique – demo | 13 | 0 | 0,082 | 0,178 |
+| Train Ticket – demo | 72 | 0 | 0,083 | 0,192 |
+| Ca development lớn nhất | 74 | 55 | 0,105 | 0,203 |
+| Đồ thị mở rộng kiểm tra giới hạn | 128 | 109 | 0,093 | 0,201 |
+
+**Đọc bảng:** Các số đo tiến trình đã khởi động cho thấy P1 xử lý nhanh hơn Dense. Ca kiểm tra giới hạn dùng đồ thị mở rộng để kiểm tra khả năng chạy, không thêm bằng chứng về độ đúng.
+
+
+Thời gian đo bao gồm kiểm tra SHA-256, nạp checkpoint, tính đặc trưng random walk, suy luận và dựng đường gọi. Ứng dụng xử lý một sự cố trong khoảng **0,1 giây với P1** và **0,2 giây với P3-Dense**. 128 nút là giới hạn snapshot hiện tại của ứng dụng và là kích thước lớn nhất đã kiểm tra.
+
+### 4.9.3. Kiểm thử
+
+84 bài kiểm thử tự động trong lần chốt Prompt E trong hai thư mục kiểm thử của dự án đều đạt, gồm kiểm thử đường suy luận mới, công tắc P1/Dense, kiểm tra mã băm và trạng thái từ chối. Bốn fixture demo lấy từ development, trong đó có một ca bị từ chối theo ngưỡng và một ca ảnh hưởng nhiều tầng.
+
+### 4.9.4. Các kịch bản sử dụng
+
+Workbench cho phép đối chiếu P1 và Dense trên cùng snapshot, mở đường gọi mô tả và kiểm tra cặp dịch vụ–horizon. Ca dưới ngưỡng có trạng thái từ chối, còn ca thiếu đặc trưng hoặc sai mã băm có trạng thái suy giảm kèm lý do.
+
+### 4.9.5. Hướng phát triển lớp giải thích
+
+T3 và lớp điều phối bằng mô hình ngôn ngữ chưa phải thành phần đã được đánh giá trong sản phẩm RCAEval. Một lớp giải thích cục bộ chỉ phù hợp ở chế độ thăm dò, diễn giải các đầu ra có bằng chứng và không thay đổi quyết định của các mô hình đã khóa.
+
+### 4.9.6. Kết quả đề xuất xử lý T4
+
+Luật chọn nhóm lệch nhất gán nhầm CPU thành bộ nhớ trong 633/882 lượt giữ riêng loại lỗi ngay cả khi đã biết đúng gốc. Bộ nhớ chạm trần z trong 474/735 ca. Ánh xạ theo chuỗi con có thể đưa metric lỗi mạng vào nhóm lỗi chung, còn kênh mạng gộp nhiều tín hiệu. Các hiện tượng này làm cực đại của một nhóm khó đại diện cho họ lỗi.
+
+Bảng 4.19 so sánh luật với LR và RF khi dùng cùng gốc P1. Accuracy bắt buộc tính trên mọi lượt chấm. Accuracy chọn lọc chỉ tính trên lượt được trả lời.
+
+@T Bảng 4.19. Kết quả T4a với gốc P1 trên development
+| Mô hình | Loại lỗi: bắt buộc / chọn lọc / phủ | Hệ thống: bắt buộc / chọn lọc / phủ |
+| Luật | 27,28% / 60,62% / 4,08% | 36,72% / 37,50% / 0,90% |
+| LR | 74,37% / 98,56% / 11,72% | 82,82% / 97,26% / 8,25% |
+| RF | 73,59% / 96,18% / 14,96% | 80,23% / 100% / 18,19% |
+
+**Đọc bảng:** LR và RF học được tín hiệu mà luật bỏ qua. Độ đúng cao trên phần trả lời đi cùng độ phủ thấp. Workbench hiện họ lỗi LR đã lưu trên snapshot khớp. Hành động theo họ chỉ xuất hiện ở mức Chắc chắn cao; playbook chung vẫn dùng khi độ tin cậy thấp.
+
+Phân tích sau đánh giá cho thấy OOF bên trong thấp hơn val bắt buộc ở mọi lượt fold–seed. Với LR, trung bình lượt OOF là 39,13% và 27,67%, theo trục loại lỗi và hệ thống. Hình 4.13 cho thấy điểm vận hành G2 trả lời ít hơn nhiều so với đường quét hồi cứu. Kết quả phù hợp với nhận định ngưỡng bảo thủ trong cấu hình này. Cần đăng ký trước một phép chia inner phù hợp hơn để tách ảnh hưởng của cách chia nhóm. Phân tích hồi cứu không dùng để chọn ngưỡng phát hành.
+
+Hình 4.12 minh họa họ lỗi LR trên một snapshot development đã đối chiếu, với xác suất, kết quả kiểm định chéo và bước kiểm tra. Khi trên ngưỡng đã lưu, thẻ thêm hành động tương ứng từ playbook.
+
+@IMG wb_recommend_confident.png | 14.8 | Hình 4.12. Đề xuất khi họ lỗi LR ở mức chắc chắn cao
+
+@IMG g3_accuracy_coverage.png | 14.5 | Hình 4.13. Accuracy theo độ phủ trên validation, điểm hình thoi là ngưỡng G2
+
+Mẫu Qwen gồm 150 ca development thuộc nhánh T2 trả lời. Trong kiểm định chéo, tỷ lệ từ chối của T2 dưới 0,5% trên cả hai trục. Nhánh từ chối dùng mẫu cố định. Vi phạm trong phản hồi chấm được: 1/146, 0,68%, CI Wilson 95% [0,12% đến 3,78%]. Lỗi runtime: 4/150, 2,67%, CI Wilson 95% [1,04% đến 6,66%]. Rơi về mẫu cố định: 5/150, 3,33%, CI Wilson 95% [1,43% đến 7,57%]. Các lượt lỗi runtime và parse đã nhận diện được tách khỏi mẫu số của tỷ lệ vi phạm. Nhật ký lịch sử gộp lỗi schema và nội dung, nên một số lỗi parse cũ không thể phân loại lại.
+
+## 4.10. Đánh giá hiệu quả và giới hạn
+
+**Hiệu quả đạt được:**
+
+- Các đầu ra được trả lời đạt độ chính xác từ ngưỡng đã đặt trở lên khi gộp theo trục. Độ phủ của resolver T0 là 58,43%.
+- Công cụ tìm gốc (T2, P1) đạt accuracy 86,30% / 88,31% trên phần trả lời khi giữ riêng loại lỗi / hệ thống. Phép so Hit@1 trước khi áp ngưỡng với RF_full có khoảng bootstrap ghép cặp theo fold dương.
+- Ứng dụng chạy cục bộ trên CPU, xử lý một sự cố trong khoảng 0,1–0,2 giây, mọi checkpoint được kiểm tra mã băm.
+- Hệ thống biết từ chối: `abstain`, `degraded`, `missing_telemetry`, có lý do cụ thể.
+
+**Giới hạn:**
+
+- **Chưa có tập kiểm tra độc lập.** Danh mục outer từng được dự kiến để đánh giá riêng trùng 735/735 ca với tập refit. Đề án hủy bước đánh giá riêng. Mọi kết quả là kiểm định chéo trên development; các fold chồng lặp nhau (466 ca duy nhất trên 1.575 lượt).
+- **Đồ thị RCAEval thưa:** OB và TT có trung vị 0 cạnh, nên đóng góp riêng của truyền tin không thể hiện được.
+- **MLP baseline dùng đặc trưng random walk tính từ cạnh:** so sánh GATv2 với MLP chỉ đo giá trị của truyền tin.
+- **Corpus B dao động theo seed.** SD của P1 T2 là 0,0751. Kết quả Corpus B chỉ dùng kiểm tra độ ổn định trên development sandbox.
+- **T0** dựa vào resolver luật và trả lời 58,43% dịch vụ.
+- **P2** bị chặn do dữ liệu các nhiệm vụ không khớp; **T3** và **LLM planner** chưa triển khai.
+- Corpus B chỉ là tham chiếu sandbox lịch sử.
+
+## 4.11. Tiểu kết Chương 4
+
+P1, max_z và bộ luật đảm nhiệm các bài toán đã khóa. Đối chứng xác nhận giá trị của đặc trưng random walk. Đóng góp riêng của truyền tin và chất lượng của gợi ý T4 cần được kiểm định thêm.

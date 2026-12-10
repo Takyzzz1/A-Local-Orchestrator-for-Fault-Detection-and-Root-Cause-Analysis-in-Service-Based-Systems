@@ -1,0 +1,5 @@
+# Phần 6 · Khung xếp hạng khắc phục
+
+Kiểm tra chức năng trên 105 ca mô phỏng, CPU, seed 1305–1307. Dùng duy nhất định danh ca, ứng viên, đích và median trước inject. Không đọc kết quả hành động hoặc nhãn niêm phong. Không fit mô hình, khởi Docker, hay tiêm lỗi. Giới hạn 2 giờ trên ngân sách 1 giờ. Dữ liệu mô phỏng có prior theo họ lỗi đoán được 20/20 trong tập val cũ, chỉ dùng để kiểm tra luồng dữ liệu.
+
+GATv2 residual hai tầng ẩn 16, edge_attr 2 trường cho cạnh gọi và gọi ngược. Biểu diễn ứng viên gồm embedding loại hành động 8 chiều cộng đích, gốc và mean đồ thị. Mặt nạ loại hành động không đủ điều kiện khỏi điểm. Schema thử chỉ có một dịch vụ đã cho, dùng thêm nút trung tính và cạnh giả để kiểm tra đường truyền tin, kèm bản bỏ cạnh. Chỉ kiểm tra kích thước, điểm hữu hạn, mặt nạ và gradient. Đồ thị mô phỏng một cạnh không có đối chứng xáo độ bậc hữu ích. So sánh cạnh thật, bỏ cạnh, xáo giữ bậc và RF/MLP không cạnh sẽ dùng dữ liệu từ chiến dịch mới. Cổng dựa trên dữ liệu hành động thật trong `gnn3-design/PILOT_GATE.md`.

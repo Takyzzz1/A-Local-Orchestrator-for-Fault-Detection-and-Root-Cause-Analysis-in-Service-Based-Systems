@@ -1,0 +1,43 @@
+# DANH MỤC CÁC CHỮ VIẾT TẮT
+
+| Chữ viết tắt | Tiếng Anh | Diễn giải |
+|---|---|---|
+| AP | Average Precision | Độ chính xác trung bình theo thứ hạng |
+| AUC | Area Under the ROC Curve | Diện tích dưới đường ROC |
+| CI | Confidence Interval | Khoảng tin cậy |
+| DKG | Dynamic Knowledge Graph | Đồ thị tri thức động có bằng chứng |
+| FAR | False Alarm Rate | Tỷ lệ báo động giả |
+| GATv2 | Graph Attention Network v2 | Mạng chú ý đồ thị phiên bản 2 |
+| GNN | Graph Neural Network | Mạng nơ-ron đồ thị |
+| T0 | – | Công cụ nhận diện loại/vai trò thực thể |
+| T1 | – | Công cụ phát hiện lỗi |
+| T2 | – | Công cụ xếp hạng ứng viên nguyên nhân gốc |
+| TP | – | Công cụ ước lượng lan truyền, ảnh hưởng |
+| T3 | – | Diễn đạt từ dữ liệu có cấu trúc |
+| T4 | – | Đề xuất xử lý |
+| GRU | Gated Recurrent Unit | Mạng hồi tiếp có cổng |
+| Hit@k | – | Tỷ lệ sự cố có gốc thật nằm trong k ứng viên đầu |
+| JK | Jumping Knowledge | Kết hợp biểu diễn của mọi lớp |
+| LLM | Large Language Model | Mô hình ngôn ngữ lớn |
+| LOFO | Leave-One-Family-Out | Giữ riêng từng họ kịch bản khi đánh giá |
+| MRR | Mean Reciprocal Rank | Trung bình nghịch đảo thứ hạng |
+| OOF | Out-of-Fold | Dự đoán ngoài phần dữ liệu huấn luyện |
+| PPR | Personalized PageRank | Random walk có khởi động lại |
+| RCA | Root Cause Analysis | Phân tích nguyên nhân gốc |
+| RF | Random Forest | Rừng ngẫu nhiên |
+| RWPE | Random Walk Positional Encoding | Đặc trưng vị trí từ random walk |
+| P0/P1/P2/P3 | – | Huấn luyện độc lập / cộng logit / huấn luyện chung / late fusion |
+
+
+# BẢNG KÝ HIỆU
+
+| Ký hiệu | Ý nghĩa |
+|---|---|
+| h, o | Trạng thái nút và đầu ra tổng hợp |
+| z, s | Logit nguồn và điểm sau kết hợp |
+| c(x), γ, T | Độ tin cậy, ngưỡng trả lời, nhiệt độ |
+| V, E, t_c | Tập nút, tập cạnh và thời điểm cắt |
+| P, α, β | Ma trận chuyển, xác suất đi tiếp và trọng số chiều ngược trong PPR |
+| e_ji, α_ji | Điểm tương thích và trọng số chú ý theo cạnh |
+| m, r | Mặt nạ quan sát hoặc vector meta theo ngữ cảnh, loại cạnh one-hot |
+| L, K | Số lớp mạng, số bước hoặc bán kính ngữ cảnh walk |

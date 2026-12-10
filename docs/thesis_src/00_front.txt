@@ -1,0 +1,31 @@
+# LỜI CAM ĐOAN
+
+Tôi xin cam đoan đề án tốt nghiệp thạc sĩ "A Local Orchestrator for Fault Detection and Root Cause Analysis in Service-Based Systems" (Bộ điều phối cục bộ cho phát hiện lỗi và phân tích nguyên nhân gốc trong hệ thống dựa trên dịch vụ) là kết quả nghiên cứu và triển khai của cá nhân tôi, dưới sự hướng dẫn của TS. Trần Thanh Trúc.
+
+Các số liệu, kết quả thực nghiệm trong đề án được sinh ra từ mã nguồn và dữ liệu của dự án LogRCA, có ghi dấu thời gian và mã băm SHA-256 để kiểm chứng. Những kết quả chưa đạt tiêu chí đã đăng ký trước được trình bày trung thực, kể cả các kết quả âm. Các tài liệu, công trình của tác giả khác được sử dụng trong đề án đều được trích dẫn đầy đủ.
+
+Tôi xin chịu trách nhiệm về tính trung thực của nội dung đề án.
+
+Đà Nẵng, ngày ... tháng ... năm 2026
+
+Học viên
+
+Trương Anh Kỳ
+
+# LỜI CẢM ƠN
+
+Tôi xin chân thành cảm ơn TS. Trần Thanh Trúc đã tận tình hướng dẫn, định hướng phương pháp huấn luyện độc lập và kết hợp logit giữa các mạng, đồng thời góp ý cho thiết kế đánh giá trong suốt quá trình thực hiện đề án.
+
+Tôi xin cảm ơn quý Thầy, Cô của [TÊN TRƯỜNG ĐẠI HỌC], Cơ sở Đà Nẵng, đã truyền đạt kiến thức trong chương trình đào tạo thạc sĩ. Tôi cũng cảm ơn nhóm tác giả bộ dữ liệu RCAEval và cộng đồng mã nguồn mở đã cung cấp các công cụ được sử dụng trong đề án.
+
+Cuối cùng, tôi cảm ơn gia đình, đồng nghiệp và bạn bè đã động viên, hỗ trợ tôi hoàn thành đề án này.
+
+# TÓM TẮT
+
+Trong hệ thống microservice, dịch vụ báo lỗi có thể chỉ là nơi triệu chứng xuất hiện. LogRCA gom metric, log và quan hệ gọi vào đồ thị theo thời điểm cắt, rồi xếp hạng nguyên nhân. Khi dữ liệu thiếu hoặc điểm tin cậy thấp, công cụ ghi lý do từ chối để người vận hành biết cần kiểm tra gì thêm.
+
+Đề án đo độ sâu cần thiết, sửa bước đi ngẫu nhiên hay dừng ở nút cụt và đưa đặc trưng vị trí vào hai kiến trúc đối chiếu. Sau đó, đề án kết hợp điểm ngoài fold và kiểm tra đóng góp của các nguồn bằng đối chứng bỏ hoặc xáo cạnh.
+
+Trên 735 ca development RCAEval, P1 đạt Hit@1 0,8607 khi giữ riêng loại lỗi và 0,8814 khi giữ riêng hệ thống. Cả hai khoảng tin cậy ghép cặp của chênh lệch so với RF đầy đủ nằm trên 0. Loại toàn bộ đặc trưng walk làm GATv2 FULL giảm điểm, còn đối chứng fusion chưa chứng minh riêng giá trị của truyền tin. Sản phẩm dùng P1 cho phát hiện lỗi và tìm gốc, max_z sớm cho ảnh hưởng và resolver luật cho vai trò. T4 trình bày họ lỗi LR khi có kết quả đã đối chiếu, kèm phạm vi và độ tin cậy. Đây là kiểm định chéo trên development.
+
+**Từ khóa:** phân tích nguyên nhân gốc, microservice, mạng nơ-ron đồ thị, GATv2, random walk, fusion logit, đồ thị tri thức động.

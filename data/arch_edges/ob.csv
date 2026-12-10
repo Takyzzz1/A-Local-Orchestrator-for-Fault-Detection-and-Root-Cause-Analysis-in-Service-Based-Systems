@@ -1,0 +1,16 @@
+source,target,relation,protocol,edge_source,source_url,evidence
+cartservice,redis-cart,call,Redis,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L801,REDIS_ADDR
+checkoutservice,cartservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L222,CART_SERVICE_ADDR
+checkoutservice,currencyservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L220,CURRENCY_SERVICE_ADDR
+checkoutservice,emailservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L218,EMAIL_SERVICE_ADDR
+checkoutservice,paymentservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L216,PAYMENT_SERVICE_ADDR
+checkoutservice,productcatalogservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L212,PRODUCT_CATALOG_SERVICE_ADDR
+checkoutservice,shippingservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L214,SHIPPING_SERVICE_ADDR
+frontend,adservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L540,AD_SERVICE_ADDR
+frontend,cartservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L532,CART_SERVICE_ADDR
+frontend,checkoutservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L538,CHECKOUT_SERVICE_ADDR
+frontend,currencyservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L530,CURRENCY_SERVICE_ADDR
+frontend,productcatalogservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L528,PRODUCT_CATALOG_SERVICE_ADDR
+frontend,recommendationservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L534,RECOMMENDATION_SERVICE_ADDR
+frontend,shippingservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L536,SHIPPING_SERVICE_ADDR
+recommendationservice,productcatalogservice,call,gRPC,documented,https://github.com/GoogleCloudPlatform/microservices-demo/blob/cd7185dbb0818991ba8ec452d1770a85e8ad4c9b/release/kubernetes-manifests.yaml#L647,PRODUCT_CATALOG_SERVICE_ADDR

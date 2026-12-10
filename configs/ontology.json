@@ -1,0 +1,506 @@
+{
+  "schema": "logrca-entity-ontology-v1",
+  "scope": "design catalog; declared types do not imply runtime extraction support",
+  "types": [
+    {
+      "id": "Application",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Service",
+      "group": "application",
+      "gnn0_trained": true
+    },
+    {
+      "id": "APIEndpoint",
+      "group": "application",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Request",
+      "group": "application",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Workflow",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Transaction",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Tenant",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Component",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Module",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "BusinessOperation",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ApplicationInstance",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "FeatureFlag",
+      "group": "application",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Queue",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Topic",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Task",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Message",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Consumer",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Producer",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Subscription",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ConsumerGroup",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "EventStream",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "RPCMethod",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Webhook",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "MessageBroker",
+      "group": "communication",
+      "gnn0_trained": false
+    },
+    {
+      "id": "KubernetesService",
+      "group": "kubernetes",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Pod",
+      "group": "kubernetes",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Deployment",
+      "group": "kubernetes",
+      "gnn0_trained": true
+    },
+    {
+      "id": "ReplicaSet",
+      "group": "kubernetes",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Namespace",
+      "group": "kubernetes",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Node",
+      "group": "kubernetes",
+      "gnn0_trained": true
+    },
+    {
+      "id": "ConfigMap",
+      "group": "kubernetes",
+      "gnn0_trained": true
+    },
+    {
+      "id": "StatefulSet",
+      "group": "kubernetes",
+      "gnn0_trained": false
+    },
+    {
+      "id": "DaemonSet",
+      "group": "kubernetes",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Job",
+      "group": "kubernetes",
+      "gnn0_trained": false
+    },
+    {
+      "id": "CronJob",
+      "group": "kubernetes",
+      "gnn0_trained": false
+    },
+    {
+      "id": "HorizontalPodAutoscaler",
+      "group": "kubernetes",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ResourceQuota",
+      "group": "kubernetes",
+      "gnn0_trained": false
+    },
+    {
+      "id": "NetworkPolicy",
+      "group": "kubernetes",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Ingress",
+      "group": "kubernetes",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Host",
+      "group": "compute",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Container",
+      "group": "compute",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Process",
+      "group": "compute",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Cluster",
+      "group": "compute",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Region",
+      "group": "compute",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Zone",
+      "group": "compute",
+      "gnn0_trained": false
+    },
+    {
+      "id": "VirtualMachine",
+      "group": "compute",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Function",
+      "group": "compute",
+      "gnn0_trained": false
+    },
+    {
+      "id": "AutoscalingGroup",
+      "group": "compute",
+      "gnn0_trained": false
+    },
+    {
+      "id": "AvailabilityZone",
+      "group": "compute",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Database",
+      "group": "data",
+      "gnn0_trained": true
+    },
+    {
+      "id": "Cache",
+      "group": "data",
+      "gnn0_trained": true
+    },
+    {
+      "id": "DatabaseInstance",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "DatabaseCluster",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ConnectionPool",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Table",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "DataShard",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ObjectBucket",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Volume",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "PersistentVolumeClaim",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "PersistentVolume",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "StorageClass",
+      "group": "data",
+      "gnn0_trained": false
+    },
+    {
+      "id": "LoadBalancer",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Gateway",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Route",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ServiceMesh",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Sidecar",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "DNSRecord",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "NetworkInterface",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Subnet",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Firewall",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "VirtualNetwork",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "NetworkPolicyRule",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Certificate",
+      "group": "network",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Secret",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "CertificateAuthority",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ServiceAccount",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Role",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "RoleBinding",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ConfigVersion",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "DeploymentRevision",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "IdentityProvider",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Policy",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "CredentialReference",
+      "group": "security_configuration",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Trace",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Span",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "LogEvent",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "MetricSeries",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Alert",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Incident",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "Evidence",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "SLO",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "HealthCheck",
+      "group": "observability",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ExternalService",
+      "group": "external",
+      "gnn0_trained": false
+    },
+    {
+      "id": "ExternalAPI",
+      "group": "external",
+      "gnn0_trained": false
+    },
+    {
+      "id": "SaaSProvider",
+      "group": "external",
+      "gnn0_trained": false
+    },
+    {
+      "id": "PaymentProvider",
+      "group": "external",
+      "gnn0_trained": false
+    },
+    {
+      "id": "IdentityService",
+      "group": "external",
+      "gnn0_trained": false
+    },
+    {
+      "id": "CDN",
+      "group": "external",
+      "gnn0_trained": false
+    },
+    {
+      "id": "DNSProvider",
+      "group": "external",
+      "gnn0_trained": false
+    },
+    {
+      "id": "CloudProvider",
+      "group": "external",
+      "gnn0_trained": false
+    }
+  ]
+}

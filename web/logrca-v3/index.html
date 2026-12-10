@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101923"><title>LogRCA · Incident Workbench</title>
+  <link rel="stylesheet" href="/v3/app.css?v=m5">
+  <link rel="stylesheet" href="/v3/dkg3d.css?v=m5">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/v3/" aria-label="LogRCA home"><span class="brand-mark">L</span><span><b>LogRCA</b><small>LOCAL INCIDENT WORKBENCH</small></span></a>
+  <nav aria-label="Application sections">
+    <div class="nav-group"><label data-i18n="monitor">GIÁM SÁT</label>
+      <button class="nav-item active" data-view="overview"><i>01</i><span data-i18n="overview">Tổng quan</span></button>
+      <button class="nav-item" data-view="topology"><i>02</i><span data-i18n="topology">Sơ đồ topology</span></button>
+      <button class="nav-item" data-view="infrastructure"><i>03</i><span data-i18n="infrastructure">Hạ tầng</span></button>
+      <button class="nav-item" data-view="applications"><i>04</i><span data-i18n="applications">Ứng dụng</span></button>
+      <button class="nav-item" data-view="telemetry"><i>05</i><span data-i18n="telemetry">Telemetry</span></button>
+    </div>
+    <div class="nav-group"><label data-i18n="analysis">PHÂN TÍCH</label>
+      <button class="nav-item" data-view="incidents"><i>06</i><span data-i18n="incidents">Sự cố</span></button>
+      <button class="nav-item" data-view="workspace"><i>07</i><span data-i18n="workspace">Điều tra nguyên nhân</span></button>
+      <button class="nav-item" data-view="impact"><i>08</i><span data-i18n="impact">Phân tích ảnh hưởng</span></button>
+      <button class="nav-item" data-view="replay"><i>09</i><span data-i18n="replay">Phát lại</span></button>
+      <button class="nav-item" data-view="reports"><i>10</i><span data-i18n="reports">Báo cáo</span></button>
+    </div>
+    <div class="nav-group"><label>AI &amp; NGHIÊN CỨU</label>
+      <button class="nav-item" data-view="pipeline"><i>11</i><span>Pipeline</span></button>
+      <button class="nav-item" data-view="models"><i>12</i><span data-i18n="models">Mô hình &amp; đánh giá</span></button>
+      <button class="nav-item" data-view="dataset"><i>13</i><span>Dataset</span></button>
+      <button class="nav-item" data-view="research"><i>14</i><span data-i18n="research">Nghiên cứu</span></button>
+    </div>
+  </nav>
+  <div class="side-foot"><span class="pulse"></span> LOCAL · no network</div>
+</aside>
+<main>
+  <header class="topbar"><div><span class="eyebrow">LOG RCA / INCIDENT WORKBENCH</span><h1 id="pageTitle">Điều tra sự cố</h1></div><div class="top-meta"><label class="language">Language<select id="languageSelect"><option value="vi">VI</option><option value="en">EN</option></select></label><span id="runtimeState" class="status degraded">Checking local runtime</span></div></header>
+  <div class="content">
+    <section class="hero"><div><span class="eyebrow">LOGRCA · WORKBENCH</span><h2>Evidence → DKG → GATv2 FULL + P1 → Đề xuất</h2><p>Deterministic orchestrator with an LLM explainer (exploratory)</p></div><div class="hero-mark">LOCAL<span>OFFLINE</span></div></section>
+    <section class="health-strip" aria-label="Local health"><span id="healthModel">Model: checking</span><span id="healthRam">Available RAM: —</span><span id="healthCommit">Commit: —</span><span id="healthTier">FREEZE v1 · …</span></section>
+    <div class="confidence-banner" id="confidenceBanner"><b>Scope and confidence</b><span id="confidenceText">Chọn một incident để xem provenance và giới hạn dữ liệu.</span></div>
+    <section class="workbench">
+      <aside class="panel input-panel">
+        <div class="panel-head"><div><span class="eyebrow">A · INGEST</span><h3 data-i18n="inputTitle">Nhập dữ liệu sự cố</h3></div><span class="status muted" id="inputStatus">idle</span></div>
+        <div class="sample-picker"><label><span>Prediction scope</span><select id="sampleScope"><option value="development">Ca development (kiểm định chéo)</option><option value="new">Dữ liệu mới</option></select></label><label><span data-i18n="sampleFamily">Incident family</span><select id="sampleFamily"><option value="">Chọn family</option></select></label><label class="wide"><span data-i18n="sampleId">Incident</span><select id="sampleId"><option value="">Chọn incident</option></select></label><button id="loadSample" class="button secondary" data-i18n="useSample">Dùng mẫu</button></div>
+        <label class="dropzone" id="dropzone"><input id="fileInput" type="file" accept=".log,.txt,.json,.ndjson,.csv" multiple><span>Drop .log · .txt · .json · .ndjson · .csv files here</span><small>Multiple files · local memory only · max 4 MiB</small></label>
+        <label class="paste-label" for="pasteInput" data-i18n="paste">Paste log, trace, or metric data</label><textarea id="pasteInput" rows="8" placeholder="2026-12-05T09:01:02Z ERROR service=cart upstream timeout&#10;Paste raw lines or JSON/NDJSON here…"></textarea>
+        <div class="button-row"><button id="ingestButton" class="button primary" data-i18n="parseButton">Parse input</button><button id="resetButton" class="button ghost" data-i18n="reset">Reset</button></div>
+        <div id="formatStatus" class="format-status">Detected format: —</div>
+        <div id="incidentSummary" class="summary-box"><b>Incident summary</b><p>No incident loaded.</p></div>
+        <div id="warningList" class="warning-list"></div>
+        <div class="event-table-wrap"><table class="event-table"><thead><tr><th>Time / order</th><th>Service</th><th>Level</th><th>Type</th><th>Event</th></tr></thead><tbody id="eventRows"><tr><td colspan="5" class="muted">No events</td></tr></tbody></table></div>
+      </aside>
+      <section class="panel graph-panel">
+        <div class="panel-head graph-header"><div><span class="eyebrow">B · DKG VIEW</span><h3>Incident knowledge graph</h3></div><div class="graph-controls"><div class="tabs"><button class="tab" data-graph-view="2d">2D</button><button class="tab active" data-graph-view="3d">3D</button></div><label>Model<select id="modelSelect"><option value="P1">P1</option><option value="P3">P3 Dense</option><option value="P0">P0 GATv2</option><option value="G2">G2</option><option value="P2" disabled title="Dữ liệu các nhiệm vụ không khớp">P2</option></select></label><details class="advanced"><summary>Nâng cao</summary><label>Control<select id="controlSelect"><option value="cascade">own control · Cascade</option><option value="weighted">own control · Weighted</option></select></label></details></div></div>
+        <div class="graph-legend"><span><i class="swatch root"></i>Gốc</span><span><i class="swatch candidate"></i>Ứng viên</span><span><i class="swatch early"></i>Đã bất thường</span><span><i class="swatch affected"></i>Dự báo ảnh hưởng</span><span><i class="swatch selected"></i>Đang chọn</span><span><i class="edge-key"></i>Quan hệ quan sát / nhập</span><span><i class="edge-key inferred"></i>Quan hệ từ tài liệu / suy ra</span></div>
+        <p class="format-status" id="graphSummary" role="status"></p>
+        <div class="graph-layout"><div class="graph-stage" id="graphStage"><div class="graph3d-tools" id="graphTools3d" hidden><label class="graph3d-search"><span>Tìm node</span><input id="graphSearch" type="search" placeholder="Tên hoặc ID · Enter" autocomplete="off"></label><button class="button ghost" id="graphReset" type="button">Đặt lại</button><button class="button ghost" id="graphAutoRotate" type="button" aria-pressed="true">Tự xoay: bật</button><button class="button ghost" id="graphLayoutToggle" type="button" aria-pressed="false">Bố cục lực: tắt</button><button class="button ghost" id="graphMotionToggle" type="button" aria-pressed="false">Giảm hiệu ứng</button><button class="button ghost" id="graphFullscreen" type="button">Toàn màn hình</button></div><div class="graph3d-hud" id="graphHud" hidden><div class="graph-compass" aria-label="La bàn"><span>N</span><i id="graphCompassNeedle"></i></div><output id="graphZoom">100%</output><output id="graphFps">FPS --</output></div><div class="graph-tooltip" id="graphTooltip" role="tooltip" hidden></div><div class="graph3d-status" id="graph3dStatus" role="status" hidden></div><svg id="graph2d" role="img" aria-label="Interactive incident DKG" viewBox="0 0 900 520"></svg><canvas id="graph3d" aria-label="Interactive 3D incident DKG" hidden></canvas><div class="empty-graph" id="emptyGraph" aria-live="polite">Đang mở quả cầu tri thức. Chọn hoặc nạp một sự cố để xem DKG thực.</div></div><aside class="relation-panel"><b data-i18n="relationTypes">Relation types</b><small id="relationCount">0 visible</small><div id="relationRows" class="relation-rows"><span>Select an incident to filter its verified DKG relations.</span></div><div class="relation-focus"><button class="button ghost" id="focusHop1">Node &#183; 1 hop</button><button class="button ghost" id="focusHop2">Node &#183; 2 hops</button><button class="button ghost" id="showAllRelations">Show all</button></div><small data-i18n="edgeHelp">Select an edge to inspect request / response evidence.</small></aside></div>
+        <div class="graph-actions"><div class="button-row"><button class="button secondary" id="pathToggle" aria-pressed="false">Propagation path</button><button class="button secondary" id="playPath">Phát lan truyền</button><button class="button secondary" id="fitGraph">Vừa khung</button><button class="button secondary" id="exportPng">Export PNG</button><button class="button secondary" id="exportDkg">Export DKG JSON</button></div><div class="edge-controls"><label>Edge control<select id="edgeControl"><option value="normal">Normal</option><option value="removed">Remove edges</option><option value="shuffled">Shuffle edges</option></select></label><button class="button secondary" id="runControl">Run control</button><span id="controlResult" class="muted"></span></div></div>
+        <div id="nodeDetail" class="node-detail"><b>Node / edge details</b><span>Select a graph element or event row.</span></div>
+        <div class="timeline"><div><b>Evidence timeline</b><small id="timelineLabel">Drag the marker to inspect incident progression; nodes and relations appear with evidence.</small><output id="timelineMoment">No event selected</output></div><input type="range" min="0" max="0" value="0" id="timelineRange" aria-label="Choose event time for replay"><button id="timelinePlay" class="button ghost" aria-label="Play timeline">Play</button><span id="timelineCount">0 / 0</span></div>
+      </section>
+      <aside class="panel assistant-panel">
+        <div class="panel-head"><div><span class="eyebrow">C · ANALYSIS</span><h3>Investigation chat</h3></div><span id="analysisStatus" class="status muted">idle</span></div>
+        <div class="analysis-controls"><label>LLM<select id="llmSelect"><option value="off">Off · fixed templates</option><option value="replay">Replay · recorded</option><option value="live">Live · local Qwen</option></select></label><button id="analyzeButton" class="button primary" disabled>Analyze incident</button></div>
+        <div id="modeBanner" class="mode-banner" hidden></div>
+        <div id="toolMessages" class="tool-messages"><div class="empty-chat">① Chọn mẫu hoặc nhập dữ liệu · ② Xem DKG · ③ Chạy phân tích</div></div>
+        <div class="playbook-note">Đề xuất mang tính hỗ trợ, cần người vận hành xác nhận trước khi thực hiện.</div>
+        <div class="quick-prompts"><button data-prompt="Vì sao root là root đứng đầu?">Why this root?</button><button data-prompt="Lỗi lan đến đâu?">Impact scope?</button><button data-prompt="Nên kiểm tra gì trước?">First checks?</button></div>
+        <div class="chat-input"><input id="chatInput" placeholder="Ask a follow-up using existing tool results…"><button id="sendChat" class="button secondary">Send</button></div>
+        <div id="chatAnswer" class="chat-answer" hidden></div>
+      </aside>
+    </section>
+    <section class="panel system-trace" id="systemTracePanel"><div class="panel-head"><div><span class="eyebrow">D · SOURCE TELEMETRY</span><h3 data-i18n="traceTitle">System trace · raw spans and logs</h3></div><span id="systemTraceState" class="status muted">missing_telemetry</span><button id="exportRawTrace" class="button ghost" data-i18n="exportRawTrace">Export source trace</button></div><div class="trace-filters"><label>Service<select id="traceService"><option value="">All services</option></select></label><label>Trace ID<input id="traceIdFilter" type="search" placeholder="Filter trace ID"></label><label class="check"><input id="traceErrorsOnly" type="checkbox"> Errors only</label><button id="showTraceLogs" class="button ghost">Log timeline</button></div><div class="trace-table-wrap system-trace-wrap"><table class="trace-table"><thead><tr><th>Span / log</th><th>Parent</th><th>Time</th><th>Duration</th><th>Service</th><th>Status</th><th>Source</th></tr></thead><tbody id="systemTraceRows"><tr><td colspan="7" class="muted">Load source telemetry to view its original spans.</td></tr></tbody></table></div><section id="rawSourcePanel" class="raw-source"><b>Raw source record</b><pre id="rawSourceJson">No span or log selected.</pre></section></section>
+    <details class="panel trace-panel" id="tracePanel"><summary><span>E · LLM / tool-selection trace (tool-selection trace; not system trace)</span><span id="traceCount">0 / 8 tool calls</span><button id="exportTrace" class="button ghost">Export LLM trace JSON</button></summary><div class="flow-strip"><span data-tool-node="run_fault">run_fault</span><i>?</i><span data-tool-node="rank_root">rank_root</span><i>?</i><span data-tool-node="predict_impact">predict_impact</span><i>?</i><span data-tool-node="advise">advise</span></div><div class="trace-table-wrap"><table class="trace-table"><thead><tr><th>Step</th><th>Actor</th><th>Action / args</th><th>Status</th><th>Latency</th><th>Decision / result</th></tr></thead><tbody id="traceRows"><tr><td colspan="6" class="muted">No trace recorded</td></tr></tbody></table></div><div id="traceJson" class="trace-json" hidden></div></details>
+    <section id="d4Details" class="panel d4-details" aria-live="polite"></section>
+    <div hidden><span id="runtimeBadge"></span><div id="runtimeDetails"></div></div>
+    <footer><span>LogRCA · 127.0.0.1 only</span><span id="footerState">User data is not persisted to disk.</span></footer>
+  </div>
+</main>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<script type="module" src="/v3/app.js?v=m5"></script>
+</body></html>

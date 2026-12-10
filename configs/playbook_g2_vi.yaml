@@ -1,0 +1,6 @@
+﻿checks:
+  - Đối chiếu telemetry của dịch vụ nghi vấn với cửa sổ bình thường.
+actions:
+  - {id: review-deploy, risk: low, text: "Đối chiếu triệu chứng với lần triển khai gần nhất."}
+  - {id: review-service, risk: low, text: "Kiểm tra tài nguyên, kết nối và log lỗi của dịch vụ."}
+  - {id: review-traffic, risk: high, text: "Nếu ảnh hưởng lan rộng, đánh giá phương án chuyển tải hoặc cô lập theo quy trình đã duyệt."}

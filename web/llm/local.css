@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #17263b;
+  background: #f3f6fa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(940px, calc(100% - 32px)); margin: 40px auto; }
+header { margin-bottom: 24px; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
+h2, h3 { margin-top: 0; }
+.eyebrow { color: #49627f; font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
+.panel { padding: 24px; margin: 18px 0; border: 1px solid #d5deea; border-radius: 12px; background: #fff; }
+label:not(.toggle) { display: block; margin-bottom: 8px; font-weight: 650; }
+input[type="file"] { display: block; max-width: 100%; margin-bottom: 16px; }
+.toggle { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; }
+.toggle input { margin-top: 5px; }
+.toggle small { display: block; color: #5c6e83; }
+button { padding: 10px 18px; border: 0; border-radius: 7px; color: #fff; background: #174e82; font: inherit; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .55; cursor: wait; }
+#status, #mode { color: #415975; }
+.error { color: #9e241e; }
+.explanation-section { border-top: 1px solid #e1e7ef; padding: 14px 0; }
+.explanation-section h3 { margin-bottom: 6px; }
+.claim { margin: 6px 0; }
+pre { overflow: auto; max-height: 480px; padding: 16px; border-radius: 8px; background: #f1f4f8; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  main { width: min(100% - 20px, 940px); margin: 20px auto; }
+  .panel { padding: 16px; }
+}

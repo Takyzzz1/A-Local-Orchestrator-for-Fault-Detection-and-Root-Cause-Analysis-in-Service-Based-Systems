@@ -1,0 +1,1 @@
+["api-gateway", "auth-db", "auth-service", "cache-redis", "cart-service", "catalog-db", "catalog-service", "checkout-service", "frontend", "inventory-db", "inventory-service", "message-broker", "notification-worker", "order-db", "order-service", "payment-db", "payment-service", "shipping-db", "shipping-service", "shipping-worker"]

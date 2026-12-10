@@ -1,0 +1,5 @@
+# Bước 1 · Ánh xạ Corpus B development
+
+Chỉ dùng 108 ca v4 và 60 ca v5 theo danh sách SHA-256 trong `runs/rcaeval-v2/depth-audit/INPUTS.sha256`. Giữ lại một họ để chấm; trong những họ còn lại, giữ lại họ đầu tiên theo thứ tự chữ cái để chọn K và α bằng RF. Hòa chọn giá trị nhỏ hơn. 15 epoch cố định, seed 1305–1307, cùng biến thể và đối chứng cạnh như PREREG_STEP1.md.
+
+Mỗi nút có mặt nạ ứng viên/gần gốc và hai biến từ tín hiệu probe gồm trạng thái bất thường và có quan sát. GNN1 dùng hai pha đã cho, đo AUC và so với luật probe “ít nhất một dịch vụ downstream bất thường”. GNN2 giữ đúng ba ứng viên khi tính loss và Hit@1. GNN-P dùng bốn ứng viên downstream, chấm AP trung bình trên ca có dương. Hai phase và đồ thị tuân thời điểm chốt đầu vào của từng ca. Corpus B không có vai trò L1/L2_COARSE tương thích hay ba horizon nhãn metric của RCAEval; không mượn các nhãn này từ RCAEval. PPR của Corpus B không nhận gốc thật hay gốc từ mô hình của corpus khác; nó dùng trạng thái probe làm tín hiệu theo ứng viên.

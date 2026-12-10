@@ -1,0 +1,60 @@
+# MỞ ĐẦU
+
+## 1. Lý do chọn đề tài
+
+Các ứng dụng hiện đại thường được xây dựng theo kiến trúc dựa trên dịch vụ (microservice): ứng dụng được chia thành nhiều dịch vụ nhỏ, mỗi yêu cầu của người dùng đi qua nhiều dịch vụ gọi lẫn nhau. Khi một thành phần gặp sự cố, lỗi thường lan theo quan hệ phụ thuộc và xuất hiện ở những nơi khác với nơi phát sinh. Ví dụ, một dịch vụ đọc phải cấu hình sai nên khởi động lại liên tục; các dịch vụ gọi tới nó bị quá thời gian chờ; cuối cùng người dùng nhận lỗi ở cổng vào (gateway). Cảnh báo đầu tiên mà người vận hành thấy là ở cổng vào, trong khi thay đổi gây lỗi đã xảy ra trước đó ở phần cấu hình của một dịch vụ phía sau.
+
+Trong thực tế vận hành, người trực sự cố phải đối mặt với nhiều khó khăn: cảnh báo dồn dập từ nhiều nguồn, định danh không thống nhất giữa log, metric và trạng thái hệ thống, dữ liệu quan sát bị thiếu, và áp lực phải ra quyết định khắc phục trong thời gian ngắn. Các công cụ giám sát hiện có giúp phát hiện bất thường nhưng ít hỗ trợ trả lời ba câu hỏi liên tiếp: có sự cố không, bắt đầu từ đâu, và đã ảnh hưởng tới những thành phần nào. Các giải pháp dùng mô hình ngôn ngữ lớn theo kiểu trò chuyện có thể đưa ra lời giải thích trôi chảy nhưng thường không gắn với chuỗi bằng chứng kiểm chứng được.
+
+Mạng nơ-ron đồ thị (GNN) là lựa chọn tự nhiên cho bài toán này vì hệ thống dịch vụ vốn là một đồ thị: nút là thực thể, cạnh là quan hệ gọi, sở hữu, tham chiếu và lựa chọn. Tuy nhiên kết quả giai đoạn đầu của dự án cho thấy hai vấn đề. Thứ nhất, mô hình GATv2 hai lớp chỉ "nhìn" được láng giềng trong phạm vi hai bước, và random walk được dùng làm đặc trưng thực tế chỉ dài khoảng một đến ba bước. Thứ hai, mô hình đồ thị chưa vượt được các mốc đơn giản không dùng truyền tin như Random Forest trên đặc trưng tĩnh. Người hướng dẫn nhận định rằng random walk quá ngắn thì khó khai thác cấu trúc sâu của đồ thị, đồng thời định hướng huấn luyện từng mạng độc lập rồi kết hợp logit của chúng để cải tiến toàn bộ chuỗi mô hình.
+
+Xuất phát từ nhu cầu thực tế đó và định hướng của người hướng dẫn, học viên chọn đề tài "A Local Orchestrator for Fault Detection and Root Cause Analysis in Service-Based Systems" (Bộ điều phối cục bộ cho phát hiện lỗi và phân tích nguyên nhân gốc trong hệ thống dựa trên dịch vụ). Trong đề tài này, hướng cải tiến trọng tâm là mạng nơ-ron đồ thị GATv2 cho toàn mạng, random walk đủ sâu và kết hợp logit giữa các mạng.
+
+## 2. Mục tiêu nghiên cứu
+
+### 2.1. Mục tiêu tổng quát
+
+Xây dựng và đánh giá một hệ thống chạy cục bộ hỗ trợ người vận hành phát hiện sự cố, xếp hạng ứng viên nguyên nhân gốc và ước lượng phạm vi ảnh hưởng trong hệ thống dựa trên dịch vụ, trong đó các mô hình học dựa trên GATv2 được cải tiến bằng random walk đủ sâu và các phương pháp kết hợp logit, với mọi kết luận được kiểm chứng bằng đối chứng có đăng ký trước.
+
+### 2.2. Mục tiêu cụ thể
+
+- Thiết kế hợp đồng dữ liệu và đồ thị tri thức động có bằng chứng, chỉ dùng thông tin có trước thời điểm cắt, để ngăn rò rỉ thông tin tương lai.
+- Xây dựng chuỗi công cụ T0, T1, T2, TP và Advisor với trạng thái đầu ra tường minh (`ok`, `abstain`, `degraded`, `missing_telemetry`).
+- Đo độ sâu cần thiết của đồ thị (khoảng cách từ gốc tới thành phần bị ảnh hưởng, đường kính) và sửa random walk để đạt đủ độ sâu đó.
+- Xây dựng cặp mô hình gốc cho mỗi nhiệm vụ: MLP baseline và GATv2 FULL cho toàn mạng với cạnh có hướng nhiều loại, residual, jumping knowledge và nút ảo.
+- So sánh có kiểm soát bốn cách kết hợp mô hình theo định hướng của người hướng dẫn: P0, P1 (cộng logit có trọng số), P2 (huấn luyện chung) và P3 (Late Fusion bằng mạng Dense); chọn phương pháp cho sản phẩm và hiệu chỉnh để đạt độ chính xác ≥ 70% trên phần được trả lời.
+- Triển khai ứng dụng web cục bộ hiển thị đồ thị, chuỗi công cụ, bằng chứng và trạng thái, phục vụ người vận hành ra quyết định có con người xác nhận.
+
+## 3. Đối tượng và phạm vi nghiên cứu
+
+**Đối tượng nghiên cứu:** bài toán phát hiện sự cố và phân tích nguyên nhân gốc trên đồ thị phụ thuộc của hệ thống dựa trên dịch vụ; các mô hình GATv2, đặc trưng random walk và các phương pháp kết hợp logit giữa nhiều mạng.
+
+**Phạm vi nghiên cứu:**
+
+- Dữ liệu: bộ benchmark công khai RCAEval v2 (Online Boutique, Sock Shop, Train Ticket) và hai corpus sandbox do dự án tự thu thập trên môi trường Kubernetes (Corpus A và Corpus B gồm các tầng v4, v5).
+- Đầu vào: ảnh chụp có cấu trúc (JSON snapshot) gồm thực thể, quan hệ, cửa sổ telemetry và thời điểm cắt. Log thô dạng HDFS/BGL, phân tích tác động thay đổi mã nguồn và sinh bản vá tự động nằm ngoài phạm vi.
+- Mô hình: GATv2 trên đồ thị tri thức động là mô hình chính; random walk được dùng làm đặc trưng đầu vào hoặc cách lấy mẫu láng giềng, không thay thế GATv2.
+- Đánh giá: development – kiểm định chéo theo hệ thống và loại lỗi; các kết quả sandbox chỉ dùng làm tham chiếu. T4 đưa hướng điều tra và đề xuất từ playbook. Hiệu quả khắc phục thực tế cần được đánh giá bằng dữ liệu hành động và kết quả đã xác minh.
+- Ứng dụng: chạy cục bộ, chỉ đọc; mọi gợi ý khắc phục cần con người xác nhận, hệ thống không tự thực thi thay đổi trên cluster.
+
+## 4. Phương pháp nghiên cứu
+
+- **Phương pháp nghiên cứu tài liệu:** tổng hợp các công trình về phân tích log, phân tích nguyên nhân gốc trên microservice, mạng nơ-ron đồ thị, random walk trên đồ thị và học đa nhiệm.
+- **Phương pháp thực nghiệm có đối chứng:** mỗi thay đổi được so với mốc mạnh nhất cùng ngân sách và seed (1305, 1306, 1307), kèm đối chứng bỏ cạnh và xáo cạnh để tách đóng góp của đồ thị.
+- **Phương pháp đăng ký trước (preregistration):** giao thức, tham số quét và tiêu chí chấp nhận được ghi ra đĩa và băm SHA-256 trước khi chạy.
+- **Phương pháp thống kê:** khoảng tin cậy bootstrap ghép cặp theo cụm họ kịch bản; báo cáo cả kết quả âm.
+- **Phương pháp xây dựng phần mềm:** phát triển ứng dụng theo kiến trúc API (FastAPI) và giao diện web cục bộ, có kiểm thử tự động.
+
+## 5. Ý nghĩa khoa học và thực tiễn
+
+**Ý nghĩa khoa học:** đề án cung cấp bằng chứng thực nghiệm có kiểm soát về việc khi nào cấu trúc đồ thị thực sự giúp ích cho phân tích nguyên nhân gốc, chỉ ra vì sao random walk ngắn không khai thác được đồ thị sâu, và so sánh trực tiếp các cách kết hợp logit giữa nhiều mạng trên cùng dữ liệu, cùng giao thức. Các kết quả âm được trình bày đầy đủ, giúp xác định điều kiện để một pipeline chẩn đoán kiểu này đáng tin.
+
+**Ý nghĩa thực tiễn:** đề án tạo ra một nguyên mẫu ứng dụng chạy cục bộ, không gửi dữ liệu vận hành ra ngoài, giúp người vận hành lần theo chuỗi sự kiện từ triệu chứng tới ứng viên nguyên nhân gốc với bằng chứng đi kèm, biết rõ phần nào còn thiếu quan sát, và giữ quyền quyết định khắc phục ở con người.
+
+## 6. Kết quả dự kiến và sản phẩm của đề án
+
+Đề án bàn giao mã nguồn LogRCA và ứng dụng web, cấu hình sản phẩm đã khóa, kết quả thực nghiệm có đăng ký trước và mã băm, cùng hướng dẫn sử dụng và tái lập.
+
+## 7. Bố cục của đề án
+
+Chương 1 trình bày cơ sở lý thuyết và công trình liên quan. Chương 2 phát biểu bài toán, mô tả dữ liệu và các hạn chế của hướng cũ. Chương 3 trình bày kiến trúc và phương pháp. Chương 4 báo cáo kết quả kiểm định và minh họa ứng dụng.

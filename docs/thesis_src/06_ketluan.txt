@@ -1,0 +1,36 @@
+# KẾT LUẬN VÀ KIẾN NGHỊ
+
+## 1. Kết quả đạt được
+
+LogRCA đưa dữ liệu cutoff, đồ thị phụ thuộc và mức tin cậy vào cùng một luồng chẩn đoán. Tại mỗi lượt, xếp hạng gốc thu hẹp danh sách dịch vụ cần xem. Kết quả ảnh hưởng cho biết cặp dịch vụ–horizon nào có tín hiệu, còn trạng thái từ chối báo khi hệ thống không đủ chắc chắn để trả lời.
+
+P1 đạt Hit@1 0,8607 và 0,8814 trên hai trục RCAEval, cao hơn RF đầy đủ trong các khoảng bootstrap ghép cặp theo fold. Các thí nghiệm loại bỏ cho thấy đặc trưng walk giúp GATv2 FULL, trong khi đối chứng fusion chưa chứng minh được lợi ích riêng của truyền tin. Dense có giá trị làm đối chứng. Các biến thể dùng trọng số thay đổi cho kết quả gần P1.
+
+Bản sản phẩm giữ P1 cho phát hiện lỗi và tìm gốc, max_z sớm cho ảnh hưởng và resolver cho vai trò. Prompt E thử tăng độ phủ của hai công cụ cuối, nhưng các ứng viên chưa qua ngưỡng đã đăng ký. Kết quả kiểm định chéo cho biết sản phẩm hữu ích đến đâu trên development. Hội đồng cần đọc độ đúng cùng với độ phủ và điều kiện của phép chấm.
+
+Bảng 4.13 tóm tắt lựa chọn: P1 cho T1 và T2, max_z cho TP để có độ phủ cao, bộ luật cho T0 để ưu tiên độ đúng. T4a-LR đúng 74,37% và 82,82% khi chấm mọi ca theo hai trục.
+
+## 2. Đóng góp của đề án
+
+- Đo độ sâu của DKG, sửa walk dừng sớm và kiểm tra đóng góp bằng phép loại bỏ từng thành phần.
+- Đối chiếu phương pháp kết hợp logit P0, P1, P3-Dense, P3-GATv2 và trọng số thích nghi trên cùng dữ liệu. P2 chưa được thực hiện vì dữ liệu không khớp.
+- Tích hợp mô hình đóng băng với độ tin cậy đã hiệu chỉnh, báo cáo sự cố và playbook chỉ đọc.
+
+## 3. Hạn chế
+
+- **Chưa có tập kiểm tra độc lập:** toàn bộ 735 ca RCAEval được dùng cho development; kết quả là kiểm định chéo giữ riêng theo hệ thống và theo loại lỗi.
+- **Đồ thị RCAEval thưa:** hai trong ba hệ thống có trung vị 0 cạnh, hạn chế khả năng đánh giá đóng góp của truyền tin.
+- **Kết quả trên Corpus B dao động theo seed** và chỉ dùng kiểm tra độ ổn định.
+- **T0** chưa có mô hình học đạt yêu cầu; sản phẩm dùng resolver luật.
+- **P2** bị chặn do dữ liệu các nhiệm vụ không khớp; **T3** diễn đạt ở mức thăm dò. **T4** hiện họ lỗi LR cho snapshot khớp và dùng văn bản playbook để đưa bước xác nhận. Hành động theo họ dành cho kết quả trên ngưỡng đã lưu. Ngưỡng G2 có dấu hiệu bảo thủ khi dùng các nhóm xác thực trong khác cấu trúc với trục chấm ngoài.
+
+## 4. Kiến nghị và hướng phát triển
+
+Nút thắt chính nằm ở dữ liệu. Ưu tiên thu sự cố trên nhiều hệ thống hơn, với trace đủ để xác nhận quan hệ gọi và nhãn ảnh hưởng được đối chiếu độc lập. Dữ liệu sandbox tiếp tục dùng để thử giả thuyết dưới điều kiện có kiểm soát.
+
+1) **Thu tập kiểm tra độc lập:** mở rộng số hệ thống và họ lỗi. Khóa giao thức trước khi chấm.
+2) **Thu trace đầy đủ:** xác nhận quan hệ gọi và đánh giá lại đóng góp của truyền tin.
+3) **Chuẩn hóa dữ liệu theo ca và thời điểm:** chuẩn bị đầu vào chung cho P2.
+4) **Đánh giá T4:** đăng ký trước cách chia inner theo trục chấm ngoài và thu kết quả trước, sau hành động để kiểm định đề xuất.
+5) **Cải thiện nhãn T0:** bổ sung ngữ cảnh chủ sở hữu và đối chiếu vai trò.
+6) **Giữ chế độ chỉ đọc khi áp dụng:** người vận hành xác nhận mọi đề xuất. T3 chỉ diễn đạt kết quả có nguồn.
