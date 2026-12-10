@@ -13,7 +13,7 @@ from audit_gnn0_normalized_group_key_cv import norm_group
 from train_gnn0_dkg_telemetry_adapter import row_features
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET = ROOT / "results/gnn012-common-dkg-26r-v1"
+DATASET = ROOT / "tests/fixtures/legacy-26r"
 
 
 @pytest.fixture(scope="module")
@@ -23,7 +23,7 @@ def rows():
 
 
 def test_recovery_hashes():
-    with (ROOT / "runs/rebuild/COHORT_SHA256.csv").open(newline="") as source:
+    with (DATASET / "COHORT_SHA256.csv").open(newline="") as source:
         for record in csv.DictReader(source):
             artifact = DATASET / record["file"]
             assert hashlib.sha256(artifact.read_bytes()).hexdigest() == record["sha256"]

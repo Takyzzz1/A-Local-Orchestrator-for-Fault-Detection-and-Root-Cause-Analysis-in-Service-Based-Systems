@@ -16,13 +16,13 @@ Trương Anh Kỳ
 
 Tôi xin chân thành cảm ơn TS. Trần Thanh Trúc đã tận tình hướng dẫn, định hướng phương pháp huấn luyện độc lập và kết hợp logit giữa các mạng, đồng thời góp ý cho thiết kế đánh giá trong suốt quá trình thực hiện đề án.
 
-Tôi xin cảm ơn quý Thầy, Cô của [TÊN TRƯỜNG ĐẠI HỌC], Cơ sở Đà Nẵng, đã truyền đạt kiến thức trong chương trình đào tạo thạc sĩ. Tôi cũng cảm ơn nhóm tác giả bộ dữ liệu RCAEval và cộng đồng mã nguồn mở đã cung cấp các công cụ được sử dụng trong đề án.
+Tôi xin cảm ơn quý Thầy, Cô trong chương trình đào tạo thạc sĩ đã truyền đạt kiến thức và hỗ trợ tôi trong quá trình học tập. Tôi cũng cảm ơn nhóm tác giả bộ dữ liệu RCAEval và cộng đồng mã nguồn mở đã cung cấp các công cụ được sử dụng trong đề án.
 
 Cuối cùng, tôi cảm ơn gia đình, đồng nghiệp và bạn bè đã động viên, hỗ trợ tôi hoàn thành đề án này.
 
 # TÓM TẮT
 
-Trong hệ thống microservice, dịch vụ báo lỗi có thể chỉ là nơi triệu chứng xuất hiện. LogRCA gom metric, log và quan hệ gọi vào đồ thị theo thời điểm cắt, rồi xếp hạng nguyên nhân. Khi dữ liệu thiếu hoặc điểm tin cậy thấp, công cụ ghi lý do từ chối để người vận hành biết cần kiểm tra gì thêm.
+Trong hệ thống microservice, dịch vụ báo lỗi có thể chỉ là nơi triệu chứng xuất hiện. LogRCA dùng metric và quan hệ gọi đã chuẩn hóa trong snapshot theo thời điểm cắt để xếp hạng nguyên nhân. Workbench hiển thị log và span nguồn làm bằng chứng bổ trợ. Khi dữ liệu thiếu hoặc điểm tin cậy thấp, công cụ ghi lý do từ chối để người vận hành biết cần kiểm tra gì thêm.
 
 Đề án đo độ sâu cần thiết, sửa bước đi ngẫu nhiên hay dừng ở nút cụt và đưa đặc trưng vị trí vào hai kiến trúc đối chiếu. Sau đó, đề án kết hợp điểm ngoài fold và kiểm tra đóng góp của các nguồn bằng đối chứng bỏ hoặc xáo cạnh.
 

@@ -14,16 +14,18 @@ Xuất phát từ nhu cầu thực tế đó và định hướng của người
 
 ### 2.1. Mục tiêu tổng quát
 
-Xây dựng và đánh giá một hệ thống chạy cục bộ hỗ trợ người vận hành phát hiện sự cố, xếp hạng ứng viên nguyên nhân gốc và ước lượng phạm vi ảnh hưởng trong hệ thống dựa trên dịch vụ, trong đó các mô hình học dựa trên GATv2 được cải tiến bằng random walk đủ sâu và các phương pháp kết hợp logit, với mọi kết luận được kiểm chứng bằng đối chứng có đăng ký trước.
+Xây dựng một hệ thống chạy cục bộ, đọc dữ liệu vận hành của hệ thống dựa trên dịch vụ, chỉ ra sự cố và nơi gây lỗi, rồi đề xuất cách sửa lỗi. Mọi kết luận của hệ thống phải dựa trên bằng chứng, và người vận hành xác nhận trước khi thực hiện.
 
 ### 2.2. Mục tiêu cụ thể
 
-- Thiết kế hợp đồng dữ liệu và đồ thị tri thức động có bằng chứng, chỉ dùng thông tin có trước thời điểm cắt, để ngăn rò rỉ thông tin tương lai.
-- Xây dựng chuỗi công cụ T0, T1, T2, TP và Advisor với trạng thái đầu ra tường minh (`ok`, `abstain`, `degraded`, `missing_telemetry`).
-- Đo độ sâu cần thiết của đồ thị (khoảng cách từ gốc tới thành phần bị ảnh hưởng, đường kính) và sửa random walk để đạt đủ độ sâu đó.
-- Xây dựng cặp mô hình gốc cho mỗi nhiệm vụ: MLP baseline và GATv2 FULL cho toàn mạng với cạnh có hướng nhiều loại, residual, jumping knowledge và nút ảo.
-- So sánh có kiểm soát bốn cách kết hợp mô hình theo định hướng của người hướng dẫn: P0, P1 (cộng logit có trọng số), P2 (huấn luyện chung) và P3 (Late Fusion bằng mạng Dense); chọn phương pháp cho sản phẩm và hiệu chỉnh để đạt độ chính xác ≥ 70% trên phần được trả lời.
-- Triển khai ứng dụng web cục bộ hiển thị đồ thị, chuỗi công cụ, bằng chứng và trạng thái, phục vụ người vận hành ra quyết định có con người xác nhận.
+- Dựng snapshot từ metric và quan hệ gọi đã chuẩn hóa theo thời điểm cắt. Hiển thị log và span nguồn để người vận hành đối chiếu khi có dữ liệu.
+- Phát hiện sự cố và chỉ ra dịch vụ gây lỗi.
+- Ước lượng các dịch vụ bị ảnh hưởng để người vận hành ưu tiên theo dõi.
+- Đề xuất cách sửa lỗi gắn với bằng chứng, để người vận hành xác nhận và quyết định.
+- Bảo đảm độ tin cậy: đúng ít nhất 70% trên các ca được trả lời, và nói rõ "chưa đủ chắc chắn" khi thiếu bằng chứng.
+- Triển khai thành ứng dụng chạy cục bộ, chỉ đọc, không đưa dữ liệu vận hành ra ngoài.
+
+Cách đạt từng mục tiêu được trình bày ở Chương 3. Phần đối chiếu mục tiêu với kết quả nằm ở Kết luận.
 
 ## 3. Đối tượng và phạm vi nghiên cứu
 
@@ -32,7 +34,7 @@ Xây dựng và đánh giá một hệ thống chạy cục bộ hỗ trợ ngư
 **Phạm vi nghiên cứu:**
 
 - Dữ liệu: bộ benchmark công khai RCAEval v2 (Online Boutique, Sock Shop, Train Ticket) và hai corpus sandbox do dự án tự thu thập trên môi trường Kubernetes (Corpus A và Corpus B gồm các tầng v4, v5).
-- Đầu vào: ảnh chụp có cấu trúc (JSON snapshot) gồm thực thể, quan hệ, cửa sổ telemetry và thời điểm cắt. Log thô dạng HDFS/BGL, phân tích tác động thay đổi mã nguồn và sinh bản vá tự động nằm ngoài phạm vi.
+- Đầu vào mô hình: JSON snapshot gồm thực thể, quan hệ gọi, cửa sổ metric và thời điểm cắt. Workbench hiển thị log và span nguồn cho người vận hành. Đề án chưa đánh giá mô hình phát hiện từ log thô, phân tích thay đổi mã nguồn hay sinh bản vá tự động.
 - Mô hình: GATv2 trên đồ thị tri thức động là mô hình chính; random walk được dùng làm đặc trưng đầu vào hoặc cách lấy mẫu láng giềng, không thay thế GATv2.
 - Đánh giá: development – kiểm định chéo theo hệ thống và loại lỗi; các kết quả sandbox chỉ dùng làm tham chiếu. T4 đưa hướng điều tra và đề xuất từ playbook. Hiệu quả khắc phục thực tế cần được đánh giá bằng dữ liệu hành động và kết quả đã xác minh.
 - Ứng dụng: chạy cục bộ, chỉ đọc; mọi gợi ý khắc phục cần con người xác nhận, hệ thống không tự thực thi thay đổi trên cluster.
@@ -52,6 +54,10 @@ Xây dựng và đánh giá một hệ thống chạy cục bộ hỗ trợ ngư
 **Ý nghĩa thực tiễn:** đề án tạo ra một nguyên mẫu ứng dụng chạy cục bộ, không gửi dữ liệu vận hành ra ngoài, giúp người vận hành lần theo chuỗi sự kiện từ triệu chứng tới ứng viên nguyên nhân gốc với bằng chứng đi kèm, biết rõ phần nào còn thiếu quan sát, và giữ quyền quyết định khắc phục ở con người.
 
 ## 6. Kết quả dự kiến và sản phẩm của đề án
+
+Đóng góp thực nghiệm là đo K* = 2, chỉ ra walk cũ đi trung bình 0,31–0,60 bước theo hệ thống và đo lại sau khi thêm bước đi hai chiều có khởi động lại. Đối chứng fusion chưa chứng minh được lợi ích riêng của truyền tin trên đồ thị thưa.
+
+Đóng góp phương pháp là đối chiếu các cách kết hợp điểm với P1, hiệu chỉnh nhiệt độ và dùng ngưỡng từ chối theo giao thức đăng ký trước và bootstrap ghép cặp. GATv2, PPR, RWPE, Jumping Knowledge và hiệu chỉnh nhiệt độ đều có trong tài liệu. Đề án đóng góp cách tích hợp và bằng chứng kiểm chứng trên cùng giao thức.
 
 Đề án bàn giao mã nguồn LogRCA và ứng dụng web, cấu hình sản phẩm đã khóa, kết quả thực nghiệm có đăng ký trước và mã băm, cùng hướng dẫn sử dụng và tái lập.
 

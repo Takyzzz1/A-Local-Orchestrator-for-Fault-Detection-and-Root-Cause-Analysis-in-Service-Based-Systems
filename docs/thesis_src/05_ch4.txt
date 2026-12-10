@@ -407,7 +407,7 @@ Bảng 4.17 trình bày tóm tắt câu trả lời cho các gợi ý của ngư
 
 ### 4.9.1. Giao diện
 
-@PENDING Trang suy luận snapshot đã dùng các mô hình đóng băng. Luồng nạp log, metric hoặc trace và dựng DKG trên Workbench đầy đủ chưa nối với cùng pipeline. Các ảnh bên dưới ghi rõ trang và phạm vi của từng màn hình.
+Workbench dùng cấu hình đóng băng khi nạp snapshot hoặc JSON telemetry đúng cấu trúc. Log và span được hiển thị để đối chiếu khi có dữ liệu. Các ảnh bên dưới ghi rõ phạm vi của màn hình minh họa.
 
 Ứng dụng web chạy cục bộ. Trang **Pipeline RCAEval** (`/v3/frozen.html`) chạy pipeline đã đóng băng trên các ca demo, với công tắc chọn **P1 (chính)** hoặc **Late Fusion Dense (so sánh – thăm dò)** cho T2 và các kết quả đối chiếu TP. Max_z là đầu ra TP chính. Giao diện hiển thị độ tin cậy đã hiệu chỉnh, điểm của từng nguồn (GATv2, MLP, RF), tối đa ba đường gọi từ gốc dự đoán, và lý do từ chối khi thiếu đặc trưng, sai mã băm hoặc dưới ngưỡng.
 
@@ -458,7 +458,7 @@ Thời gian đo bao gồm kiểm tra SHA-256, nạp checkpoint, tính đặc tr�
 
 ### 4.9.3. Kiểm thử
 
-84 bài kiểm thử tự động trong lần chốt Prompt E trong hai thư mục kiểm thử của dự án đều đạt, gồm kiểm thử đường suy luận mới, công tắc P1/Dense, kiểm tra mã băm và trạng thái từ chối. Bốn fixture demo lấy từ development, trong đó có một ca bị từ chối theo ngưỡng và một ca ảnh hưởng nhiều tầng.
+99 bài kiểm thử tự động đạt trên bản clone phát hành. Bộ kiểm thử gồm đường suy luận, công tắc P1/Dense, kiểm tra mã băm, trạng thái từ chối và năm kiểm thử API bằng chứng của Prompt K.
 
 ### 4.9.4. Các kịch bản sử dụng
 
@@ -475,10 +475,15 @@ Luật chọn nhóm lệch nhất gán nhầm CPU thành bộ nhớ trong 633/88
 Bảng 4.19 so sánh luật với LR và RF khi dùng cùng gốc P1. Accuracy bắt buộc tính trên mọi lượt chấm. Accuracy chọn lọc chỉ tính trên lượt được trả lời.
 
 @T Bảng 4.19. Kết quả T4a với gốc P1 trên development
-| Mô hình | Loại lỗi: bắt buộc / chọn lọc / phủ | Hệ thống: bắt buộc / chọn lọc / phủ |
-| Luật | 27,28% / 60,62% / 4,08% | 36,72% / 37,50% / 0,90% |
-| LR | 74,37% / 98,56% / 11,72% | 82,82% / 97,26% / 8,25% |
-| RF | 73,59% / 96,18% / 14,96% | 80,23% / 100% / 18,19% |
+| Mô hình | Chế độ chấm | Loại lỗi: đúng / phủ | Hệ thống: đúng / phủ |
+| Luật | Bắt buộc trả lời | 27,28% / 100% | 36,72% / 100% |
+| Luật | Chọn lọc theo ngưỡng | 60,62% / 4,08% | 37,50% / 0,90% |
+| LR | Bắt buộc trả lời | 74,37% / 100% | 82,82% / 100% |
+| LR | Chọn lọc theo ngưỡng | 98,56% / 11,72% | 97,26% / 8,25% |
+| RF | Bắt buộc trả lời | 73,59% / 100% | 80,23% / 100% |
+| RF | Chọn lọc theo ngưỡng | 96,18% / 14,96% | 100% / 18,19% |
+
+Nguồn: `experiments/logrca-prompt-g2-20261210/G2_SUMMARY.md` và `T4A_ML.csv` cùng thư mục.
 
 **Đọc bảng:** LR và RF học được tín hiệu mà luật bỏ qua. Độ đúng cao trên phần trả lời đi cùng độ phủ thấp. Workbench hiện họ lỗi LR đã lưu trên snapshot khớp. Hành động theo họ chỉ xuất hiện ở mức Chắc chắn cao; playbook chung vẫn dùng khi độ tin cậy thấp.
 
@@ -491,6 +496,33 @@ Hình 4.12 minh họa họ lỗi LR trên một snapshot development đã đối
 @IMG g3_accuracy_coverage.png | 14.5 | Hình 4.13. Accuracy theo độ phủ trên validation, điểm hình thoi là ngưỡng G2
 
 Mẫu Qwen gồm 150 ca development thuộc nhánh T2 trả lời. Trong kiểm định chéo, tỷ lệ từ chối của T2 dưới 0,5% trên cả hai trục. Nhánh từ chối dùng mẫu cố định. Vi phạm trong phản hồi chấm được: 1/146, 0,68%, CI Wilson 95% [0,12% đến 3,78%]. Lỗi runtime: 4/150, 2,67%, CI Wilson 95% [1,04% đến 6,66%]. Rơi về mẫu cố định: 5/150, 3,33%, CI Wilson 95% [1,43% đến 7,57%]. Các lượt lỗi runtime và parse đã nhận diện được tách khỏi mẫu số của tỷ lệ vi phạm. Nhật ký lịch sử gộp lỗi schema và nội dung, nên một số lỗi parse cũ không thể phân loại lại.
+
+### 4.9.7. Xếp hạng gốc theo từng fold giữ riêng hệ thống
+
+@T Bảng 4.20. T2 theo từng hệ thống giữ riêng, Hit@1 / MRR trung bình ba seed
+| Học → chấm | Số ca chấm | P1 | RF_full | GATv2 FULL | MLP |
+| OB + SS → TT | 102 | 0,8529 / 0,9049 | 0,8464 / 0,8968 | 0,8529 / 0,9058 | 0,8072 / 0,8841 |
+| OB + TT → SS | 99 | 0,8552 / 0,9126 | 0,8451 / 0,9032 | 0,8114 / 0,8865 | 0,7879 / 0,8760 |
+| SS + TT → OB | 94 | 0,9362 / 0,9576 | 0,9113 / 0,9408 | 0,9220 / 0,9515 | 0,9043 / 0,9350 |
+
+Nguồn: `experiments/logrca-base-dense-20261209/BASE-rcaeval-root-system-*.json` và `experiments/logrca-fusion-dense-20261209/FUSION-rcaeval-root-system-*.json`, seed 1305–1307. GATv2 FULL dùng độ sâu được chọn trên fit trong từng lượt.
+
+P1 có Hit@1 thấp nhất ở TT, sát SS. TT và OB đều có trung vị 0 cạnh, nhưng OB đạt điểm cao nhất trong ba fold. Số cạnh một mình chưa giải thích được chênh lệch. Các fold này đã dùng khi chọn cấu hình, nên kết quả là bằng chứng development. Danh mục từng dự kiến dành riêng trùng 735/735 ca với tập refit.
+
+### 4.9.8. Mức độ hoàn thiện của từng tác vụ
+
+@T Bảng 4.21. Mức độ hoàn thiện theo tác vụ
+| Tác vụ | Mức độ và kết quả đã đo | Bước tiếp theo |
+| T0 | Luật đạt 100% độ đúng trên 58,43% dịch vụ được trả lời | Bổ sung nhãn vai trò có bằng chứng triển khai |
+| T1 | Có kết quả nghiên cứu, P1 AUC 0,9594 / 0,9815 | Xác nhận trên dữ liệu độc lập |
+| T2 | Kết quả mạnh nhất của P1 trong bảng đối chiếu chính, Hit@1 0,8607 / 0,8814 | Đo lại truyền tin trên đồ thị giàu trace |
+| TP | max_z sớm, độ đúng 77,90% / 79,93% trên phần trả lời | Thu nhãn ảnh hưởng độc lập |
+| T3 | Thăm dò Qwen, 1/146 phản hồi chấm được vi phạm | Đánh giá thêm trên ca mới |
+| T4 | Gợi ý có kiểm soát, LR bắt buộc đúng 74,37% / 82,82% | Đo kết quả trước và sau xử lý |
+
+Nguồn: Bảng 4.13, Bảng 4.19, `experiments/logrca-product-freeze-20261209/FINAL_RESULTS.md` và `experiments/logrca-prompt-g2-20261210/H_QWEN_RESULTS.md`. Các cặp số lần lượt theo trục loại lỗi và hệ thống.
+
+T4 là gợi ý có kiểm soát. LLM chỉ diễn giải nội dung đã có, còn người vận hành quyết định kiểm tra và xử lý.
 
 ## 4.10. Đánh giá hiệu quả và giới hạn
 
@@ -508,7 +540,7 @@ Mẫu Qwen gồm 150 ca development thuộc nhánh T2 trả lời. Trong kiểm 
 - **MLP baseline dùng đặc trưng random walk tính từ cạnh:** so sánh GATv2 với MLP chỉ đo giá trị của truyền tin.
 - **Corpus B dao động theo seed.** SD của P1 T2 là 0,0751. Kết quả Corpus B chỉ dùng kiểm tra độ ổn định trên development sandbox.
 - **T0** dựa vào resolver luật và trả lời 58,43% dịch vụ.
-- **P2** bị chặn do dữ liệu các nhiệm vụ không khớp; **T3** và **LLM planner** chưa triển khai.
+- **P2** chưa triển khai do dữ liệu các nhiệm vụ không khớp. **T3** ở mức diễn giải thăm dò và hệ thống chưa triển khai LLM planner.
 - Corpus B chỉ là tham chiếu sandbox lịch sử.
 
 ## 4.11. Tiểu kết Chương 4

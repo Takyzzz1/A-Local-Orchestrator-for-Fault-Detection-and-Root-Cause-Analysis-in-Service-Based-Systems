@@ -115,17 +115,17 @@ def t1():
     note(ax, X + 188, 44, "Lỗi bắt đầu ở payment-db lúc 0 s, lan dần lên các dịch vụ gọi nó", fs=7.0, style="italic")
 
     X = PX[1]
-    for i, (n, fc, ec) in enumerate([("GATv2 FULL", BLUE_L, BLUE), ("MLP", GRAY_L, LINE), ("RF", GRAY_L, LINE)]):
+    for i, (n, fc, ec) in enumerate([("GATv2 FULL", BLUE_L, BLUE), ("MLP", GRAY_L, LINE), ("RF_diagnostic", GRAY_L, LINE)]):
         box(ax, X + 70 + i * 118, 396, 104, 34, n, fc=fc, ec=ec, fs=8)
         arrow(ax, X + 70 + i * 118, 378, X + 188, 344)
     box(ax, X + 188, 322, 150, 40, "P1 = Σ w·z̃", "cộng logit đã chuẩn hóa", fc=TEAL_L, ec=TEAL, fs=8.5)
     arrow(ax, X + 188, 301, X + 188, 276)
     box(ax, X + 188, 256, 150, 36, "p = σ(s / T)", fc="white", ec=INK, fs=8.5)
     arrow(ax, X + 188, 237, X + 188, 212)
-    box(ax, X + 188, 192, 150, 36, "p ≥ γ* ?", fc=PURPLE_L, ec=PURPLE, fs=8.5)
+    box(ax, X + 188, 192, 180, 36, "Tin cậy của ca ≥ γ* ?", fc=PURPLE_L, ec=PURPLE, fs=8.5)
     arrow(ax, X + 150, 174, X + 104, 140); arrow(ax, X + 226, 174, X + 272, 140)
-    box(ax, X + 98, 118, 130, 40, "Có sự cố", "ca demo: p = 84,2%", fc=RED_L, ec=RED, fs=8.5)
-    box(ax, X + 278, 118, 130, 40, "Không có sự cố", fc=GREEN_L, ec=GREEN, fs=8.5)
+    box(ax, X + 98, 118, 160, 40, "Trả nhãn hai cửa sổ", "ca demo: tin cậy 84,2%", fc=RED_L, ec=RED, fs=8.5)
+    box(ax, X + 278, 118, 130, 40, "Từ chối", fc=GRAY_L, ec=LINE, fs=8.5)
     note(ax, X + 188, 58, "Chấm theo ca: phải đúng cả cửa sổ bình thường lẫn quan sát", fs=7.0, style="italic")
 
     X = PX[2]
@@ -165,7 +165,7 @@ def t2():
         box(ax, X + 292, y, 120, 28, s, fc="white", ec=EDGE, fs=7.2, bold=False)
     note(ax, X + 292, 392, "không lệch", c=MUTED, fs=7, style="italic")
     note(ax, X + 188, 60, "Đặc trưng walk (PPR, RWPE) cho biết vị trí của từng nút trên đường gọi", fs=7.0, style="italic")
-    note(ax, X + 188, 40, "Cảnh báo đầu tiên ở frontend (+38 s), nhưng gốc nằm ở cuối đường", fs=7.0, style="italic")
+    note(ax, X + 188, 40, "Mốc mô phỏng: triệu chứng tới frontend ở +38 s", fs=7.0, style="italic")
 
     X = PX[1]
     box(ax, X + 188, 396, 250, 40, "P1 chấm mọi dịch vụ", "GATv2 FULL · MLP · RF_full", fc=TEAL_L, ec=TEAL, fs=8.5)
@@ -227,7 +227,7 @@ def tp():
     note(ax, X + 188, 370, "m: metric · τ: khung trong cửa sổ sớm (công thức 4.1)", c=MUTED, fs=7)
     box(ax, X + 188, 326, 220, 32, "Cặp (dịch vụ, horizon)", fc="white", ec=INK, fs=8.3)
     arrow(ax, X + 188, 312, X + 188, 288)
-    box(ax, X + 188, 268, 220, 36, "p = σ(max_z / T)", fc=TEAL_L, ec=TEAL, fs=8.5)
+    box(ax, X + 188, 268, 220, 36, "p = σ((max_z − 1) / T)", fc=TEAL_L, ec=TEAL, fs=8.5)
     arrow(ax, X + 188, 250, X + 188, 226)
     box(ax, X + 188, 206, 160, 36, "p ≥ 0,5 ?", fc=PURPLE_L, ec=PURPLE, fs=8.5)
     arrow(ax, X + 150, 188, X + 104, 156); arrow(ax, X + 226, 188, X + 272, 156)
@@ -318,7 +318,7 @@ def t3():
                   "Sinh câu và kiểm tra", "Qwen2.5-3B qua llama.cpp, chạy CPU",
                   "Đo trên 150 ca development", "tỷ lệ kèm CI Wilson 95%")
     X = PX[0]
-    js = ['{', '  "incident": true, "p": 0.842,', '  "root": "payment-db", "conf": 0.564,',
+    js = ['{', '  "incident": true, "confidence": 0.842,', '  "root": "payment-db", "conf": 0.564,',
           '  "metrics": ["error_percent",', '              "disk_wait_ms"],', '  "onset_s": 0,',
           '  "actions": ["đối chiếu thay đổi',
           '               gần nhất", ...]', '}']

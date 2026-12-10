@@ -113,7 +113,11 @@ def _inference_bundle():
         if not manifest.get("verified"):
             raise RuntimeError("A4 checkpoint SHA-256 verification failed")
         train_a4 = _a4()
-        _, policy_sha = train_a4.policy()
+        release_policy = A4_DIR / "policy.json"
+        if release_policy.is_file():
+            policy_sha = hashlib.sha256(release_policy.read_bytes()).hexdigest()
+        else:
+            _, policy_sha = train_a4.policy()
         if policy_sha != manifest.get("a4_sha256"):
             raise RuntimeError("A4 checkpoint and locked feature-policy hashes differ")
         refit = manifest["checkpoints"]["all-dev-graph.pt"]
