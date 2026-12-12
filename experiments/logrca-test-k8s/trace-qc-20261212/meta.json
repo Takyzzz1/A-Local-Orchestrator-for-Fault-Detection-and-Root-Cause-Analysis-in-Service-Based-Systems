@@ -1,0 +1,146 @@
+{
+  "scope": "fault-free technical trace QC; no labels, model scoring, or injection",
+  "seed": 1305,
+  "requested_seconds": 120,
+  "target_rps": 20,
+  "scheduled_requests": 2400,
+  "capture_start_epoch": 1797036778.3994203,
+  "capture_end_epoch": 1797036898.3994203,
+  "actual_workload_end_epoch": 1797036898.3788462,
+  "exported_at_epoch": 1797036912.9001217,
+  "wait_after_capture_seconds": 12,
+  "query_service": "frontend",
+  "query_limit": 10000,
+  "sample_ratio": 1.0,
+  "jaeger_image_pin": "1.41.0@sha256:835018cf270ddbad2fe1eaa13cbfb14edef83d029818c681b6336c70e8aa91db",
+  "jaeger_max_traces": 20000,
+  "jaeger_services": [
+    "frontend",
+    "geo",
+    "jaeger-query",
+    "profile",
+    "rate",
+    "recommendation",
+    "reservation",
+    "search",
+    "user"
+  ],
+  "expected_services": [
+    "frontend",
+    "geo",
+    "profile",
+    "rate",
+    "recommendation",
+    "reservation",
+    "search",
+    "user"
+  ],
+  "missing_services": [],
+  "request_outcomes": {
+    "recommendations/200": 484,
+    "hotels/200": 1427,
+    "reservation/200": 232,
+    "user/200": 257
+  },
+  "trace_count": 2400,
+  "span_rows": 26240,
+  "span_fields": [
+    "traceID",
+    "spanID",
+    "parentSpanID",
+    "serviceName",
+    "operationName",
+    "startTime",
+    "duration"
+  ],
+  "time_unit": "Jaeger epoch microseconds",
+  "duration_unit": "microseconds",
+  "null_parent_representation": "empty string",
+  "csv_sha256": "75fdff6219679cc727afabd89d0f76628628435af7050358fb2f980bdebeaace",
+  "raw_api_files": [
+    "raw_traces_00.json",
+    "raw_traces_01.json"
+  ],
+  "per_minute_service_coverage": [
+    {
+      "minute_start_epoch": 1797036778,
+      "services_with_spans": [
+        "frontend",
+        "geo",
+        "profile",
+        "rate",
+        "recommendation",
+        "reservation",
+        "search",
+        "user"
+      ],
+      "missing": []
+    },
+    {
+      "minute_start_epoch": 1797036838,
+      "services_with_spans": [
+        "frontend",
+        "geo",
+        "profile",
+        "rate",
+        "recommendation",
+        "reservation",
+        "search",
+        "user"
+      ],
+      "missing": []
+    }
+  ],
+  "documented_edges_file": "hotel-documented-edges.csv",
+  "documented_edges_sha256": "abb3080b90c0a95ae5284f7135fefb276a50e9344d7a79393b8ebe23a82ca805",
+  "documented_edges_count": 7,
+  "observed_edges": [
+    {
+      "source": "frontend",
+      "target": "profile",
+      "observed_parent_child": true
+    },
+    {
+      "source": "frontend",
+      "target": "recommendation",
+      "observed_parent_child": true
+    },
+    {
+      "source": "frontend",
+      "target": "reservation",
+      "observed_parent_child": true
+    },
+    {
+      "source": "frontend",
+      "target": "search",
+      "observed_parent_child": true
+    },
+    {
+      "source": "frontend",
+      "target": "user",
+      "observed_parent_child": true
+    },
+    {
+      "source": "search",
+      "target": "geo",
+      "observed_parent_child": true
+    },
+    {
+      "source": "search",
+      "target": "rate",
+      "observed_parent_child": true
+    }
+  ],
+  "edge_coverage": 1.0,
+  "artifact_sha256": {
+    "traces.csv": "75fdff6219679cc727afabd89d0f76628628435af7050358fb2f980bdebeaace",
+    "services.json": "362bff6c4425b400d888751d78f7a269e0c753a151c993fce61e7d383af636e9",
+    "raw_traces_00.json": "e9aa5a106a8c959d290cb65f86b9546e4c34bafd3e31a4ca1956a15a852561de",
+    "raw_traces_01.json": "4b94c8a1a66158ed0be869e59675878fa0be0dde93b828eb6bf10b5edf8d8cd5"
+  },
+  "trace_qc_runner_sha256": "6512f49590d5075f0cdb00d05811ffbb0c81121821d4f5188899529eb4087a92",
+  "versions_lock_sha256": "3cba08b861005546c928276a9e2341f088c07d470b431a74d3d75d2e4d114150",
+  "rendered_campaign_manifest_sha256": "7385027ecaffdb05799ef48b363a170a78884430f41073a72c49c9d210ecb7cb",
+  "pilot_manifest_sha256": "1155beee7fcf101a7b40646fca49c335c9c742466bdcef4ebcea7cebde4b995e",
+  "source_commit": "6ecb09706140f8730b5385c08f1386c654c3c526"
+}

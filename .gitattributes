@@ -1,2 +1,0 @@
-# The frozen byte hashes must survive checkout on every platform.
-* -text

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 510" role="img" aria-labelledby="title desc">
+  <title id="title">LogRCA application workflow</title><desc id="desc">Input telemetry passes cutoff and schema checks, builds a service graph, and feeds diagnostic tasks that return evidence or abstain when uncertain.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#75e0cb"/></marker><style>
+    text{font-family:Segoe UI,Arial,sans-serif;fill:#eaf1f4}.muted{fill:#a9bac3;font-size:16px}.head{font-size:21px;font-weight:700}.title{font-size:30px;font-weight:700}.sub{font-size:17px}.box{fill:#172833;stroke:#42606e;stroke-width:2}.teal{fill:#173b39;stroke:#52aa9a;stroke-width:2}.amber{fill:#342d20;stroke:#a98b4d;stroke-width:2}.line{stroke:#75e0cb;stroke-width:3;fill:none;marker-end:url(#arrow)}.tag{fill:#10201f;stroke:#3e7a70;stroke-width:1.5}
+  </style></defs>
+  <rect width="1440" height="510" rx="18" fill="#101923"/>
+  <text x="34" y="48" class="title">LogRCA · evidence-led incident investigation</text>
+  <text x="35" y="78" class="muted">Decision support for incident responders; the application never executes operational actions.</text>
+  <rect x="34" y="111" width="250" height="116" rx="14" class="box"/><text x="56" y="145" class="head">1 · Incident data</text><text x="56" y="178" class="sub">Metrics · traces · logs · snapshot</text><text x="56" y="205" class="muted">New files or development cases</text>
+  <path d="M286 169h48" class="line"/>
+  <rect x="343" y="111" width="270" height="116" rx="14" class="box"/><text x="365" y="145" class="head">2 · Input checks</text><text x="365" y="178" class="sub">Schema · timestamps · cutoff</text><text x="365" y="205" class="muted">Missing evidence is reported</text>
+  <path d="M615 169h48" class="line"/>
+  <rect x="672" y="111" width="310" height="116" rx="14" class="box"/><text x="694" y="145" class="head">3 · Case DKG</text><text x="694" y="178" class="sub">Services and sourced relations</text><text x="694" y="205" class="muted">Observed and documented are distinct</text>
+  <path d="M984 169h48" class="line"/>
+  <rect x="1041" y="111" width="365" height="116" rx="14" class="teal"/><text x="1063" y="145" class="head">4 · Diagnostics</text><text x="1063" y="178" class="sub">T0 roles · T1 fault · T2 root</text><text x="1063" y="205" class="muted">TP impact · T4 next checks</text>
+  <path d="M1223 229v37H930v14" class="line"/><path d="M1223 229v37H527v14" class="line"/>
+  <rect x="757" y="289" width="300" height="105" rx="14" class="teal"/><text x="779" y="324" class="head">Evidence-backed result</text><text x="779" y="356" class="sub">Scores · candidates · data sources</text><text x="779" y="380" class="muted">Calibrated confidence</text>
+  <rect x="357" y="289" width="340" height="105" rx="14" class="amber"/><text x="379" y="324" class="head">Evidence insufficient?</text><text x="379" y="356" class="sub">Show “Not enough evidence”</text><text x="379" y="380" class="muted">Do not assert the system is faulty</text>
+  <path d="M527 396v34" class="line"/><path d="M930 396v34" class="line"/>
+  <rect x="357" y="444" width="700" height="44" rx="12" class="tag"/><text x="382" y="473" class="sub">T4 suggests checks only; an operator confirms any action.</text>
+  <text x="1090" y="324" class="muted">T0 rules · T1/T2 P1</text><text x="1090" y="356" class="muted">TP early max_z · T3 exploratory</text>
+</svg>

@@ -36,6 +36,7 @@ def snapshot_from_telemetry(doc):
     z=np.full(n,-1.)
     frames={w:np.full((2,n,60//w,len(CHANNELS)),np.nan) for w in (15,30)}
     display_scores=defaultdict(dict)
+    display_details=defaultdict(dict)
     for (node,metric,channel),raw in series.items():
         col=CHANNELS.index(channel)
         t,v=np.array(sorted(raw)).T
@@ -53,12 +54,20 @@ def snapshot_from_telemetry(doc):
             for slot,offset in enumerate((-60,0)):
                 for frame in range(60//width):
                     a=offset+frame*width
-                    vals=v[(t>=a)&(t<a+width)]
+                    in_frame=(t>=a)&(t<a+width)
+                    vals=v[in_frame]
                     if np.isfinite(vals).any():
-                        score=abs(float(np.nanmedian(vals))-center)/scale
+                        median=float(np.nanmedian(vals))
+                        score=abs(median-center)/scale
                         array[slot,node,frame,col]=np.fmax(array[slot,node,frame,col],min(30,score))
                         if slot==1 and width==15:
                             display_scores[node].setdefault(metric,np.full(4,np.nan))[frame]=score
+                            if score>=3 and metric not in display_details[node]:
+                                crossing=np.flatnonzero(np.isfinite(vals)&(np.abs(vals-center)/scale>=3))[0]
+                                display_details[node][metric]=dict(
+                                    baseline_median=center,window_median=median,
+                                    first_observed_offset=float(t[in_frame][crossing]),
+                                    first_observed_value=float(vals[crossing]))
                         if slot==1 and width==30:
                             z[node]=max(z[node],score)
     if not np.isfinite(frames[30]).any(axis=(1,3)).all():
@@ -88,7 +97,8 @@ def snapshot_from_telemetry(doc):
             if np.isfinite(values).any():
                 positions=np.flatnonzero(values>=3)
                 ranked.append(dict(metric=metric,z=float(np.nanmax(values)),
-                                   onset=int(positions[0])*15 if len(positions) else None))
+                                   onset=int(positions[0])*15 if len(positions) else None,
+                                   **display_details[i].get(metric,{})))
         evidence[str(i)]=sorted(ranked,key=lambda r:-r['z'])[:3]
     return dict(case=case,names=names,edges=edges,root=encoded[1],fault=encoded,max_z=z.tolist(),
                 old_root=np.column_stack((old[:,:21],old[:,-1],degree,distance,protocol)).tolist(),

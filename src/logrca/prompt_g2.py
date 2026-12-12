@@ -42,12 +42,20 @@ def recommend_snapshot(analysis, snapshot):
         result['evidence']=[e for e in result['evidence'] if e['source']!='T4a']
         for item in raw[:3]:
             offset=item.get('onset')
-            onset=f'+{offset:g} s' if offset is not None else 'chưa vượt ngưỡng'
             score=item['z']
-            display=(f'{score:.1f}' if score<30 else '≥ 30 (chạm trần)')
+            display=f'robust z = {score:.1f}' if score<30 else 'robust z ≥ 30 (chạm trần)'
+            window=(f'Khung đầu vượt ngưỡng: [{offset:+g}, {offset+15:+g}) s'
+                    if offset is not None else 'Chưa có khung vượt ngưỡng')
+            details=''
+            first=item.get('first_observed_offset')
+            if first is not None:
+                details=(f' · Trung vị nền {item["baseline_median"]:.4g}, '
+                         f'trung vị khung {item["window_median"]:.4g}'
+                         f' · Mẫu đầu vượt ngưỡng trong khung: {item["first_observed_value"]:.4g} tại {first:+g} s')
             result['evidence'].append(dict(source='Metric sớm',
-                text=f'{item["metric"]}: robust z = {display} · bắt đầu lệch: {onset}.',
-                tooltip='Đặc trưng được giới hạn ở 30. Mốc bắt đầu chỉ xác định theo khung 15 giây.' if score>=30 else ''))
+                text=f'{item["metric"]}: {display} · {window}{details}.',
+                tooltip='Các mốc tính từ đầu cửa sổ quan sát. Khung vượt ngưỡng tính trên trung vị; '
+                        'mẫu vượt ngưỡng là giá trị quan sát, chưa xác định được thời điểm lỗi thực sự bắt đầu.'))
     logs=snapshot.get('diagnostic_logs',{})
     excerpt=logs.get(str(node)) if isinstance(logs,dict) else None
     if isinstance(excerpt,str) and excerpt.strip():

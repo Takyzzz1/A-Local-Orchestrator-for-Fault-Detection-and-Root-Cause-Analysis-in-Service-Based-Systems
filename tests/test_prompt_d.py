@@ -22,6 +22,10 @@ def test_frozen_method_switch(snapshot):
         for path in response['paths']:
             assert all(list(e) in response['edges'] for e in zip(path, path[1:]))
     assert p1['stages']['fault'] == dense['stages']['fault']
+    fault = p1['stages']['fault']
+    assert len(fault['probabilities']) == 2
+    assert fault['confidence'] == pytest.approx(min(max(q, 1 - q) for q in fault['probabilities']))
+    assert fault['windows'] == ([] if fault['abstain'] else [q >= .5 for q in fault['probabilities']])
     assert p1['stages']['root']['method'] == 'P1'
     assert set(p1['stages']['root']['weights']) == {'GATv2_FULL', 'MLP', 'RF_full'}
     assert p1['stages']['impact']['method'] == 'max_z sớm'

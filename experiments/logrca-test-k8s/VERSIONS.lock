@@ -1,0 +1,12 @@
+﻿# Pinned local experiment inputs (Linux/amd64 container digests).
+DeathStarBench/hotelReservation=commit:6ecb09706140f8730b5385c08f1386c654c3c526
+jaegertracing/all-in-one=1.41.0@sha256:835018cf270ddbad2fe1eaa13cbfb14edef83d029818c681b6336c70e8aa91db
+grafana/loki=3.7.0@sha256:ac6ad1d73bd4c3c38edc93f91ebc217672fa657c20a5dc7b4b0e25baeec7bebb
+timberio/vector=0.63.0-debian@sha256:2539fba41503cb254d07478067d3f2d5fef14c131169ead5ab6ce575bb1e3a64
+
+stress-ng=0.22.02
+stress-ng-source=https://github.com/ColinIanKing/stress-ng/archive/refs/tags/V0.22.02.tar.gz
+stress-ng-source-sha256=860004ce7484311b3296fc52796fbbc34dfb7f644a769bbd4e03935b7a1b0ccb
+stress-ng-static-linux-amd64-sha256=3323dec98d22bbf94814e484c23ea1755bad0454d9edcf6ded1d21bc90662460
+stress-ng-build=STATIC=1 make -j2; Alpine 3.25.0 @sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+

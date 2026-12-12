@@ -1,0 +1,7 @@
+kindest/node:v1.32.2,kindest/node@sha256:142f543559cc55d64e1ab9341df08e5ced84bd2e893736da8f51320f26f5950b
+deathstarbench/hotel-reservation:latest,deathstarbench/hotel-reservation@sha256:488d8980c81eeae337d089185f2dd2643dec589809e102c2abf65a4d6e9bb436
+hashicorp/consul:1.20.2,hashicorp/consul@sha256:02739a744b71931209f275bea234c6bc0b747e41266462744a6774b99c08b98d
+jaegertracing/all-in-one:1.41.0,jaegertracing/all-in-one@sha256:835018cf270ddbad2fe1eaa13cbfb14edef83d029818c681b6336c70e8aa91db
+memcached:1.6.33-alpine,memcached@sha256:15f4dd345189d0a37f0e420c06694858a4c13cf04f7e69bd153c1a2caf520e7f
+mongo:4.4.6,mongo@sha256:6efa052039903e731e4a5550c68a13c4869ddc93742c716332883fd9c77eb79b
+prom/prometheus:v3.2.1,prom/prometheus@sha256:6927e0919a144aa7616fd0137d4816816d42f6b816de3af269ab065250859a62

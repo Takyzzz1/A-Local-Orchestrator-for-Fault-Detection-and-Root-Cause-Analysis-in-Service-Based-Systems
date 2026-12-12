@@ -11,10 +11,14 @@ export function installEvidence() {
   const filters=panel.querySelector('.trace-filters');
   const service=q('traceService'), search=q('traceIdFilter'), logToggle=q('showTraceLogs');
   const errors=q('traceErrorsOnly'), body=q('systemTraceRows');
-  const level=make('select',null,make('label','Level',filters));
-  for(const name of ['','TRACE','DEBUG','INFO','WARN','ERROR','FATAL']){
-    const item=make('option',name||'All levels',level);item.value=name;
-  }
+  const levelLabel=make('label',null,filters);
+  const levelTitle=make('span',null,levelLabel);
+  const level=make('select',null,levelLabel);
+  level.id='logLevelFilter';
+  const logLevel=row=>{
+    const value=String(row.level??row.severity_text??row.raw?.level??row.raw?.severity_text??'').trim().toUpperCase();
+    return value==='WARNING'?'WARN':value;
+  };
   const tabs=make('div',null,panel);tabs.className='button-row';
   filters.before(tabs);
   const nav={};
@@ -36,7 +40,11 @@ export function installEvidence() {
   const resetPage=()=>{page=0;render();};
   function render(){
     for(const [key,button] of Object.entries(nav))button.setAttribute('aria-pressed',String(key===mode));
-    level.parentElement.hidden=mode!=='Logs';
+    const isLogs=mode==='Logs';
+    levelLabel.style.display=isLogs?'':'none';
+    levelTitle.textContent=tr('Mức log','Level');
+    level.options[0].textContent=tr('Tất cả mức','All levels');
+    level.disabled=!source.logs.length;
     const query=search.value.trim().toLowerCase();
     const header=panel.querySelector('thead tr');
     header.replaceChildren();
@@ -45,8 +53,8 @@ export function installEvidence() {
     const rows=(mode==='Logs'?source.logs:source.spans).filter(row=>
       (!service.value||row.service===service.value)&&
       (!query||[row.service,row.trace_id,row.operation,row.name].some(x=>String(x??'').toLowerCase().includes(query)))&&
-      (mode!=='Logs'||!level.value||String(row.level).toUpperCase().replace('WARNING','WARN')===level.value)&&
-      (!errors.checked||/error|fatal/i.test(String(row.level??row.status??''))||Number(row.status_code)>=400)
+      (mode!=='Logs'||!level.value||logLevel(row)===level.value)&&
+      (!errors.checked||/error|fatal/i.test(String((isLogs?logLevel(row):row.status)??''))||Number(row.status_code)>=400)
     ).sort((a,b)=>mode==='Logs'?stamp(b)-stamp(a):stamp(a)-stamp(b)).slice(0,500);
     const pages=Math.max(1,Math.ceil(rows.length/25));
     page=Math.min(page,pages-1);
@@ -69,7 +77,7 @@ export function installEvidence() {
     for(const item of rows.slice(page*25,(page+1)*25)){
       const row=make('tr',null,body);
       const text=item.message??item.raw?.message??item.raw?.body??'';
-      const cells=mode==='Logs'?[time(item),item.service,item.level,String(text).slice(0,280)]:
+      const cells=mode==='Logs'?[time(item),item.service,logLevel(item)||tr('Chưa ghi mức','Level unavailable'),String(text).slice(0,280)]:
         [item.trace_id,item.service,item.operation??item.name??item.raw?.name??item.span_id,time(item),Number.isFinite(duration(item))?`${duration(item).toFixed(2)} ms`:'—',item.status??item.status_code];
       cells.forEach(value=>make('td',value??'—',row));
       if(mode==='Spans'&&Number.isFinite(stamp(item))){
@@ -90,10 +98,31 @@ export function installEvidence() {
     service.replaceChildren();
     make('option',tr('Tất cả dịch vụ','All services'),service).value='';
     for(const name of [...new Set([...source.spans,...source.logs].map(row=>row.service).filter(Boolean))].sort())make('option',name,service).value=name;
-    search.value='';level.value='';errors.checked=false;
+    level.replaceChildren();
+    make('option',tr('Tất cả mức','All levels'),level).value='';
+    const counts=new Map();
+    for(const row of source.logs){
+      const use=logLevel(row);
+      if(use)counts.set(use,(counts.get(use)??0)+1);
+    }
+    for(const [name,count] of [...counts].sort(([a],[b])=>a.localeCompare(b)))
+      make('option',`${name} (${count})`,level).value=name;
+    search.value='';errors.checked=false;
     q('rawSourceJson').textContent=tr('Chưa chọn bản ghi.','Select a record to inspect it.');
     resetPage();
   }
   load({});
-  return {load,select};
+  function countsFor(name){
+    return {logs:source.logs.filter(row=>row.service===name).length,
+            spans:source.spans.filter(row=>row.service===name).length};
+  }
+  function open(name,tab){
+    mode=tab;
+    search.value='';
+    level.value='';
+    errors.checked=false;
+    select(name);
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  return {load,select,countsFor,open};
 }

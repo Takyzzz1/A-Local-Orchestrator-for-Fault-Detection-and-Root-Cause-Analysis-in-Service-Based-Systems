@@ -35,3 +35,7 @@ def test_sample_evidence_explains_missing_spans_and_logs():
     assert client.get(base + "/trace").json()["spans"] == []
     assert client.get(base + "/logs").json()["logs"] == []
     assert len(client.get(base + "/dkg").json()["nodes"]) == len(result["names"])
+    timeline = client.get(base + "/timeline").json()
+    assert len(timeline["frames"]) == 20
+    assert any(frame["nodes"] for frame in timeline["frames"])
+    assert timeline["has_spans"] is False

@@ -2,17 +2,21 @@ import sys
 
 sys.path.insert(0, "scripts")
 
-from scripts.verify_a4_inference import ATOL, _assert_adapter_parity
-from logrca.a4_inference import _inference_bundle, prepare_a4_incident, predict_a4_incident
-from logrca.app_v3_routes import _fixtures
+import train_a4
+from scripts.verify_a4_inference import ATOL, METRIC_ATOL, verify
+from logrca.a4_inference import prepare_a4_incident, predict_a4_incident
 
 
-def test_a4_adapter_reproduces_dev_fixture_predictions():
-    records = [row for row in _fixtures() if row["prediction_scope"] == "in-sample"]
-    rows = [prepare_a4_incident(row["incident"])["feature_row"] for row in records]
-    bundle, _, _ = _inference_bundle()
-    assert len(rows) == 168
-    assert _assert_adapter_parity(rows, bundle) <= ATOL
+def test_a4_adapter_reproduces_dev_predictions_and_t3_saved_metrics():
+    result = verify()
+
+    assert result["status"] == "REPRODUCED"
+    assert result["development"]["rows"] == 168
+    assert result["development"]["prediction_max_abs_difference"] <= ATOL
+    assert result["t3_holdouts"]["v4"]["rows"] == 108
+    assert result["t3_holdouts"]["v5"]["rows"] == 30
+    assert result["t3_holdouts"]["v4"]["saved_metric_max_abs_difference"] <= METRIC_ATOL
+    assert result["t3_holdouts"]["v5"]["saved_metric_max_abs_difference"] <= METRIC_ATOL
 
 
 def test_a4_adapter_fails_closed_for_missing_cutoff_and_late_graph():
@@ -31,7 +35,8 @@ def test_a4_adapter_fails_closed_for_missing_cutoff_and_late_graph():
 def test_a4_prediction_contract_contains_scores_and_evidence_ids():
     from logrca.a4_inference import predict_a4_incident
 
-    row = next(row["incident"] for row in _fixtures() if row["prediction_scope"] == "in-sample")
+    policy, _ = train_a4.policy()
+    row = train_a4.development(policy)[0]
     result = predict_a4_incident(row)
 
     assert result["status"] in {"ok", "degraded"}
