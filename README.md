@@ -1,30 +1,64 @@
-﻿# LogRCA
+# LogRCA
 
-á»¨ng dá»¥ng Workbench cá»¥c bá»™ há»— trá»£ Ä‘iá»u tra sá»± cá»‘ microservice tá»« snapshot JSON. Káº¿t quáº£ lÃ  á»©ng viÃªn cháº©n Ä‘oÃ¡n kÃ¨m báº±ng chá»©ng sáºµn cÃ³; khi dá»¯ liá»‡u thiáº¿u hoáº·c Ä‘á»™ tin cáº­y chÆ°a Ä‘áº¡t ngÆ°á»¡ng, á»©ng dá»¥ng nÃªu rÃµ tráº¡ng thÃ¡i chÆ°a Ä‘á»§ cháº¯c cháº¯n. Gá»£i Ã½ xá»­ lÃ½ luÃ´n cáº§n ngÆ°á»i váº­n hÃ nh xÃ¡c nháº­n.
+**LogRCA** là Workbench cục bộ hỗ trợ người vận hành điều tra sự cố trong hệ thống microservice. Công cụ phân tích snapshot JSON, xếp hạng ứng viên nguyên nhân gốc và hiển thị bằng chứng có sẵn. Khi dữ liệu thiếu hoặc độ tin cậy dưới ngưỡng, ứng dụng báo **chưa đủ chắc chắn**. Mọi đề xuất xử lý đều cần người vận hành xác nhận.
 
-## 1. Dá»¯ liá»‡u vÃ  huáº¥n luyá»‡n
+| Nhiệm vụ | Cấu hình phát hành |
+|---|---|
+| Vai trò dịch vụ (T0) | Resolver theo luật |
+| Phát hiện lỗi (T1) | P1 |
+| Xếp hạng nguyên nhân gốc (T2) | P1 |
+| Dự báo ảnh hưởng (TP) | `max_z` sớm |
+| Đề xuất kiểm tra (T4) | Playbook hỗ trợ, chỉ đọc |
+| Diễn giải (T3) | Chỉ diễn đạt lại bằng chứng có cấu trúc |
 
-RCAEval gá»“m 735 ca thuá»™c Online Boutique, Sock Shop vÃ  Train Ticket; bá»™ dá»¯ liá»‡u gá»‘c Ä‘Æ°á»£c cÃ´ng bá»‘ táº¡i [Zenodo record 14590730](https://zenodo.org/records/14590730). Dá»¯ liá»‡u thÃ´ khÃ´ng Ä‘Æ°á»£c phÃ¢n phá»‘i trong repository. Bá»™ `data/final_v1/` chá»‰ chá»©a metadata chia táº­p: `train.parquet`, `validate.parquet` vÃ  `cases_index.parquet`, kÃ¨m README vÃ  SHA-256. FREEZE v1 cÃ³ SHA-256 `83105469ace4b8325c0bab8afb8393abc4b985440e68d042207c47a94529c2f5`.
+## 1. Dữ liệu và huấn luyện
 
-MÃ£ chuyá»ƒn Ä‘á»•i metadata: `python scripts/export_final_v1.py`. Lá»‡nh refit Ä‘Ã£ dÃ¹ng trong pipeline: `python scripts/run_prompt_c.py refit`. TÃ¡i láº­p Ä‘áº§y Ä‘á»§ cáº§n dá»¯ liá»‡u RCAEval gá»‘c cÃ¹ng cÃ¡c Ä‘áº§u vÃ o OOF/preregistration cá»§a Prompt Aâ€“C; cÃ¡c dá»¯ liá»‡u trung gian Ä‘Ã³ khÃ´ng cÃ³ trong gÃ³i phÃ¡t hÃ nh. KhÃ´ng cháº¡y lá»‡nh refit Ä‘á»ƒ tÃ¡i táº¡o sá»‘ liá»‡u náº¿u thiáº¿u cÃ¡c Ä‘áº§u vÃ o Ä‘Ã£ khÃ³a.
+RCAEval gồm **735 ca** trên Online Boutique, Sock Shop và Train Ticket; nguồn gốc là [Zenodo record 14590730](https://zenodo.org/records/14590730). Dữ liệu thô không được phân phối trong repository.
 
-## 2. Cá»¥m Kubernetes riÃªng vÃ  dá»¯ liá»‡u thá»­
+`data/final_v1/` chỉ chứa metadata chia tập: `train.parquet`, `validate.parquet` và `cases_index.parquet`, cùng README và SHA-256. FREEZE v1 có SHA-256:
 
-Thá»­ nghiá»‡m ká»¹ thuáº­t dÃ¹ng Hotel Reservation trÃªn kind, Prometheus, Jaeger 1.41, vÃ  Vector â†’ Loki. Trace QC khÃ´ng tiÃªm lá»—i ghi nháº­n 2.400 request, 26.240 span, Ä‘á»§ 8 dá»‹ch vá»¥ á»©ng dá»¥ng vÃ  Ä‘á»™ phá»§ dá»‹ch vá»¥ theo phÃºt trong metadata QC. Tá»‡p telemetry thÃ´ khÃ´ng Ä‘Æ°á»£c Ä‘Æ°a vÃ o repository.
+```text
+83105469ace4b8325c0bab8afb8393abc4b985440e68d042207c47a94529c2f5
+```
 
-**ChÆ°a cÃ³ ca pilot há»£p lá»‡ hoáº·c bá»™ test Ä‘á»™c láº­p Ä‘Æ°á»£c thu.** CÃ¡c láº§n pilot Hotel trÆ°á»›c Ä‘Ã³ dá»«ng do lá»—i hiá»‡u lá»±c tiÃªm hoáº·c thiáº¿u trace; xem `experiments/logrca-test-k8s/PILOT_RESULTS.md` vÃ  `pilot-final-20261212/PILOT_FINAL_RESULTS.md` Ä‘á»ƒ biáº¿t chi tiáº¿t. Trace QC ká»¹ thuáº­t khÃ´ng pháº£i káº¿t quáº£ Ä‘Ã¡nh giÃ¡ mÃ´ hÃ¬nh.
+Các lệnh trong mã nguồn:
 
-## 3. TiÃªm lá»—i vÃ o gá»‘c
+```powershell
+python scripts/export_final_v1.py
+python scripts/run_prompt_c.py refit
+```
 
-Ká»‹ch báº£n Ä‘Äƒng kÃ½ trÆ°á»›c dÃ¹ng `stress-ng` cho CPU/MEM/DISK vÃ  `tc netem` cho DELAY/LOSS. Runner kiá»ƒm tra hiá»‡u lá»±c trong cá»­a sá»• sau tiÃªm, Ä‘á»“ng thá»i ghi vÃ  xÃ¡c minh dá»n tiáº¿n trÃ¬nh/qdisc. Káº¿ hoáº¡ch chiáº¿n dá»‹ch Hotel lÃ  5 kiá»ƒu lá»—i Ã— 5 Ä‘Ã­ch Ã— 2 láº§n láº·p; chiáº¿n dá»‹ch chÃ­nh thá»©c chÆ°a báº¯t Ä‘áº§u vÃ¬ pilot chÆ°a qua cá»•ng. KhÃ´ng cÃ³ sá»‘ cháº¥m mÃ´ hÃ¬nh nÃ o tá»« pilot.
+Tái lập đầy đủ cần dữ liệu RCAEval gốc và các đầu vào OOF/preregistration của Prompt A–C. Chúng không nằm trong gói phát hành; vì vậy chỉ chạy lệnh `refit` khi đã cung cấp đúng các đầu vào đã khóa.
+
+## 2. Cụm Kubernetes riêng và dữ liệu thử
+
+Thử nghiệm kỹ thuật sử dụng Hotel Reservation trên kind cùng Prometheus, Jaeger 1.41 và Vector → Loki.
+
+| Kiểm tra kỹ thuật không tiêm lỗi | Kết quả |
+|---|---:|
+| Request | 2.400 |
+| Span xuất được | 26.240 |
+| Dịch vụ ứng dụng có span | 8/8 |
+
+Trace QC đạt theo metadata đã lưu trong `experiments/logrca-test-k8s/trace-qc-20261212/meta.json`. Cấu hình thu log Vector → Loki được lưu kèm; **chưa có xác nhận hoàn chỉnh về độ phủ log cho một ca pilot hợp lệ**. Không đưa telemetry thô vào repository.
+
+## 3. Tiêm lỗi vào gốc
+
+Kịch bản đăng ký trước dùng `stress-ng` cho CPU/MEM/DISK và `tc netem` cho DELAY/LOSS. Runner đo hiệu lực sau khi tiêm, ghi PID của tiến trình và kiểm tra việc dọn tiến trình/qdisc.
+
+Chiến dịch Hotel dự kiến gồm **5 kiểu lỗi × 5 đích × 2 lần lặp**. Chiến dịch chính thức chưa bắt đầu: các pilot dừng vì cổng hiệu lực tiêm hoặc điều kiện trace chưa đạt. Do đó chưa có ca test hợp lệ và chưa có điểm mô hình từ dữ liệu Hotel.
 
 ## 4. Chia train/validate/test
 
-`data/final_v1/` biá»ƒu diá»…n ba táº§ng: chia outer theo há»‡ thá»‘ng (3 fold), theo loáº¡i lá»—i (11 fold), rá»“i nested fit/validation vÃ  cross-fit ná»™i bá»™ theo metadata Ä‘Ã£ lÆ°u. Má»—i ca náº±m trong validation outer Ä‘Ãºng má»™t láº§n trÃªn má»—i trá»¥c. Cáº£ 735 ca RCAEval Ä‘Ã£ Ä‘Æ°á»£c dÃ¹ng cho development; danh má»¥c tá»«ng gá»i lÃ  holdout trÃ¹ng 735/735 ID, nÃªn **chÆ°a cÃ³ test Ä‘á»™c láº­p**. Hotel/Social Network lÃ  hÆ°á»›ng thu dá»¯ liá»‡u riÃªng trong tÆ°Æ¡ng lai, chÆ°a pháº£i test Ä‘Ã£ hoÃ n thÃ nh.
+| Tầng | Phép chia | Vai trò |
+|---|---|---|
+| Outer theo hệ thống | 3 fold | Đánh giá giữ riêng một hệ thống |
+| Outer theo loại lỗi | 11 fold | Đánh giá giữ riêng một loại lỗi |
+| Nested fit và cross-fit | Theo provenance đã lưu | Học trọng số, hiệu chỉnh và ngưỡng trên phần fit; validation outer chỉ dùng để chấm |
 
-## Cháº¡y Workbench
+Trong `data/final_v1/`, mỗi ca thuộc validation outer đúng một lần trên mỗi trục. Cả 735 ca RCAEval đã được dùng cho development. Danh mục từng được gọi là holdout trùng **735/735 ID**, nên **chưa có tập kiểm tra độc lập**. Hotel/Social Network là hướng thu dữ liệu riêng trong tương lai, chưa phải tập test đã hoàn thành.
 
-Python 3.11+ Ä‘Æ°á»£c khuyáº¿n nghá»‹.
+## Chạy Workbench
 
 ```powershell
 python -m venv .venv
@@ -34,19 +68,17 @@ $env:PYTHONPATH = 'src'
 python -m uvicorn logrca.api:app --host 127.0.0.1 --port 8816
 ```
 
-Má»Ÿ <http://127.0.0.1:8816/v3/>. Snapshot mÃ´ phá»ng náº±m trong `demo/`; cÃ¡c tá»‡p Ä‘Ã³ chá»‰ phá»¥c vá»¥ minh há»a giao diá»‡n, khÃ´ng pháº£i dá»¯ liá»‡u benchmark.
+Mở <http://127.0.0.1:8816/v3/>. Các snapshot trong `demo/` chỉ minh họa cách dùng giao diện, không phải dữ liệu benchmark hay kết quả đánh giá.
 
-Cháº¡y kiá»ƒm tra:
+## Kiểm thử
 
 ```powershell
 $env:PYTHONPATH = 'src;scripts'
 python -m pytest -q
 ```
 
-## Giáº¥y phÃ©p vÃ  pháº¡m vi dá»¯ liá»‡u
+Trong gói phát hành hiện tại, pytest dừng ở bước thu thập với **16 lỗi import** vì các script audit/nghiên cứu phụ không được đưa vào allowlist. Đây không phải kết quả “toàn bộ test đạt”; cần checkout phát triển đầy đủ cùng các đầu vào tương ứng để chạy cả suite.
 
-MÃ£ nguá»“n LogRCA phÃ¡t hÃ nh theo MIT. KhÃ´ng tÃ¡i phÃ¢n phá»‘i dá»¯ liá»‡u RCAEval hoáº·c cÃ¡c bá»™ dá»¯ liá»‡u bÃªn ngoÃ i; xem `THIRD_PARTY_NOTICES.md`.
+## Giấy phép
 
-## Hạn chế đã biết
-
-`pytest -q` đã được chạy trong gói phát hành nhưng pytest dừng ở bước thu thập với 16 `ImportError` do các module script phụ của môi trường nghiên cứu đã được lược khỏi gói phát hành (ví dụ `train_a4.py`, `fusion_logits_v2.py` và các script audit/feature). Vì vậy đây không phải kết quả “toàn bộ test đạt”; để chạy toàn bộ suite cần checkout phát triển đầy đủ cùng các đầu vào nghiên cứu tương ứng. Dữ liệu RCAEval thô và các đầu vào trung gian huấn luyện không nằm trong repository.
+Mã nguồn LogRCA phát hành theo MIT. Không tái phân phối RCAEval hoặc các bộ dữ liệu bên ngoài; xem [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
