@@ -34,7 +34,7 @@ def workbench_sample(model: str = 'P1', edge: str = 'normal'):
     from logrca.workbench_d4 import sample
     try:
         result = sample(model, edge)
-        workbench_evidence.publish(result)
+        workbench_evidence.publish(result, result.get('telemetry'))
         return result
     except (ValueError, KeyError, OSError) as error:
         return JSONResponse({'detail': str(error)}, status_code=422)
@@ -101,7 +101,7 @@ async def frozen_analysis(request: Request):
             from logrca.workbench_d4 import folds
             case = wrapper['snapshot'].get('case')
             if any(case in fold['fit'] or case in fold['val'] for fold in folds()):
-                raise ValueError('Development ID must use the held-out replay')
+                raise ValueError('Development ID must use its outer-fold cross-validation replay')
 
         from logrca.prompt_g2 import classify_family, recommend_snapshot
         result = await run_in_threadpool(analyze_frozen, wrapper['snapshot'], wrapper.get('method', 'p1'))

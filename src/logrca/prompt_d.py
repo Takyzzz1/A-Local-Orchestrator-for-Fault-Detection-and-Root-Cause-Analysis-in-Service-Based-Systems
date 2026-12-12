@@ -161,6 +161,7 @@ def analyze(doc, method='p1'):
         conf = float(np.maximum(p, 1-p).min())
         ok = selection(conf, cfg['threshold'])
         stages['fault'] = dict(method='P1', confidence=conf, abstain=not ok,
+                               threshold=cfg['threshold'], probabilities=p.tolist(),
                                windows=[bool(v >= .5) for v in p] if ok else [])
     except (ValueError, OSError, KeyError, RuntimeError) as error:
         degraded('fault', error)

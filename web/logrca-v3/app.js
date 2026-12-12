@@ -1,7 +1,7 @@
 import { layeredGraph, upstreamPath } from './dkg-layout.js';
 import { bindGraphControls } from './dkg-controls.js';
-import { telemetryTimeline } from './workbench-timeline.js';
-import { installEvidence } from './workbench-evidence.js?v=k1';
+import { telemetryTimeline } from './workbench-timeline.js?v=event-level-1';
+import { installEvidence } from './workbench-evidence.js?v=source-links-1';
 import { DKG3D } from './dkg3d.js?v=m5';
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??'n/a').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -90,7 +90,7 @@ function graphScores(){const tools=state.analysis?.tools||[];const root=tools.fi
 
 
 
-function graphProgress(){const nodes=state.dkg?.nodes||[],events=state.events||[];if(!events.length)return {visible:new Set(nodes.map(n=>n.id)),current:new Set(),first:{}};
+function graphProgress(){const nodes=state.dkg?.nodes||[],events=state.events||[];if(state.frameDkg||!events.length)return {visible:new Set(nodes.map(n=>n.id)),current:new Set(),first:{}};
 if(state.structuredTimeline){
   const first={},current=new Set(events[state.eventIndex]?.services??[]);
   for(const [i,event] of events.slice(0,state.eventIndex+1).entries()){
@@ -105,7 +105,21 @@ function edgeType(edge){return String(edge.protocol||edge.kind||edge.rel||'relat
 
 
 
-function edgeRowsAtTime(){const edges=state.dkg?.edges||[],{visible}=graphProgress(),observed=new Set(state.events.slice(0,state.eventIndex+1).map(e=>String(e.id||'')));return edges.filter(e=>{const focus=focusedNodes();if(focus&&(!focus.has(e.src)||!focus.has(e.dst)))return false;const refs=(e.evidence||[]).map(x=>String(x.event_id));const seen=refs.length?refs.some(id=>observed.has(id)):visible.has(e.src)&&visible.has(e.dst);const available=e.firstSeen==null||e.firstSeen<=state.events[state.eventIndex]?.time;return seen&&available&&state.edgeFilters.has(edgeType(e))})}
+function availableEdgesAtTime(){
+  const {visible}=graphProgress();
+  const observed=new Set(state.events.slice(0,state.eventIndex+1).map(e=>String(e.id||'')));
+  return (state.dkg?.edges??[]).filter(e=>{
+    const refs=(e.evidence??[]).map(x=>String(x.event_id));
+    const seen=refs.length?refs.some(id=>observed.has(id)):visible.has(e.src)&&visible.has(e.dst);
+    const available=e.firstSeen==null||e.firstSeen<=state.events[state.eventIndex]?.time;
+    return seen&&available&&(!state.edgeFilters||state.edgeFilters.has(edgeType(e)));
+  });
+}
+
+function edgeRowsAtTime(){
+  const edges=availableEdgesAtTime(),focus=focusedNodes(edges);
+  return focus?edges.filter(e=>focus.has(e.src)&&focus.has(e.dst)):edges;
+}
 
 
 
@@ -126,14 +140,15 @@ function renderGraph(){
   if(!nodes.length){
     svg.replaceChildren();
     $('#relationCount').textContent='0 / 0 visible';
+    updateFocusControls(0,0);
     $('#relationRows').replaceChildren();
     draw3d();
     return;
   }
   const {visible,current}=graphProgress();
   const pos=state.layered?.positions??layout2d();
-  const scores=graphScores(),focus=focusedNodes();
   renderRelationFilters();
+  const scores=graphScores(),focus=focusedNodes();
   const active=edgeRowsAtTime(),upstream=state.pathOnly?pathForGraph(active):null;
   const route=upstream?.nodes.size?upstream:null;
   const shown=nodes.filter(n=>visible.has(n.id)&&(!focus||focus.has(n.id)));
@@ -143,6 +158,7 @@ function renderGraph(){
   svg.style.setProperty('--dkg-label',String(Math.max(12,Math.ceil(12/Math.min(
     (svg.clientWidth||620)/box[2],(svg.clientHeight||520)/box[3]))))+'px');
   $('#relationCount').textContent=`${active.length} / ${edges.length} visible`;
+  updateFocusControls(shown.length,active.length);
   $('#pathToggle').setAttribute('aria-pressed',String(Boolean(route)));
   const marker='<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="context-stroke"/></marker></defs>';
   const isolated=state.layered?.isolatedY;
@@ -155,7 +171,10 @@ function renderGraph(){
     const x=p.x+direction*radius(byId.get(e.src)),end=q.x-direction*(radius(byId.get(e.dst))+5);
     const bend=Math.max(18,Math.abs(end-x)*.38);
     const highlight=route?.edges.has(e.id);
-    return `<path class="graph-edge ${highlight?'path-active':''} ${route&&!highlight?'path-muted':''} ${e.provenance==='inferred'||e.provenance==='documented'?'inferred':''}" data-edge="${esc(e.id)}" d="M ${x},${p.y} C ${x+bend*direction},${p.y} ${end-bend*direction},${q.y} ${end},${q.y}" marker-end="url(#arrow)"><title>${esc(edgeType(e))} | ${esc(e.src)} ${esc(e.dst)}</title></path>`;
+    const style=state.frameDkg&&Number.isFinite(e.age)?`style="opacity:${1-e.age*.22};stroke-width:${1+Math.min(5,Math.log2(1+e.calls))};${e.error_rate>=.1?'stroke:#ef6464':''}"`:'';
+    const detail=e.provenance==='documented'?' · Tài liệu, không quan sát':Number.isFinite(e.age)
+      ?` · ${e.calls} lượt · p95 ${e.p95_ms.toFixed(1)} ms · lỗi ${(100*e.error_rate).toFixed(1)}%${e.age?' · khung trước':''}`:'';
+    return `<path class="graph-edge ${highlight?'path-active':''} ${route&&!highlight?'path-muted':''} ${e.provenance==='inferred'||e.provenance==='documented'?'inferred':''}" ${style} data-edge="${esc(e.id)}" d="M ${x},${p.y} C ${x+bend*direction},${p.y} ${end-bend*direction},${q.y} ${end},${q.y}" marker-end="url(#arrow)"><title>${esc(edgeType(e))} | ${esc(e.src)} ${esc(e.dst)}${esc(detail)}</title></path>`;
   }).join('')+shown.map(n=>{
     const p=pos[n.id],r=radius(n);
     const candidate=n.t2Rank>0&&n.t2Rank<=3&&!n.t2Root;
@@ -166,12 +185,14 @@ function renderGraph(){
       scores.root.has(n.id)?'root':'',scores.affected.has(n.id)?'affected':'',state.selectedNode===n.id?'selected':'',
       route&&!route.nodes.has(n.id)?'path-muted':'',state.pathPulse===n.id?'path-pulse':''].join(' ');
     return `<g class="${classes}" data-node="${esc(n.id)}" data-level="${p.level??''}" transform="translate(${p.x} ${p.y})">
-      <circle r="${r}"/>${n.early?`<circle class="early-dot" cx="${r*.8}" cy="${-r*.8}" r="4"/>`:''}
+      <circle r="${r}" ${state.frameDkg?`style="fill:hsl(${Math.max(0,168-n.maxZ*6)} 65% 46%)"`:''}/>${n.early?`<circle class="early-dot" cx="${r*.8}" cy="${-r*.8}" r="4"/>`:''}
       <text y="${r+17}" text-anchor="middle">${esc(n.name??n.id)}</text>
       <text class="node-tag" y="${-r-8}" text-anchor="middle">${esc([label,onset].filter(Boolean).join(' / '))}</text></g>`;
   }).join('');
   svg.querySelectorAll('[data-node]').forEach(node=>node.onclick=()=>{
-    state.selectedNode=node.dataset.node;state.selectedEdge=null;setNodeDetail(state.selectedNode);renderGraph();
+    const id=node.dataset.node;
+    if(state.focusNode&&state.focusNode!==id)clearFocus();
+    state.selectedNode=id;state.selectedEdge=null;setNodeDetail(id);renderGraph();
   });
   svg.querySelectorAll('[data-edge]').forEach(line=>line.onclick=()=>{
     const edge=edges.find(e=>e.id===line.dataset.edge);
@@ -236,28 +257,78 @@ function draw3d(){
 }
 
 
-function setNodeDetail(id){evidencePanel.select(id);const n=(state.dkg?.nodes||[]).find(x=>x.id===id);if(!n){$('#nodeDetail').innerHTML='<b>Node / edge details</b><span>Select a graph element or event row.</span>';return}const refs=(n.evidence||[]).map(x=>x.event_id).join(', ');$('#nodeDetail').innerHTML=`<b>${esc(n.name||n.id)} | ${esc(n.type||n.kind||'type unavailable')} ${n.gnn0_conf==null?'':`| T0 ${esc(n.gnn0_conf)}`}</b><span>fault ${esc(n.fault_score??'n/a')} | root ${esc(n.root_score??'n/a')} | impact ${esc(n.impact_score??'n/a')}</span><span>Evidence: ${refs?refs.split(', ').map(x=>`<button class="citation" data-event="${esc(x)}">${esc(x)}</button>`).join(' '):'no attached raw source reference'}</span>`;for(const m of n.metrics??[]){
-  const row=document.createElement('span');
-  row.textContent=`${m.metric}: robust z ${m.z>=30?'≥ 30':Number(m.z).toFixed(1)}${Number.isFinite(m.onset)?' / +'+m.onset+' s':''}`;
-  $('#nodeDetail').append(row);
+function setNodeDetail(id){
+  evidencePanel.select(id);
+  const n=state.dkg?.nodes?.find(x=>x.id===id);
+  const detail=$('#nodeDetail');
+  const vi=document.documentElement.lang==='vi';
+  detail.replaceChildren();
+  function line(tag,text){
+    const row=document.createElement(tag);
+    row.textContent=text;detail.append(row);
+    return row;
+  }
+  if(!n){
+    line('b',vi?'Chi tiết nút hoặc cạnh':'Node or edge details');
+    line('span',vi?'Chọn nút, cạnh hoặc dòng sự kiện.':'Select a node, edge or event.');
+    return;
+  }
+  line('b',`${n.name||n.id} | ${n.type||n.kind||'—'}`);
+  if(state.frameDkg&&n.frameHistory){
+    for(const [channel,label] of n.frameChannels.entries()){
+      const values=n.frameHistory.map(frame=>frame?.[channel]);
+      line('span',`${label} · ${values.map(z=>Number.isFinite(z)?'▁▂▃▄▅▆▇█'[Math.min(7,Math.floor(z/4))]:'·').join('')}`)
+        .title='Robust z theo các khung 15 giây, dấu chấm là thiếu số đo';
+    }
+  }
+  const t2=state.analysis?.t2;
+  const pct=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':'—';
+  if(n.t2Rank&&t2){
+    line('span',`T2 · ${t2.method??''} · ${vi?'Hạng':'Rank'} ${n.t2Rank} · ${vi?'Tin cậy':'Confidence'} ${pct(n.root_score)}`);
+    if(n.t2Root){
+      line('span',vi
+        ?`Ứng viên đứng đầu và vượt ngưỡng T2 ${pct(t2.threshold)}.`
+        :`Top-ranked candidate above the T2 threshold of ${pct(t2.threshold)}.`);
+    }
+  }
+  if(n.metrics?.length){
+    line('b',vi?'Metric bất thường để đối chiếu':'Anomalous metrics to review');
+    for(const m of n.metrics){
+      const z=m.z>=30?'≥ 30':Number(m.z).toFixed(1);
+      const frame=Number.isFinite(m.onset)?` · [+${m.onset}, +${m.onset+15}) s`:'';
+      const values=Number.isFinite(m.baseline_median)&&Number.isFinite(m.window_median)
+        ?` · ${vi?'nền → khung':'baseline → window'} ${Number(m.baseline_median.toPrecision(4))} → ${Number(m.window_median.toPrecision(4))}`:'';
+      line('span',`${m.metric}: robust z ${z}${frame}${values}`);
+    }
+  }
+  const edges=state.dkg.edges??[];
+  const incoming=edges.filter(e=>e.dst===id).map(e=>e.src);
+  const outgoing=edges.filter(e=>e.src===id).map(e=>e.dst);
+  if(n.tpAffected)line('span',vi?'TP: dự báo có thể bị ảnh hưởng.':'TP: predicted to be affected.');
+  line('span',(vi?'Được gọi bởi: ':'Called by: ')+(incoming.join(', ')||'—'));
+  line('span',(vi?'Gọi đi: ':'Calls: ')+(outgoing.join(', ')||'—'));
+
+  const refs=(n.evidence??[]).map(x=>x.event_id).filter(Boolean);
+  for(const ref of refs){
+    const button=line('button',String(ref));
+    button.className='citation';
+    button.onclick=()=>selectEvidence(String(ref));
+  }
+  const counts=evidencePanel.countsFor(id);
+  line('b',vi?'Log và span nguồn để đối chiếu':'Source logs and spans for verification');
+  if(!counts.logs&&!counts.spans){
+    line('span',vi?'Chưa có log hoặc span nguồn của dịch vụ trong cửa sổ đang hiển thị.'
+                 :'No source logs or spans for this service in the displayed window.');
+    return;
+  }
+  for(const [tab,key] of [['Logs','logs'],['Spans','spans']]){
+    if(!counts[key])continue;
+    const button=line('button',`${vi?'Xem':'View'} ${counts[key]} ${key==='logs'?'log':'span'}`);
+    button.type='button';
+    button.className='button ghost';
+    button.onclick=()=>evidencePanel.open(id,tab);
+  }
 }
-const vi=document.documentElement.lang==='vi';
-const edgeList=state.dkg.edges??[];
-const incoming=edgeList.filter(e=>e.dst===id).map(e=>e.src);
-const outgoing=edgeList.filter(e=>e.src===id).map(e=>e.dst);
-for(const line of [
-  (vi?'T2 hạng ':'T2 rank ')+(n.t2Rank||'—')+' / '+(Number.isFinite(n.root_score)?(n.root_score*100).toFixed(1)+'%':'—'),
-  (vi?'TP: ':'TP: ')+(n.tpAffected?(vi?'dự báo ảnh hưởng':'predicted affected'):'—'),
-  (vi?'Gọi tới: ':'Called by: ')+(incoming.join(', ')||'—'),
-  (vi?'Gọi đi: ':'Calls: ')+(outgoing.join(', ')||'—')
-]){
-  const row=document.createElement('span');row.textContent=line;$('#nodeDetail').append(row);
-}
-const source=document.createElement('button');source.className='button ghost';
-source.textContent=vi?'Xem log/spans của dịch vụ này':'View service logs and spans';
-source.onclick=()=>$('#systemTracePanel').scrollIntoView({behavior:'smooth',block:'start'});
-$('#nodeDetail').append(source);
-$$('.citation').forEach(b=>b.onclick=()=>selectEvidence(b.dataset.event))}
 
 
 
@@ -286,8 +357,68 @@ async function loadSystemTrace(id){
     if(state.incident?.incident_id===id)evidencePanel.load({},error.message);
   }
 }
-function focusRelations(hops){if(!state.selectedNode)return;state.focusNode=state.selectedNode;state.focusHops=hops;renderGraph()}
-function focusedNodes(){if(!state.focusNode||!state.focusHops)return null;const all=new Set([state.focusNode]);let frontier=new Set(all);for(let i=0;i<state.focusHops;i++){const next=new Set();for(const e of state.dkg?.edges||[])if(state.edgeFilters.has(edgeType(e))){if(frontier.has(e.src)&&!all.has(e.dst))next.add(e.dst);if(frontier.has(e.dst)&&!all.has(e.src))next.add(e.src)}for(const n of next)all.add(n);frontier=next}return all}
+function focusLocale(vi,en){return document.documentElement.lang==='vi'?vi:en;}
+
+function updateFocusControls(nodes,edges){
+  const focus=Boolean(state.focusNode&&state.focusHops);
+  for(const hops of [1,2]){
+    const button=$(`#focusHop${hops}`);
+    button.textContent=focusLocale(`Lân cận ${hops} bước`,`${hops}-hop neighborhood`);
+    button.setAttribute('aria-pressed',String(focus&&state.focusHops===hops));
+  }
+  $('#showAllRelations').textContent=focusLocale('Hiện tất cả','Show all');
+  $('#focusStatus').textContent=focus
+    ?focusLocale(`${state.focusNode} · ${nodes} nút · ${edges} cạnh tại mốc đang xem`,
+                 `${state.focusNode} · ${nodes} nodes · ${edges} edges at the current time`)
+    :focusLocale('Chọn dịch vụ trên đồ thị hoặc dùng gốc dự đoán đủ tin cậy.',
+                 'Select a service on the graph or use the accepted T2 root.');
+}
+
+function clearFocus(){state.focusNode=null;state.focusHops=0;}
+
+function focusRelations(hops){
+  const {visible}=graphProgress();
+  const root=state.analysis?.tools?.find(t=>t.tool==='rank_root')?.result?.root_uid;
+  const node=[state.selectedNode,root].find(id=>id!=null&&visible.has(id));
+  if(!node){
+    $('#focusStatus').textContent=focusLocale('Chọn một dịch vụ đang hiển thị để lọc lân cận.',
+                                            'Select a visible service to filter its neighborhood.');
+    return;
+  }
+  ++pathRun;
+  state.pathOnly=false;
+  state.pathPulse=null;
+  state.selectedEdge=null;
+  state.selectedNode=state.focusNode=node;
+  state.focusHops=hops;
+  setNodeDetail(node);
+  renderGraph();
+}
+
+function showAllRelations(){
+  ++pathRun;
+  clearFocus();
+  state.pathOnly=false;
+  state.pathPulse=null;
+  state.edgeFilters=null;
+  renderGraph();
+}
+
+function focusedNodes(edges=availableEdgesAtTime()){
+  if(!state.focusNode||!state.focusHops)return null;
+  const all=new Set([state.focusNode]);
+  let frontier=new Set(all);
+  for(let i=0;i<state.focusHops&&frontier.size;i++){
+    const next=new Set();
+    for(const {src,dst} of edges){
+      if(frontier.has(src)&&!all.has(dst))next.add(dst);
+      if(frontier.has(dst)&&!all.has(src))next.add(src);
+    }
+    for(const n of next)all.add(n);
+    frontier=next;
+  }
+  return all;
+}
 function parseSse(raw){const list=[];for(const block of raw.split(/\r?\n\r?\n/)){let event='message',data='';for(const line of block.split(/\r?\n/)){if(line.startsWith('event:'))event=line.slice(6).trim();if(line.startsWith('data:'))data+=line.slice(5).trim()}if(data){try{list.push({event,data:JSON.parse(data)})}catch{}}}return list}
 
 
@@ -329,7 +460,7 @@ const viewTitle={overview:'Điều tra sự cố',topology:'Sơ đồ topology',
 
 
 
-$('#exportRawTrace').onclick=()=>state.rawTrace.length&&exportJson('logrca-source-trace.json',{incident_id:state.incident?.incident_id,spans:state.rawTrace});$('#focusHop1').onclick=()=>focusRelations(1);$('#focusHop2').onclick=()=>focusRelations(2);$('#showAllRelations').onclick=()=>{state.focusNode=null;state.focusHops=0;renderGraph()};$('#sampleScope').onchange=()=>loadSamples(false);$('#languageSelect').value=localStorage.getItem('logrca-lang')||'vi';setLang($('#languageSelect').value);$('#languageSelect').onchange=()=>setLang($('#languageSelect').value);$('#ingestButton').onclick=ingest;$('#loadSample').onclick=useSample;$('#resetButton').onclick=reset;$('#analyzeButton').onclick=analyze;$('#sendChat').onclick=sendChat;$('#chatInput').onkeydown=e=>{if(e.key==='Enter')sendChat()};$$('[data-prompt]').forEach(b=>b.onclick=()=>{$('#chatInput').value=b.dataset.prompt;sendChat()});$$('[data-graph-view]').forEach(b=>b.onclick=()=>setGraphView(b.dataset.graphView));let pathRun=0;
+$('#exportRawTrace').onclick=()=>state.rawTrace.length&&exportJson('logrca-source-trace.json',{incident_id:state.incident?.incident_id,spans:state.rawTrace});$('#focusHop1').onclick=()=>focusRelations(1);$('#focusHop2').onclick=()=>focusRelations(2);$('#showAllRelations').onclick=showAllRelations;$('#sampleScope').onchange=()=>loadSamples(false);$('#languageSelect').value=localStorage.getItem('logrca-lang')||'vi';setLang($('#languageSelect').value);$('#languageSelect').onchange=()=>{setLang($('#languageSelect').value);renderGraph();};$('#ingestButton').onclick=ingest;$('#loadSample').onclick=useSample;$('#resetButton').onclick=reset;$('#analyzeButton').onclick=analyze;$('#sendChat').onclick=sendChat;$('#chatInput').onkeydown=e=>{if(e.key==='Enter')sendChat()};$$('[data-prompt]').forEach(b=>b.onclick=()=>{$('#chatInput').value=b.dataset.prompt;sendChat()});$$('[data-graph-view]').forEach(b=>b.onclick=()=>setGraphView(b.dataset.graphView));let pathRun=0;
 $('#pathToggle').onclick=()=>{++pathRun;state.pathPulse=null;state.pathOnly=!state.pathOnly;renderGraph();};
 $('#playPath').onclick=async()=>{
   const run=++pathRun;
@@ -372,7 +503,63 @@ $('#exportDkg').onclick=()=>state.dkg&&exportJson('logrca-dkg.json',state.dkg);$
 
 
 
-import { installD4 } from './workbench-d4.js?v=timeline';
+import { installD4 } from './workbench-d4.js?v=visual-overview-20261212';
+let frameTimer;
+function mountFrameControls(timeline) {
+  clearInterval(frameTimer);
+  $('#dkgFrameControls')?.remove();
+  const original=state.dkg;
+  const panel=document.createElement('div');
+  panel.id='dkgFrameControls';
+  panel.className='format-status';
+  panel.innerHTML='<label>Khung nhìn <select aria-label="Khung nhìn DKG"><option value="all">Toàn bộ</option><option value="frames">Theo thời gian</option></select></label> <button class="button ghost" type="button" disabled>▶ Phát</button> <input type="range" aria-label="Khung 15 giây" min="0" value="0" disabled> <label>Tốc độ <select aria-label="Tốc độ phát"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label> <output aria-live="polite"></output>';
+  $('#graphSummary').after(panel);
+  const [mode,speed]=panel.querySelectorAll('select');
+  const slider=panel.querySelector('input'), play=panel.querySelector('button'), status=panel.querySelector('output');
+  const frames=timeline?.frames??[];
+  if(!frames.length){
+    mode.options[1].disabled=true;
+    status.textContent=timeline?.reason??'Snapshot không có dữ liệu theo khung.';
+    return;
+  }
+  const descriptions=new Map(original.nodes.map(node=>[node.id,node]));
+  const layout=state.layered;
+  slider.max=String(frames.length-1);
+  const halt=()=>{clearInterval(frameTimer);frameTimer=undefined;play.textContent='▶ Phát';};
+  const update=()=>{
+    if(!panel.isConnected||!state.dkg){halt();return;}
+    const frame=frames[Number(slider.value)], dynamic=mode.value==='frames';
+    slider.disabled=play.disabled=!dynamic;
+    state.frameDkg=dynamic;
+    state.dkg=dynamic?{nodes:frame.nodes.map(node=>({
+      ...descriptions.get(node.id),id:node.id,name:node.id,
+      maxZ:Math.max(0,...node.z.filter(Number.isFinite)),onset:node.onset==null?null:Math.round(node.onset),
+      early:node.onset!=null,frameHistory:frames.map(item=>item.nodes.find(n=>n.id===node.id)?.z),
+      frameChannels:timeline.channels,
+    })),edges:frame.edges}:original;
+    state.layered=layout;
+    state.edgeFilters=null;
+    status.textContent=dynamic
+      ?`[${frame.start}, ${frame.end}) s · ${frame.nodes.length} dịch vụ · ${frame.edges.filter(e=>e.age===0).length} cạnh quan sát · 🔴 t_inj = 0 s · 🟣 t_obs = ${timeline.cutoff} s${frame.model_visible?'':' · Sau mốc cắt, mô hình không thấy'}${timeline.has_spans?'':' · Không có span'}`
+      :'Khung đồ thị tổng hợp. Phát lại không thay đổi kết quả T2 và TP.';
+    setNodeDetail(state.selectedNode);
+    renderGraph();
+  };
+  const start=()=>{
+    if(Number(slider.value)===frames.length-1){slider.value='0';update();}
+    play.textContent='⏸ Dừng';
+    frameTimer=setInterval(()=>{
+      if(!panel.isConnected||Number(slider.value)>=frames.length-1){halt();return;}
+      slider.value=String(Number(slider.value)+1);
+      update();
+    },1000/Number(speed.value));
+  };
+  mode.onchange=()=>{halt();if(mode.value==='frames')setGraphView('2d');update();};
+  play.onclick=()=>frameTimer?halt():start();
+  speed.onchange=()=>{if(frameTimer){halt();start();}};
+  slider.oninput=()=>{halt();update();};
+}
+
 installD4({graph(result, input) {
   stopPlayback();++pathRun;state.pathPulse=null;
   state.incident={incident_id:result.case,provenance:{label_source:input?'user':'development'}};
@@ -427,7 +614,7 @@ installD4({graph(result, input) {
   state.layered=layeredGraph(state.dkg.nodes,state.dkg.edges);
   state.positions=state.layered.positions;
   state.graphBox=null;
-  state.analysis={tools:[
+  state.analysis={t2:{method:t2.method,threshold:t2.threshold},tools:[
     {tool:'rank_root',result:{root_uid:t2.abstain===false?result.names[t2.root]:null,ranking:calibrated.map(x=>({uid:result.names[x.node],score:x.confidence??x.score}))}},
     {tool:'predict_impact',result:{impact_per_node:(result.impact_primary??result.stages.impact).rows?.filter(x=>x.affected&&!x.abstain).map(x=>({uid:result.names[x.node],score:x.confidence}))??[]}}
   ]};
@@ -446,6 +633,8 @@ installD4({graph(result, input) {
   }))});
   $('#traceCount').textContent='T0 ? T1 ? T2 ? TP';
   renderEvents();
+  state.frameDkg=false;
+  mountFrameControls(result.sourceTimeline);
   if(input?.metrics)setGraphView('2d');else renderGraph();
 }});
 

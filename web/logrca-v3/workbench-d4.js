@@ -39,6 +39,40 @@ function table(target,heads,rows){
   for(const row of rows){const r=body.insertRow();for(const value of row)el('td',value,r);}
   return t;
 }
+function workflowFigure(parent){
+  const figure=el('figure',null,parent);figure.className='workflow-figure';
+  const image=el('img',null,figure);
+  image.src=`/v3/workbench-overview-${language()}.svg?v=20261212`;
+  image.alt=tr('Sơ đồ luồng: dữ liệu đầu vào, kiểm tra thời gian, đồ thị dịch vụ, các nhiệm vụ chẩn đoán và kết quả có thể từ chối.','Workflow diagram: input data, time checks, service graph, diagnostic tasks, and a result that may abstain.');
+  const caption=el('figcaption',tr('Luồng sản phẩm hiện tại · kết quả RCAEval thuộc development – kiểm định chéo.','Current product flow · RCAEval results are development cross-validation.'),figure);
+  caption.className='muted';
+  return figure;
+}
+function callEvidence(input){
+  const cutoff=input.observation_start;
+  const beforeCutoff=row=>row&&Number.isFinite(row.time)&&row.time<cutoff;
+  const pairKey=(caller,callee)=>JSON.stringify([caller,callee]);
+  const observations=new Map(),calls=new Map(),spans=new Map();
+  for(const edge of Array.isArray(input.dependencies)?input.dependencies:[]){
+    if(!beforeCutoff(edge))continue;
+    const key=pairKey(edge.caller,edge.callee);
+    observations.set(key,(observations.get(key)??0)+1);
+  }
+  for(const span of Array.isArray(input.spans)?input.spans:[]){
+    if(beforeCutoff(span)&&span.trace_id&&span.span_id&&span.service)
+      spans.set(JSON.stringify([span.trace_id,span.span_id]),span);
+  }
+  let linked=0;
+  for(const span of spans.values()){
+    const parent=spans.get(JSON.stringify([span.trace_id,span.parent_span_id]));
+    if(!parent||parent.service===span.service)continue;
+    const key=pairKey(parent.service,span.service);
+    calls.set(key,(calls.get(key)??0)+1);
+    linked++;
+  }
+  return {observations,calls,pairKey,linked};
+}
+
 function timelineChart(parent, series){
   if(!series?.length)return false;
   for(const row of series){
@@ -73,6 +107,27 @@ async function request(path,options){
 
 export function installD4(bridge){
   let view='overview',result=null,payload=null;
+  const scopeSelect=qs('#sampleScope');
+  const modelSelect=qs('#modelSelect');
+  const edgeSelect=qs('#edgeControl');
+  const modelStatus=qs('#modelStatus');
+  const liveMethods={P1:'p1',P3:'dense'};
+  const replayOnly=new Set(['P0','G2']);
+
+  function updateModelOptions(){
+    const live=scopeSelect.value==='new';
+    for(const option of modelSelect.options){
+      if(replayOnly.has(option.value))option.disabled=live;
+    }
+    if(modelSelect.selectedOptions[0]?.disabled)modelSelect.value='P1';
+    const edgeComparison=!live&&!replayOnly.has(modelSelect.value);
+    edgeSelect.disabled=!edgeComparison;
+    qs('#runControl').disabled=!edgeComparison;
+    if(!edgeComparison)edgeSelect.value='normal';
+    modelStatus.textContent=live
+      ?tr('P0 và G2 chỉ có kết quả phát lại.','P0 and G2 support replay only.')
+      :tr('Mô hình phát lại áp dụng cho T2.','Replay model choice applies to T2.');
+  }
   const evidence=()=>result?.stages;
   const marks=new Map();
   const target=qs('#d4Details');
@@ -118,19 +173,36 @@ export function installD4(bridge){
     if(r.watch.length){
       const steps=new Map();
       if(root.root!=null){
+        const neighbors=new Map();
+        for(const [source,dest] of result.edges){
+          if(!neighbors.has(source))neighbors.set(source,[]);
+          if(!neighbors.has(dest))neighbors.set(dest,[]);
+          neighbors.get(source).push(dest);
+          neighbors.get(dest).push(source);
+        }
         steps.set(root.root,0);
         const queue=[root.root];
-        for(const a of queue)for(const [source,dest] of result.edges){
-          if(source===a&&!steps.has(dest)){steps.set(dest,steps.get(a)+1);queue.push(dest);}
+        for(const node of queue)for(const neighbor of neighbors.get(node)??[]){
+          if(!steps.has(neighbor)){
+            steps.set(neighbor,steps.get(node)+1);
+            queue.push(neighbor);
+          }
         }
       }
-      table(box,[tr('Dịch vụ','Service'),tr('Số bước từ gốc','Hops from root'),tr('Xác suất bị ảnh hưởng','Impact probability')],
-        [...r.watch].sort((a,b)=>b.confidence-a.confidence).map(row=>[row.service,steps.get(result.names.indexOf(row.service))??'—',pct(row.confidence)]));
-      el('small',tr('TP dự báo bất thường mới từ max_z sớm. TP không dùng đường gọi để giới hạn ứng viên. Dấu — nghĩa là không có đường đi theo chiều gọi từ gốc.',
-        'TP forecasts new anomalies from early max_z. It does not restrict candidates by call paths. A dash means no directed path from the root.'),box);
+      const unavailableHops=root.root==null
+        ?tr('Chưa xác định gốc','No accepted root')
+        :tr('Không có đường nối','No connecting path');
+      table(box,[tr('Dịch vụ','Service'),tr('Số bước liên kết từ gốc','Graph hops from root'),
+        tr('Xác suất bị ảnh hưởng','Impact probability')],
+        [...r.watch].sort((a,b)=>b.confidence-a.confidence).map(row=>[
+          row.service,steps.get(result.names.indexOf(row.service))??unavailableHops,pct(row.confidence)]));
+      el('small',tr('Số bước là khoảng cách ngắn nhất trên đồ thị khi bỏ qua chiều gọi. TP dự báo từ metric sớm. Đường lỗi thực sự lan qua cần bằng chứng riêng.',
+        'Hops count the shortest graph distance ignoring call direction. TP uses early metrics. Actual propagation requires separate evidence.'),box);
     }
-    el('small',tr(`Mô hình: ${root.method??result.method} (FREEZE v1) · số liệu development – kiểm định chéo`,
-      `Model: ${root.method??result.method} (FREEZE v1) · development cross-validation figures`),box);
+    const provenance=result.provenance?.scope==='new'
+      ?tr('suy luận trên tệp đã nạp','inference on uploaded data')
+      :tr('phát lại kết quả kiểm định chéo','cross-validation replay');
+    el('small',tr('Mô hình: ','Model: ')+`${root.method??result.method} (FREEZE v1) · ${provenance}`,box);
     el('p',tr(r.note,'Recommendations support investigation. An operator must confirm each action.'),box);
     if(interactive){
       const md=el('button',tr('Tải Markdown','Download Markdown'),box);md.className='button secondary';
@@ -145,8 +217,22 @@ export function installD4(bridge){
     target.replaceChildren();
     const title=tr(...views[view]),scope=result?.provenance;
     qs('#pageTitle').textContent=title;
+    const overview=qs('#workflowOverview');
+    overview.hidden=view!=='overview';
+    if(view==='overview'){
+      qs('#workflowOverviewTitle').textContent=tr('Toàn cảnh ứng dụng','Application at a glance');
+      const image=qs('#workflowOverviewImage');
+      image.src=`/v3/workbench-overview-${language()}.svg?v=20261212`;
+      image.alt=tr('Sơ đồ luồng LogRCA từ telemetry đến kết quả có bằng chứng hoặc từ chối khi chưa đủ chắc chắn.','LogRCA workflow from telemetry to an evidence-backed result or abstention when uncertain.');
+      qs('#workflowOverviewCaption').textContent=tr('Luồng sản phẩm hiện tại · RCAEval được dùng cho development – kiểm định chéo.','Current product flow · RCAEval is used for development cross-validation.');
+    }
     const head=el('header',null,target);
-    el('span',tr('DEVELOPMENT – KIỂM ĐỊNH CHÉO','DEVELOPMENT – CROSS-VALIDATION'),head).className='eyebrow';
+    const scopeLabel=scope?.scope==='new'
+      ?(scope.synthetic?tr('DỮ LIỆU DEMO MÔ PHỎNG','SIMULATED DEMO DATA'):tr('DỮ LIỆU MỚI','NEW DATA'))
+      :scope?.scope==='development'
+        ?tr('DEVELOPMENT – KIỂM ĐỊNH CHÉO','DEVELOPMENT – CROSS-VALIDATION')
+        :tr('CHƯA CÓ KẾT QUẢ','NO RESULTS');
+    el('span',scopeLabel,head).className='eyebrow';
     el('h2',title,head);
     const s=evidence(),names=result?.names??[],edges=result?.edges??[];
     if(view==='overview'){
@@ -171,7 +257,22 @@ export function installD4(bridge){
       }));
     }else if(view==='applications'){
       const a=card(target,'DKG',tr('Quan hệ gọi','Call relationships'));
-      table(a,[tr('Từ','From'),tr('Đến','To'),tr('Lượt gọi','Call count')],edges.map(([i,j])=>[names[i],names[j],'—']));
+      if(!edges.length)unavailable(a,'Snapshot chưa có quan hệ gọi.','No call relationships in this snapshot.');
+      else if(scope?.scope==='new'&&payload?.metrics){
+        const {observations,calls,pairKey,linked}=callEvidence(payload);
+        table(a,[tr('Từ','From'),tr('Đến','To'),tr('Lượt gọi có span','Calls matched in spans'),
+          tr('Bản ghi quan hệ','Relationship records')],edges.map(([i,j])=>{
+          const key=pairKey(names[i],names[j]);
+          return [names[i],names[j],linked?(calls.get(key)??0):tr('Chưa đo được','Unavailable'),
+            observations.get(key)??tr('Không có bản ghi','No records')];
+        }));
+        el('small',tr('Chỉ đếm cặp span cha–con khác dịch vụ trong tệp và trước thời điểm cắt. Bản ghi quan hệ đếm riêng theo trường dependencies.',
+                      'Call counts use cross-service parent–child spans in the upload before cutoff. Relationship records are counted separately from dependencies.'),a);
+      }else{
+        table(a,[tr('Từ','From'),tr('Đến','To')],edges.map(([i,j])=>[names[i],names[j]]));
+        unavailable(a,'Snapshot có đồ thị gọi nhưng không lưu lượt gọi theo cạnh.',
+                      'The snapshot stores graph edges without per-edge call counts.');
+      }
     }else if(view==='telemetry'){
       const a=card(target,'T2',tr('Bằng chứng tại gốc','Evidence at root'));
       for(const e of result?.recommendation.evidence??[])el('p',e.text,a).title=e.tooltip??'';
@@ -195,9 +296,39 @@ export function installD4(bridge){
         selector.onchange=draw;draw();
       }else if(!timelineChart(a,result?.telemetry))unavailable(a,'Snapshot chỉ có đặc trưng đã dựng.','This snapshot only contains prepared features.');
     }else if(view==='incidents'){
-      const a=card(target,'T1',tr('Cửa sổ phát hiện','Detection windows'));
-      table(a,[tr('Cửa sổ','Window'),tr('Xác suất bất thường','Anomaly probability')],
-        (s?.fault.probabilities??[]).map((x,i)=>[i+1,pct(x)]));
+      const a=card(target,'T1',tr('Phát hiện bất thường cấp hệ thống','System-level anomaly detection'));
+      el('p',tr('T1 ước lượng dấu hiệu bất thường của cả hệ thống trong từng cửa sổ quan sát.',
+                'T1 estimates anomalies for the system as a whole in each observation window.'),a);
+      const fault=s?.fault,probabilities=fault?.probabilities??[];
+      if(!probabilities.length){
+        unavailable(a,'Chưa có xác suất T1 cho dữ liệu này.','No T1 probabilities are available for these inputs.');
+        if(fault?.reason)el('small',fault.reason,a);
+      }else{
+        const knownWindows=scope?.scope==='new'&&Array.isArray(payload?.metrics);
+        const windows=[tr('Đối chiếu [−60, 0) s','Reference window [−60, 0) s'),
+          tr('Quan sát [0, +60) s','Observation window [0, +60) s')];
+        const decision=(i)=>fault.abstain||fault.windows?.[i]==null
+          ?tr('Chưa đủ chắc chắn','Insufficient confidence')
+          :fault.windows[i]?tr('Có dấu hiệu bất thường','Anomaly detected')
+            :tr('Chưa phát hiện bất thường','No anomaly detected');
+        table(a,[tr('Cửa sổ','Window'),tr('Xác suất bất thường','Anomaly probability'),tr('Kết quả T1','T1 decision')],
+          probabilities.map((x,i)=>[knownWindows?(windows[i]??i+1):i+1,pct(x),decision(i)]));
+        if(Number.isFinite(fault.confidence))el('small',tr('Độ tin cậy của T1: ','T1 confidence: ')+pct(fault.confidence)
+          +(Number.isFinite(fault.threshold)?tr(' · ngưỡng trả lời ',' · decision threshold ')+pct(fault.threshold):''),a);
+      }
+      const b=card(target,'T2',tr('Dịch vụ nghi gây sự cố','Suspected root services'));
+      const root=s?.root;
+      const candidates=root?.ranking?.length?root.ranking:root?.candidates??[];
+      if(candidates.length){
+        el('p',root.abstain
+          ?tr('T2 chưa đủ chắc chắn để chốt gốc. Dưới đây là các ứng viên để kiểm tra.',
+              'T2 abstained from naming a root. These are candidates to investigate.')
+          :tr('Độ tin cậy T2 gắn với vị trí của từng ứng viên trong bảng xếp hạng nguyên nhân gốc.',
+              'T2 confidence refers to each candidate in the root-cause ranking.'),b);
+        table(b,[tr('Hạng','Rank'),tr('Dịch vụ','Service'),tr('Độ tin cậy T2','T2 confidence')],
+          candidates.slice(0,3).map((row,i)=>[i+1,names[row.node],
+            row.confidence==null?tr('Chưa hiệu chỉnh','Uncalibrated'):pct(row.confidence)]));
+      }else unavailable(b,'Chưa có kết quả xếp hạng T2.','No T2 ranking is available.');
     }else if(view==='workspace'){
       const a=card(target,'T2',tr('Xếp hạng nguyên nhân','Root ranking'));
       table(a,[tr('Dịch vụ','Service'),tr('Điểm','Score'),tr('Độ tin cậy','Confidence')],
@@ -239,8 +370,15 @@ export function installD4(bridge){
     }else if(view==='reports')recommendations(target,true);
     else if(view==='pipeline'){
       const a=card(target,'P1',tr('Luồng suy luận','Inference pipeline'));
-      el('p','DKG → RW / RWPE / PPR / z → MLP / GATv2 FULL / RF / max_z → P1 → T → γ → T4',a);
-      unavailable(a,'P2 cần dữ liệu khớp giữa các nhiệm vụ.','P2 requires aligned data across tasks.');
+      workflowFigure(a);
+      table(a,[tr('Nhiệm vụ','Task'),tr('Phương pháp sản phẩm','Product method'),tr('Kết quả','Output')],[
+        ['T0',tr('Resolver luật; mô hình chỉ gợi ý','Rule resolver; model is advisory'),tr('Vai trò dịch vụ','Service role')],
+        ['T1','P1',tr('Phát hiện bất thường','Anomaly detection')],
+        ['T2','P1',tr('Xếp hạng dịch vụ gốc; có thể từ chối','Root service ranking; may abstain')],
+        ['TP','max_z',tr('Dự báo ảnh hưởng theo cặp dịch vụ–horizon','Service–horizon impact prediction')],
+        ['T4',tr('Playbook theo bằng chứng','Evidence-guided playbook'),tr('Đề xuất chỉ đọc; cần xác nhận','Read-only recommendation; confirmation required')],
+        ['T3',tr('Mẫu diễn đạt; Qwen thăm dò','Template narration; exploratory Qwen'),tr('Không quyết định chẩn đoán','Does not make diagnostic decisions')]
+      ]);
     }else if(view==='models'){
       const a=card(target,'RCAEval',tr('Kết quả tốt nhất hiện đạt','Best observed results'));
       table(a,['Task','Method','Fault type','System'],metrics);
@@ -251,18 +389,14 @@ export function installD4(bridge){
           {role:'T0',fault:'T1',root:'T2',impact:'TP'}[key],r.method??'—',number(r.temperature),number(r.threshold)
         ]));
       }).catch(error=>el('p',error.message,release));
-      const figure=el('img',null,release);
-      figure.src='/api/v3/workbench/research/coverage';figure.alt=tr('Độ chính xác theo độ phủ T4a','T4a accuracy and coverage');
-      figure.className='d4-research-plot';
-
       el('a','FINAL_RESULTS · Prompt C',a).setAttribute('href','/api/v3/workbench/sources');
       const b=el('button',tr('Tự kiểm định','Self-check'),a);b.className='button secondary';
       b.onclick=async()=>{
         b.disabled=true;
-        const msg=el('p',tr('Đang xác minh các lượt theo fold…','Verifying held-out folds…'),a);
+        const msg=el('p',tr('Đang xác minh kết quả kiểm định chéo…','Verifying cross-validation results…'),a);
         try{
           const d=await request('/api/v3/workbench/selfcheck');
-          msg.textContent=`${d.unique.root} ${tr('ID duy nhất T1/T2 khớp logit theo fold.','unique T1/T2 IDs, matched against held-out logits.')}`;
+          msg.textContent=`${d.unique.root} ${tr('ID duy nhất T1/T2 khớp logit theo fold.','unique T1/T2 IDs matched to outer-fold logits.')}`;
           table(a,['Task','Axis','Accuracy','Coverage'],
             Object.entries(d.totals).flatMap(([task,axes])=>Object.entries(axes).map(([axis,x])=>[task,axis,pct(x[0]),pct(x[1])])));
           const csv=el('button','CSV',a);csv.onclick=()=>download('logrca-selfcheck.csv',
@@ -270,11 +404,13 @@ export function installD4(bridge){
         }catch(error){msg.textContent=error.message;}finally{b.disabled=false;}
       };
     }else if(view==='dataset'){
-      const a=card(target,'RCAEval',tr('Nguồn dữ liệu','Data sources'));
+      const a=card(target,'DEVELOPMENT',tr('Dữ liệu dùng trong sản phẩm','Data used by the product'));
       table(a,[tr('Tập','Dataset'),tr('Vai trò','Purpose'),tr('Giới hạn','Scope')],
-        [['RCAEval','735 · RE1–RE3 · OB / SS / TT',tr('Development – kiểm định chéo','Development – cross-validation')],
-         ['COHORT-26',tr('Lịch sử thực thể','Entity histories'),tr('Sandbox','Sandbox')],
-         ['Corpus B',tr('Độ ổn định theo họ kịch bản','Scenario-family stability'),tr('Sandbox lịch sử','Historical sandbox')]]);
+        [['RCAEval','735 · RE1–RE3 · OB / SS / TT',tr('Development – kiểm định chéo theo hệ thống và loại lỗi','Development – cross-validation by system and fault type')]]);
+      const b=card(target,'TEST',tr('Dữ liệu kiểm tra độc lập','Independent test data'));
+      unavailable(b,'Hiện chưa có tập kiểm tra độc lập hợp lệ. Danh mục RCAEval trùng toàn bộ với development; kết quả hiển thị ở đây là kiểm định chéo, không phải kiểm tra độc lập.','No valid independent test set is currently available. The RCAEval catalog overlaps development completely; results shown here are cross-validation, not independent testing.');
+      const c=card(target,'ARCHIVE',tr('Thí nghiệm lịch sử','Historical experiments'));
+      el('p',tr('Corpus và sandbox cũ chỉ dùng để tra cứu lịch sử; không thuộc dữ liệu sản phẩm đang đánh giá.','Older corpora and sandbox runs are retained for historical reference; they are not part of the product evaluation dataset.'),c);
     }else{
       const a=card(target,'G1–G3',tr('Đối chứng và sandbox lịch sử','Controls and historical sandbox'));
       unavailable(a,'Bỏ RW, JK, nút ảo và cạnh. Prompt E so sánh T0/TP. Prompt G2 so sánh luật, LR và RF.','RW, JK, virtual-node and edge ablations. Prompt E compares T0/TP; Prompt G2 compares rules, LR and RF.');
@@ -289,6 +425,11 @@ export function installD4(bridge){
       const histogram=el('img',null,a);
       histogram.src='/api/v3/workbench/research/g2-plot';histogram.alt=tr('Phân bố trọng số G2','G2 weight distribution');
       histogram.className='d4-research-plot';
+      const chart=card(target,'T4a · THĂM DÒ',tr('Độ chính xác theo độ phủ','T4a accuracy–coverage chart'));
+      el('p',tr('Kết quả nghiên cứu trên development – kiểm định chéo; không phải phương pháp phát hành.','Exploratory result on development cross-validation; not a released product method.'),chart);
+      const coverage=el('img',null,chart);
+      coverage.src='/api/v3/workbench/research/coverage';coverage.alt=tr('Biểu đồ độ chính xác theo độ phủ của bộ phân loại họ lỗi T4a','T4a fault-family classifier accuracy–coverage chart');
+      coverage.className='d4-research-plot';
 
     }
   }
@@ -305,14 +446,19 @@ export function installD4(bridge){
         const next=await request(`/api/v3/workbench/sample?model=${encodeURIComponent(model)}&edge=${encodeURIComponent(edge)}`);
         if(version!==analysisVersion)return null;
         result=next;
-        qs('#confidenceText').textContent=`development · ${result.provenance.axis}/${result.provenance.fold} · seed ${result.provenance.seed} · ${tr('phát lại fold','held-out replay')}`;
+        qs('#confidenceText').textContent=`development · ${result.provenance.axis}/${result.provenance.fold} · seed ${result.provenance.seed} · ${tr('phát lại kiểm định chéo','cross-validation replay')}`;
       }else{
         if(!payload)throw Error(tr('Dữ liệu thô đã parse được nhưng thiếu snapshot đặc trưng dùng cho mô hình.','Telemetry parsed. The frozen model requires a compatible feature snapshot.'));
+        const method=liveMethods[modelSelect.value];
+        if(!method)throw Error(tr('Mô hình này chỉ có kết quả phát lại.','This model supports replay only.'));
         const next=await request('/api/v3/frozen-analysis',{method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({scope:'new',method:qs('#modelSelect').value==='P3'?'dense':'p1',...(payload.metrics?{telemetry:payload}:{snapshot:payload}),narration:qs('#llmSelect').value})});
+          body:JSON.stringify({scope:'new',method,...(payload.metrics?{telemetry:payload}:{snapshot:payload}),narration:qs('#llmSelect').value})});
         if(version!==analysisVersion)return null;
         result=next;
-        result.provenance={mode:tr('Dữ liệu mới · mô hình đầy đủ','New data · full fit')};
+        const synthetic=payload.manifest?.synthetic===true;
+        result.provenance={scope:'new',synthetic,mode:synthetic
+          ?tr('Demo mô phỏng · suy luận trực tiếp','Simulated demo · live inference')
+          :tr('Dữ liệu mới · suy luận trực tiếp','New data · live inference')};
         if(payload.metrics){
           const rootName=result.names[result.stages.root.root];
           const groups=new Map();
@@ -332,17 +478,29 @@ export function installD4(bridge){
       }
       if(result.evidence_id){
         const endpoint=`/api/v3/workbench/evidence/${result.evidence_id}`;
-        const [graph,trace]=await Promise.all([request(endpoint+'/dkg'),request(endpoint+'/trace')]);
+        const [graph,trace,timeline]=await Promise.all([
+          request(endpoint+'/dkg'),request(endpoint+'/trace'),
+          request(endpoint+'/timeline').catch(()=>({frames:[],reason:'Không tải được dữ liệu theo khung.'})),
+        ]);
         if(version!==analysisVersion)return null;
         result.sourceGraph=graph;
         result.sourceTrace=trace;
+        result.sourceTimeline=timeline;
       }
       marks.clear();
       bridge.graph(result,qs('#sampleScope').value==='new'?payload:null);
       qs('#toolMessages').replaceChildren();
       recommendations(qs('#toolMessages'),false);
       render();
-      status.textContent='OK';
+      const root=result.stages.root;
+      const methodName=root.method??modelSelect.selectedOptions[0].textContent;
+      status.textContent=tr('Đã chạy: ','Analyzed: ')+methodName;
+      const top=root.ranking?.[0];
+      if(top){
+        const name=result.names[top.node];
+        modelStatus.textContent=tr('T2 đứng đầu: ','T2 top-ranked: ')+name
+          +(top.score==null?'':tr(' · điểm ',' · score ')+number(top.score));
+      }
       return result;
     }catch(error){if(version===analysisVersion)status.textContent=error.message;return null;}
     finally{if(version===analysisVersion)button.disabled=false;}
@@ -358,8 +516,24 @@ export function installD4(bridge){
   qs('#sampleFamily').parentElement.hidden=true;
   const option=el('option','RCAEval · Sock Shop',qs('#sampleId'));option.value='rcaeval';
   qs('#sampleId').value='rcaeval';
-  qs('#loadSample').onclick=()=>{qs('#sampleScope').value='development';void analyze();};
+  qs('#loadSample').onclick=()=>{scopeSelect.value='development';updateModelOptions();void analyze();};
   qs('#analyzeButton').onclick=()=>analyze();
+  modelSelect.onchange=()=>{
+    updateModelOptions();
+    if(scopeSelect.value==='development'||payload)void analyze();
+  };
+  scopeSelect.onchange=()=>{
+    ++analysisVersion;
+    updateModelOptions();
+    result=null;
+    qs('#toolMessages').replaceChildren();
+    qs('#analyzeButton').disabled=scopeSelect.value==='new'&&!payload;
+    if(scopeSelect.value==='development'||payload)void analyze();
+    else{
+      qs('#analysisStatus').textContent=tr('Chờ nạp dữ liệu.','Waiting for input.');
+      render();
+    }
+  };
   const chat=()=>{
     const text=qs('#chatInput').value.trim().toLowerCase();
     if(!text)return;
@@ -387,7 +561,8 @@ export function installD4(bridge){
     ingestStatus.textContent=tr('Đang đọc dữ liệu…','Reading input…');
     try{
       payload=null;result=null;
-      qs('#sampleScope').value='new';
+      scopeSelect.value='new';
+      updateModelOptions();
       const files=qs('#fileInput').files;
       const input=files.length===1?await files[0].text():qs('#pasteInput').value.trim();
       try{
@@ -416,7 +591,8 @@ export function installD4(bridge){
     }
   };
   const beforeLanguage=qs('#languageSelect').onchange;
-  qs('#languageSelect').onchange=()=>{beforeLanguage?.();render();};
+  qs('#languageSelect').onchange=()=>{beforeLanguage?.();updateModelOptions();render();};
+  updateModelOptions();
   render();
   void analyze();
 }

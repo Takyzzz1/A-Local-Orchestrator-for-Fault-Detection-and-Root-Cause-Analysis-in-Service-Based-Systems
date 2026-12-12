@@ -27,9 +27,6 @@ CALIBRATION = INDEPENDENT / "calibration.json"
 # checkpoints above. The UI may report verified availability, but only an
 # exact A4 feature contract is allowed through checkpoint_runtime_gate.
 A4_DIR = ROOT / "runs/rebuild/phase4x/A4"
-A4_RELEASE = ROOT / "data/app-fixtures/legacy-a4"
-if A4_RELEASE.is_dir():
-    A4_DIR = A4_RELEASE
 A4_REFIT = A4_DIR / "refit.json"
 A4_NAMES = ("all-dev-graph.pt", "all-dev-edge_free.pt", "all-dev-shuffled.pt")
 A4_TASKS = ("fault", "root", "impact")

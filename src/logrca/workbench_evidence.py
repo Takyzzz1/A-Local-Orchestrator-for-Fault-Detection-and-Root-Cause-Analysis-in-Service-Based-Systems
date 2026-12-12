@@ -11,6 +11,33 @@ _views = OrderedDict()
 _lock = Lock()
 
 
+def _timeline_telemetry(telemetry):
+    """Normalize raw telemetry and the saved demo's relative metric series."""
+    if isinstance(telemetry, dict):
+        return telemetry
+    if not isinstance(telemetry, list):
+        return None
+    metrics = []
+    for series in telemetry:
+        if not isinstance(series, dict):
+            continue
+        service, metric = series.get('service'), series.get('metric')
+        if not isinstance(service, str) or not isinstance(metric, str):
+            continue
+        for point in series.get('points', ()):
+            if (isinstance(point, (list, tuple)) and len(point) == 2
+                    and all(isinstance(value, (int, float)) and math.isfinite(value)
+                            for value in point)):
+                # The demo fixture stores seconds relative to injection, so zero is
+                # its observation_start and the offsets can be used directly.
+                metrics.append({'service': service, 'metric': metric,
+                                'time': float(point[0]), 'value': float(point[1])})
+    if not metrics:
+        return None
+    return {'observation_start': 0.0, 'metrics': metrics, 'spans': [], 'logs': [],
+            'dependencies': []}
+
+
 def evidence_rows(telemetry, key):
     if not telemetry:
         return []
@@ -27,6 +54,7 @@ def evidence_rows(telemetry, key):
 
 
 def publish(result, telemetry=None, snapshot=None):
+    telemetry = _timeline_telemetry(telemetry)
     names = result['names']
     cutoff = telemetry['observation_start'] if telemetry else None
     protocols = {
@@ -48,7 +76,9 @@ def publish(result, telemetry=None, snapshot=None):
     }
     spans = evidence_rows(telemetry, 'spans')
     logs = evidence_rows(telemetry, 'logs')
-    view = {'dkg': graph, 'trace': {'spans': spans, 'logs': logs}, 'spans': {'spans': spans}, 'logs': {'logs': logs}}
+    from logrca.workbench_timeline import frames_for
+    view = {'dkg': graph, 'trace': {'spans': spans, 'logs': logs}, 'spans': {'spans': spans},
+            'logs': {'logs': logs}, 'timeline': frames_for(telemetry, graph)}
     key = uuid4().hex
     with _lock:
         _views[key] = (cutoff, view)
@@ -58,7 +88,7 @@ def publish(result, telemetry=None, snapshot=None):
 
 
 def read(key, section):
-    if section not in {'dkg', 'trace', 'spans', 'logs'}:
+    if section not in {'dkg', 'trace', 'spans', 'logs', 'timeline'}:
         raise HTTPException(404, 'Unknown evidence section')
     with _lock:
         item = _views.get(key)

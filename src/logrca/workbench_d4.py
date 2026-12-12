@@ -15,7 +15,7 @@ RUN = FREEZE.parent
 FUSION = ROOT/'experiments/logrca-fusion-dense-20261209'
 BASE = ROOT/'experiments/logrca-base-dense-20261209'
 FIXTURES = ROOT/'web/logrca-v3/prompt-d-fixtures'
-SPLITS = ROOT/'data/rcaeval-dev/SPLITS.json'
+SPLITS = ROOT/'runs/rcaeval-v2/gnn12-phaseA/SPLITS.json'
 MODELS = ('P1', 'P3', 'P0', 'G2')
 
 
@@ -96,7 +96,7 @@ def selfcheck():
                              sum(r['accepted'] for r in z)/sum(r['n'] for r in z)])
             totals[task][axis]=np.mean(vals,axis=0).tolist()
     return dict(rows=rows,unique={k:len(v) for k,v in unique.items()},totals=totals,
-                method='verified held-out logits; no refit')
+                method='verified outer-fold logits; no refit')
 
 
 def sample(model='P1', edge='normal'):
@@ -106,7 +106,7 @@ def sample(model='P1', edge='normal'):
     case=doc['case']
     eligible=[f for f in folds() if case in f['val'] and case not in f['fit']]
     if not eligible:
-        raise ValueError('No held-out prediction for the selected case')
+        raise ValueError('No outer-fold cross-validation prediction for the selected case')
     fold=next((f for f in eligible if f['axis']=='system'),eligible[0])
     c,f,b=triplet('root',fold,1305)
     cf,ff,_=triplet('fault',fold,1305)
@@ -162,7 +162,7 @@ def sample(model='P1', edge='normal'):
 
     engine()
     result=dict(case=case,names=doc['names'],edges=edges,edge_source='documented',edge_control=edge,method='p1' if calibrated else model,
-                provenance=dict(scope='development',axis=fold['axis'],fold=fold['outer'],seed=1305,mode='held-out replay'),
+                provenance=dict(scope='development',axis=fold['axis'],fold=fold['outer'],seed=1305,mode='cross-validation replay'),
                 stages=dict(role=roles(config(),doc['names'],{}),fault=t1,impact=impact,
                             root=dict(method=model,root=root,abstain=root is None,confidence=confidence,ranking=root_rows)),
                 paths=paths(edges,root,impact['rows']))

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 510" role="img" aria-labelledby="title desc">
+  <title id="title">Luồng ứng dụng LogRCA</title><desc id="desc">Từ telemetry đầu vào qua kiểm tra cutoff và đồ thị dịch vụ, các công cụ chẩn đoán tạo kết quả có bằng chứng hoặc từ chối khi chưa đủ chắc chắn.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#75e0cb"/></marker><style>
+    text{font-family:Segoe UI,Arial,sans-serif;fill:#eaf1f4}.muted{fill:#a9bac3;font-size:16px}.head{font-size:21px;font-weight:700}.title{font-size:30px;font-weight:700}.sub{font-size:17px}.box{fill:#172833;stroke:#42606e;stroke-width:2}.teal{fill:#173b39;stroke:#52aa9a;stroke-width:2}.amber{fill:#342d20;stroke:#a98b4d;stroke-width:2}.line{stroke:#75e0cb;stroke-width:3;fill:none;marker-end:url(#arrow)}.tag{fill:#10201f;stroke:#3e7a70;stroke-width:1.5}
+  </style></defs>
+  <rect width="1440" height="510" rx="18" fill="#101923"/>
+  <text x="34" y="48" class="title">LogRCA · từ dữ liệu đến quyết định có kiểm soát</text>
+  <text x="35" y="78" class="muted">Ứng dụng hỗ trợ điều tra sự cố; không tự thực hiện hành động vận hành.</text>
+  <rect x="34" y="111" width="250" height="116" rx="14" class="box"/><text x="56" y="145" class="head">1 · Dữ liệu sự cố</text><text x="56" y="178" class="sub">Metric · trace · log · snapshot</text><text x="56" y="205" class="muted">Tệp mới hoặc ca development</text>
+  <path d="M286 169h48" class="line"/>
+  <rect x="343" y="111" width="270" height="116" rx="14" class="box"/><text x="365" y="145" class="head">2 · Kiểm tra đầu vào</text><text x="365" y="178" class="sub">Schema · thời gian · cutoff</text><text x="365" y="205" class="muted">Thiếu bằng chứng → cảnh báo</text>
+  <path d="M615 169h48" class="line"/>
+  <rect x="672" y="111" width="310" height="116" rx="14" class="box"/><text x="694" y="145" class="head">3 · DKG theo ca</text><text x="694" y="178" class="sub">Dịch vụ và quan hệ có nguồn</text><text x="694" y="205" class="muted">Observed / documented được phân biệt</text>
+  <path d="M984 169h48" class="line"/>
+  <rect x="1041" y="111" width="365" height="116" rx="14" class="teal"/><text x="1063" y="145" class="head">4 · Phân tích</text><text x="1063" y="178" class="sub">T0 vai trò · T1 lỗi · T2 gốc</text><text x="1063" y="205" class="muted">TP ảnh hưởng · T4 kiểm tra tiếp theo</text>
+  <path d="M1223 229v37H930v14" class="line"/><path d="M1223 229v37H527v14" class="line"/>
+  <rect x="757" y="289" width="300" height="105" rx="14" class="teal"/><text x="779" y="324" class="head">Kết quả có bằng chứng</text><text x="779" y="356" class="sub">Điểm · ứng viên · nguồn dữ liệu</text><text x="779" y="380" class="muted">Mức tin cậy được hiệu chỉnh</text>
+  <rect x="357" y="289" width="340" height="105" rx="14" class="amber"/><text x="379" y="324" class="head">Chưa đủ bằng chứng?</text><text x="379" y="356" class="sub">Hiển thị “Chưa đủ chắc chắn”</text><text x="379" y="380" class="muted">Không khẳng định hệ thống có lỗi</text>
+  <path d="M527 396v34" class="line"/><path d="M930 396v34" class="line"/>
+  <rect x="357" y="444" width="700" height="44" rx="12" class="tag"/><text x="382" y="473" class="sub">T4 chỉ đưa hướng kiểm tra; người vận hành xác nhận trước mọi hành động.</text>
+  <text x="1090" y="324" class="muted">T0 luật · T1/T2 P1</text><text x="1090" y="356" class="muted">TP max_z · T3 thăm dò</text>
+</svg>
