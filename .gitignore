@@ -1,0 +1,12 @@
+﻿__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.env.*
+.secrets/
+kubeconfig*
+runs/
+data/raw*/
+data/processed*/
+node_modules/
