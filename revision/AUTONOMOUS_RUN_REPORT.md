@@ -1,29 +1,28 @@
-# Báo cáo cuối phiên chỉnh sửa sau bảo vệ
+# BÃ¡o cÃ¡o cuá»‘i phiÃªn chá»‰nh sá»­a sau báº£o vá»‡
 
-Ngày 23/12/2026. Làm việc trên worktree `C:\work\LogRCA-revision`, nhánh `revision-hoidong-2026-12`. Không push, không merge, không chạy A2/A10, không thuê VM, không thu Hotel mới.
+## Tráº¡ng thÃ¡i
 
-| Phần | Kết quả |
-|---|---|
-| A – bộ nộp | Release: 34/35 test sản phẩm pass; submission: 34/35. Một test A4 cần bundle trong thư mục `sealed` nên được giữ ngoài clone. Research suite ở release: 45 pass, 1 fail, 22 errors; không skip test và không đổi expected. Các additions nhỏ được kê SHA-256 trong `RELEASE_ADDITIONS.md`. Release commits: `a64c80cb`, `c7fc12bf`, `c9d3ea95`, `9a13ea2f`. Submission không phải Git repo. |
-| B – phương pháp thu | Kit và 6 contract tests đã commit. Exporter/runner chưa biến telemetry thô thành feature vectors FREEZE v1 và chưa có system adapter. Không chạy dry-run end-to-end, không tạo amendment trước thu, không thu/giải mã nhãn hay chấm. |
-| C – chuẩn bị push | Đã fetch remote. Remote mặc định là `origin/main` (không có `origin/master`). Revision không có merge-base với `origin/main`/`origin/submit-2026-12` trong trạng thái fetch hiện tại; cần review quan hệ lịch sử trước push. Release có remote `origin` và branch `fix-tests-2026-12`; submission không có Git. Chưa push. |
+- Báº£n phÃ¡t hÃ nh lÃ  clone `LogRCA-release`, nhÃ¡nh `fix-tests-2026-12`. Revision docs, A7 bench artifacts vÃ  collection kit Ä‘Ã£ Ä‘Æ°á»£c thÃªm. `collection/kit/README.md` ghi rÃµ Ä‘Ã¢y lÃ  prototype.
+- N1â€“N6 lÃ  quy trÃ¬nh Ä‘Ã£ thiáº¿t káº¿ vÃ  cÃ i Ä‘áº·t má»™t pháº§n dÆ°á»›i dáº¡ng prototype, chÆ°a thu dá»¯ liá»‡u chÃ­nh thá»©c. KhÃ´ng cÃ³ káº¿t quáº£ thá»±c nghiá»‡m N1â€“N6.
+- Test sáº£n pháº©m: **34/35 pass**, 1 test A4 cáº§n bundle niÃªm phong khÃ´ng Ä‘Ã³ng gÃ³i.
+- QuÃ©t tree vÃ  `git log -p` toÃ n nhÃ¡nh `fix-tests-2026-12`: **0 match** cho private-key header, age secret key, GitHub/Google/OpenAI token vÃ  assignment API/token theo máº«u Ä‘Ã£ kiá»ƒm. KhÃ´ng cÃ³ file tracked trÃªn 50 MiB; khÃ´ng cÃ³ path tracked `.env`, key, `.age`, holdout/sealed artifact hay raw data. Model Qwen khÃ´ng Ä‘Æ°a vÃ o Git; `models/local/` Ä‘Ã£ thÃªm vÃ o `.gitignore`.
 
-## Kiểm thử và câu cho luận văn
+## Sao lÆ°u main cÅ© trÃªn GitHub
 
-Câu dùng cho mục 4.9.3: “Bộ kiểm thử sản phẩm gồm 35 test; LogRCA-release và LogRCA-submission cùng đạt 34/35 test. Test A4 còn lại cần bundle phát triển trong thư mục niêm phong `results/logrca-t2-v2/sealed/`, nên chưa thể xác nhận toàn bộ bộ test sản phẩm đạt.”
+- `OLD_SHA`: `e54ceaf332724f94cf693ebc603dbad4dc4b3380`.
+- NhÃ¡nh backup: `archive/main-before-revision-2026-12`.
+- Tag backup: `archive-main-before-revision-2026-12`. Cáº£ nhÃ¡nh vÃ  tag Ä‘Ã£ xÃ¡c minh qua `git ls-remote`, cÃ¹ng trá» tá»›i `OLD_SHA`.
+- Bundle Ä‘Ã£ verify: `C:\work\github_main_backup_2026-12-23.bundle`. SHA-256: `05F052F2057D04361F4FF68F871BA97EA5E796B12E1F3F3C0174D0D00DFBAD49`.
+- Release snapshot trÆ°á»›c commit bÃ¡o cÃ¡o: `5e89d4ebd8eebbdc6756a822cbe0d139128112e8`. Commit chá»©a bÃ¡o cÃ¡o nÃ y sáº½ lÃ  tip nhÃ¡nh `fix-tests-2026-12` dÃ¹ng cho force-with-lease; SHA remote `main` pháº£i Ä‘Æ°á»£c xÃ¡c minh báº±ng `git ls-remote` sau push.
 
-Research suite gồm 68 test: 45 passed, 1 failed, 22 errors, 0 skipped. Lỗi chủ yếu cần raw RCAEval fixtures hoặc cohort 26R (`entity-histories.jsonl`, 1.400 hàng và review file); các dữ liệu này không được đưa vào clone. Log cuối ở `revision/logs/release_research_final2.txt`; product logs ở `revision/logs/release_final_clean.txt` và `revision/logs/submission_final_clean.txt`.
+## File lá»›n nháº¥t Ä‘Ã£ track
 
-## Thu dữ liệu và chi phí
+KhÃ´ng file nÃ o vÆ°á»£t 50 MiB. CÃ¡c file lá»›n nháº¥t: `docs/LogRCA_De_an_nop.docx` (10,318,646 bytes); `experiments/logrca-base-dense-20261209/BASE-rcaeval-impact-fault_type-f5-1307.json` (10,199,607 bytes); `...f5-1305.json` (10,166,687 bytes); `...f5-1306.json` (10,158,284 bytes); `...f4-1307.json` (10,019,512 bytes).
 
-Không có ca Hotel mới. Số tiền chi cho VM: $0; số dư Vast quan sát được: $0; instance list trước đó rỗng. Docker Engine 28.5.2 đang chạy với 6,214,668,288 byte (~5,79 GiB), thấp hơn gate 16 GiB. Ổ C còn 11,329,085,440 byte (~10,55 GiB), thấp hơn ngưỡng A10 20 GB. Không thuê máy và không nạp tiền.
+## KhÃ´i phá»¥c main cÅ©
 
-## Giới hạn và việc còn lại
+```powershell
+git push --force origin archive/main-before-revision-2026-12:main
+```
 
-- Bộ test sản phẩm chưa 100% pass do bundle được đánh dấu sealed; cần một fixture phát triển không niêm phong có provenance rõ hoặc quy trình cấp quyền phù hợp.
-- Research tests cần RCAEval raw fixtures và cohort 26R được cung cấp theo cách an toàn.
-- Kit thu dữ liệu mới là prototype hợp đồng; cần hoàn thiện adapter/exporter và chạy thử khô hai hệ thống. Chưa có kết quả thu mới để thêm vào luận văn hay thuyết minh.
-- Áp dụng các đoạn trong `THESIS_PATCH.md` vào bản luận văn nguồn và kiểm tra thủ công. Worktree không chứa file DOCX/source thesis.
-- Trước khi push revision, đối chiếu lịch sử vì không tìm thấy merge-base với `origin/main`; sau review mới dùng lệnh trong `PUSH_COMMANDS.md`.
-
-Backup ban đầu: `C:\work\backup_release_submission_20261223-170552`, 739 file; manifest SHA-256 `D3CC1F3914E86D12D4F2470E532451BB4EA2F9E5AAF5E8F61C8F6BB5191F06C0`.
+KhÃ´ng thu thÃªm Hotel, khÃ´ng cháº¥m láº¡i GAIA, khÃ´ng cháº¡y A2/A10 vÃ  khÃ´ng thuÃª VM.
