@@ -1,0 +1,685 @@
+{
+  "degree_patterns": {
+    "reply-corruption": [
+      [
+        1,
+        2,
+        2
+      ]
+    ],
+    "upstream-explicit-rejection": [
+      [
+        1,
+        2,
+        2
+      ]
+    ],
+    "upstream-response-delay": [
+      [
+        1,
+        2,
+        2
+      ]
+    ]
+  },
+  "directions": {
+    "reply-corruption -> upstream-explicit-rejection": {
+      "fault": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "ROC_AUC": 0.0
+          },
+          "individual_fit_mean": {
+            "ROC_AUC": 0.5694444444444444
+          },
+          "observed": {
+            "ROC_AUC": 0.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.5143981481481482
+          }
+        },
+        "true": {
+          "observed": {
+            "ROC_AUC": 1.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.48560185185185184
+          }
+        }
+      },
+      "impact": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "AP": 0.32857142857142857,
+            "AP_lift": 0.788571447372437,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "individual_fit_mean": {
+            "AP": 0.6013858826358827
+          },
+          "observed": {
+            "AP": 0.31767676767676767,
+            "AP_lift": 0.7624242606018533,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.42389734848484845
+          }
+        },
+        "true": {
+          "observed": {
+            "AP": 1.0,
+            "AP_lift": 2.4000000572204603,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.4221818369708995
+          }
+        }
+      },
+      "root": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "Hit@1": 0.6666666666666666,
+            "MRR": 0.7777777777777778,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "individual_fit_mean": {
+            "Hit@1": 0.3611111111111111,
+            "MRR": 0.6064814814814814
+          },
+          "observed": {
+            "Hit@1": 0.0,
+            "MRR": 0.33333333333333337,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.22069444444444442,
+            "MRR": 0.6096874999999999
+          }
+        },
+        "true": {
+          "observed": {
+            "Hit@1": 1.0,
+            "MRR": 1.0,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.33625,
+            "MRR": 0.6127430555555555
+          }
+        }
+      }
+    },
+    "reply-corruption -> upstream-response-delay": {
+      "fault": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "ROC_AUC": 0.0
+          },
+          "individual_fit_mean": {
+            "ROC_AUC": 0.5694444444444444
+          },
+          "observed": {
+            "ROC_AUC": 0.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.507824074074074
+          }
+        },
+        "true": {
+          "observed": {
+            "ROC_AUC": 1.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.4921759259259259
+          }
+        }
+      },
+      "impact": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "AP": 0.32857142857142857,
+            "AP_lift": 0.788571447372437,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "individual_fit_mean": {
+            "AP": 0.6013858826358827
+          },
+          "observed": {
+            "AP": 0.31767676767676767,
+            "AP_lift": 0.7624242606018533,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.42578913740580404
+          }
+        },
+        "true": {
+          "observed": {
+            "AP": 1.0,
+            "AP_lift": 2.4000000572204603,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.42132761243386246
+          }
+        }
+      },
+      "root": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "Hit@1": 0.6666666666666666,
+            "MRR": 0.7777777777777777,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "individual_fit_mean": {
+            "Hit@1": 0.3611111111111111,
+            "MRR": 0.6064814814814814
+          },
+          "observed": {
+            "Hit@1": 0.0,
+            "MRR": 0.33333333333333337,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.22805555555555557,
+            "MRR": 0.6137037037037036
+          }
+        },
+        "true": {
+          "observed": {
+            "Hit@1": 1.0,
+            "MRR": 1.0,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.33194444444444443,
+            "MRR": 0.6109722222222221
+          }
+        }
+      }
+    },
+    "upstream-explicit-rejection -> reply-corruption": {
+      "fault": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "ROC_AUC": 0.0
+          },
+          "individual_fit_mean": {
+            "ROC_AUC": 0.5555555555555555
+          },
+          "observed": {
+            "ROC_AUC": 0.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.5056018518518519
+          }
+        },
+        "true": {
+          "observed": {
+            "ROC_AUC": 1.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.4913425925925926
+          }
+        }
+      },
+      "impact": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "AP": 0.43333333333333335,
+            "AP_lift": 1.0400000247955328,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "individual_fit_mean": {
+            "AP": 0.6570977633477634
+          },
+          "observed": {
+            "AP": 0.9,
+            "AP_lift": 2.1600000514984146,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.42238015046296296
+          }
+        },
+        "true": {
+          "observed": {
+            "AP": 1.0,
+            "AP_lift": 2.4000000572204603,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.4230202380952381
+          }
+        }
+      },
+      "root": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "Hit@1": 0.3333333333333333,
+            "MRR": 0.5555555555555555,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "individual_fit_mean": {
+            "Hit@1": 0.4583333333333333,
+            "MRR": 0.662037037037037
+          },
+          "observed": {
+            "Hit@1": 0.6666666666666666,
+            "MRR": 0.7777777777777777,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.2159722222222222,
+            "MRR": 0.6070254629629629
+          }
+        },
+        "true": {
+          "observed": {
+            "Hit@1": 1.0,
+            "MRR": 1.0,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.3269444444444444,
+            "MRR": 0.6078819444444444
+          }
+        }
+      }
+    },
+    "upstream-explicit-rejection -> upstream-response-delay": {
+      "fault": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "ROC_AUC": 0.0
+          },
+          "individual_fit_mean": {
+            "ROC_AUC": 0.5555555555555555
+          },
+          "observed": {
+            "ROC_AUC": 0.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.507037037037037
+          }
+        },
+        "true": {
+          "observed": {
+            "ROC_AUC": 1.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.4921759259259259
+          }
+        }
+      },
+      "impact": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "AP": 0.43333333333333335,
+            "AP_lift": 1.0400000247955328,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "individual_fit_mean": {
+            "AP": 0.6570977633477634
+          },
+          "observed": {
+            "AP": 0.9,
+            "AP_lift": 2.1600000514984146,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.42349949845679014
+          }
+        },
+        "true": {
+          "observed": {
+            "AP": 1.0,
+            "AP_lift": 2.4000000572204603,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.42132761243386246
+          }
+        }
+      },
+      "root": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "Hit@1": 0.3333333333333333,
+            "MRR": 0.5555555555555555,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "individual_fit_mean": {
+            "Hit@1": 0.4583333333333333,
+            "MRR": 0.662037037037037
+          },
+          "observed": {
+            "Hit@1": 0.6666666666666666,
+            "MRR": 0.7777777777777777,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.21861111111111112,
+            "MRR": 0.6074074074074073
+          }
+        },
+        "true": {
+          "observed": {
+            "Hit@1": 1.0,
+            "MRR": 1.0,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.33194444444444443,
+            "MRR": 0.6109722222222221
+          }
+        }
+      }
+    },
+    "upstream-response-delay -> reply-corruption": {
+      "fault": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "ROC_AUC": 0.0
+          },
+          "individual_fit_mean": {
+            "ROC_AUC": 0.4861111111111111
+          },
+          "observed": {
+            "ROC_AUC": 0.6666666666666666
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.4947685185185185
+          }
+        },
+        "true": {
+          "observed": {
+            "ROC_AUC": 1.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.4913425925925926
+          }
+        }
+      },
+      "impact": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "AP": 1.0,
+            "AP_lift": 2.4000000572204603,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "individual_fit_mean": {
+            "AP": 0.6489057239057239
+          },
+          "observed": {
+            "AP": 0.7818181818181817,
+            "AP_lift": 1.8763636810996325,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.42193870650953985
+          }
+        },
+        "true": {
+          "observed": {
+            "AP": 1.0,
+            "AP_lift": 2.4000000572204603,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.4230202380952381
+          }
+        }
+      },
+      "root": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "Hit@1": 1.0,
+            "MRR": 1.0,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "individual_fit_mean": {
+            "Hit@1": 0.4027777777777777,
+            "MRR": 0.625
+          },
+          "observed": {
+            "Hit@1": 0.3333333333333333,
+            "MRR": 0.5555555555555555,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.3393055555555556,
+            "MRR": 0.6151273148148149
+          }
+        },
+        "true": {
+          "observed": {
+            "Hit@1": 1.0,
+            "MRR": 1.0,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.3269444444444444,
+            "MRR": 0.6078819444444444
+          }
+        }
+      }
+    },
+    "upstream-response-delay -> upstream-explicit-rejection": {
+      "fault": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "ROC_AUC": 0.0
+          },
+          "individual_fit_mean": {
+            "ROC_AUC": 0.4861111111111111
+          },
+          "observed": {
+            "ROC_AUC": 0.6666666666666666
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.48101851851851846
+          }
+        },
+        "true": {
+          "observed": {
+            "ROC_AUC": 1.0
+          },
+          "test_label_null_mean": {
+            "ROC_AUC": 0.4867592592592592
+          }
+        }
+      },
+      "impact": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "AP": 1.0,
+            "AP_lift": 2.4000000572204603,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "individual_fit_mean": {
+            "AP": 0.6489057239057239
+          },
+          "observed": {
+            "AP": 0.7818181818181817,
+            "AP_lift": 1.8763636810996325,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.4228391835016835
+          }
+        },
+        "true": {
+          "observed": {
+            "AP": 1.0,
+            "AP_lift": 2.4000000572204603,
+            "positives": 60,
+            "prevalence": 0.4166666567325592
+          },
+          "test_label_null_mean": {
+            "AP": 0.4221818369708995
+          }
+        }
+      },
+      "root": {
+        "shuffled_train": {
+          "first_three_ensemble": {
+            "Hit@1": 1.0,
+            "MRR": 1.0,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "individual_fit_mean": {
+            "Hit@1": 0.4027777777777777,
+            "MRR": 0.625
+          },
+          "observed": {
+            "Hit@1": 0.3333333333333333,
+            "MRR": 0.5555555555555554,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.3325,
+            "MRR": 0.6103819444444444
+          }
+        },
+        "true": {
+          "observed": {
+            "Hit@1": 1.0,
+            "MRR": 1.0,
+            "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+          },
+          "test_label_null_mean": {
+            "Hit@1": 0.33625,
+            "MRR": 0.6127430555555555
+          }
+        }
+      }
+    }
+  },
+  "edge_lead_seconds_max": [
+    160.54283785820007,
+    161.79163908958435
+  ],
+  "edge_lead_seconds_min": [
+    1.5366113185882568,
+    2.6038057804107666
+  ],
+  "families": {
+    "reply-corruption": 36,
+    "upstream-explicit-rejection": 36,
+    "upstream-response-delay": 36
+  },
+  "fault_any_degraded_accuracy": 1.0,
+  "impact_rule": {
+    "AP": 1.0,
+    "AP_lift": 2.4,
+    "positives": 180,
+    "prevalence": 0.4166666666666667
+  },
+  "impact_rule_exact_incident": 1.0,
+  "root_rules": {
+    "first_candidate": 0.3333333333333333,
+    "max_outdegree_first_tie": 0.3333333333333333,
+    "unique_exact_degraded_neighbor_signature": 1.0
+  },
+  "rows": 108,
+  "single_channel_auc": {
+    "candidate_role": 0.5,
+    "degraded": 1.0,
+    "downstream_role": 0.5
+  },
+  "templates_by_family": {
+    "reply-corruption": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ],
+    "upstream-explicit-rejection": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    ],
+    "upstream-response-delay": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    ]
+  }
+}

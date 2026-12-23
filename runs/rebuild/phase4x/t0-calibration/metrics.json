@@ -1,0 +1,816 @@
+{
+  "graph_provenance": "tier-derived-from-verified-file",
+  "scope": "dev LOFO only",
+  "change": "Rank negatives from the same outer train model instead of pooled inner OOF model scores.",
+  "warning": "In-sample calibration estimates can be optimistic. Outer families remain excluded from calibration.",
+  "p0_oof_sha256": "7d12d4d37f681524d8f4a377a4df3f7f3780b89ab443a5afbc9df9cb19624cba",
+  "metrics": {
+    "graph": {
+      "0.01": {
+        "nominal_far": 0.01,
+        "old_far": 0.12162162162162163,
+        "old_recall": 0.11842105263157894,
+        "new_far": 0.12162162162162163,
+        "new_recall": 0.11842105263157894
+      },
+      "0.025": {
+        "nominal_far": 0.025,
+        "old_far": 0.12162162162162163,
+        "old_recall": 0.11842105263157894,
+        "new_far": 0.14189189189189189,
+        "new_recall": 0.13421052631578947
+      }
+    },
+    "edge_free": {
+      "0.01": {
+        "nominal_far": 0.01,
+        "old_far": 0.0,
+        "old_recall": 0.0,
+        "new_far": 0.12162162162162163,
+        "new_recall": 0.11842105263157894
+      },
+      "0.025": {
+        "nominal_far": 0.025,
+        "old_far": 0.0,
+        "old_recall": 0.0,
+        "new_far": 0.18513513513513513,
+        "new_recall": 0.1736842105263158
+      }
+    },
+    "shuffled": {
+      "0.01": {
+        "nominal_far": 0.01,
+        "old_far": 0.0,
+        "old_recall": 0.0,
+        "new_far": 0.12162162162162163,
+        "new_recall": 0.11842105263157894
+      },
+      "0.025": {
+        "nominal_far": 0.025,
+        "old_far": 0.12162162162162163,
+        "old_recall": 0.11842105263157894,
+        "new_far": 0.1810810810810811,
+        "new_recall": 0.16842105263157894
+      }
+    }
+  },
+  "folds": [
+    {
+      "family": "access",
+      "mode": "graph",
+      "negative_train_rows": 540,
+      "old_thresholds": [
+        -0.5262905359268188,
+        -0.5262978076934814
+      ],
+      "new_thresholds": [
+        -0.5698114037513733,
+        -0.6771717071533203
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.005555555555555556,
+        0.024074074074074074
+      ]
+    },
+    {
+      "family": "config",
+      "mode": "graph",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5331469774246216,
+        -0.5331509709358215
+      ],
+      "new_thresholds": [
+        -0.6674560904502869,
+        -0.7385336756706238
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.022058823529411766
+      ]
+    },
+    {
+      "family": "controller",
+      "mode": "graph",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5256751775741577,
+        -0.5256791710853577
+      ],
+      "new_thresholds": [
+        -0.6639794707298279,
+        -0.7288337349891663
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.025
+      ]
+    },
+    {
+      "family": "deployment",
+      "mode": "graph",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5056359767913818,
+        -0.5056393146514893
+      ],
+      "new_thresholds": [
+        -0.6608312726020813,
+        -0.7252894043922424
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.025
+      ]
+    },
+    {
+      "family": "gateway",
+      "mode": "graph",
+      "negative_train_rows": 694,
+      "old_thresholds": [
+        -0.5381888747215271,
+        -0.538192629814148
+      ],
+      "new_thresholds": [
+        -0.6647922396659851,
+        -0.736391544342041
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008645533141210375,
+        0.024495677233429394
+      ]
+    },
+    {
+      "family": "joint-hpa-namespace",
+      "mode": "graph",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.5381888747215271,
+        -0.538192629814148
+      ],
+      "new_thresholds": [
+        -0.6579367518424988,
+        -0.7266696095466614
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.024285714285714285
+      ]
+    },
+    {
+      "family": "joint-topology",
+      "mode": "graph",
+      "negative_train_rows": 686,
+      "old_thresholds": [
+        -0.5256751775741577,
+        -0.5256791710853577
+      ],
+      "new_thresholds": [
+        -0.662552535533905,
+        -0.7261658310890198
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008746355685131196,
+        0.02478134110787172
+      ]
+    },
+    {
+      "family": "pod",
+      "mode": "graph",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.5358311533927917,
+        -0.5358350872993469
+      ],
+      "new_thresholds": [
+        -0.6616708636283875,
+        -0.7249553799629211
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.022857142857142857
+      ]
+    },
+    {
+      "family": "rbac",
+      "mode": "graph",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.5358311533927917,
+        -0.5358350872993469
+      ],
+      "new_thresholds": [
+        -0.662507951259613,
+        -0.7184473872184753
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.024285714285714285
+      ]
+    },
+    {
+      "family": "route",
+      "mode": "graph",
+      "negative_train_rows": 710,
+      "old_thresholds": [
+        -0.5420718789100647,
+        -0.5420761704444885
+      ],
+      "new_thresholds": [
+        -0.6658673882484436,
+        -0.7308986783027649
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008450704225352112,
+        0.023943661971830985
+      ]
+    },
+    {
+      "family": "storage",
+      "mode": "graph",
+      "negative_train_rows": 720,
+      "old_thresholds": [
+        -0.5683655738830566,
+        -0.5683851838111877
+      ],
+      "new_thresholds": [
+        -0.6793112754821777,
+        -0.743445873260498
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008333333333333333,
+        0.025
+      ]
+    },
+    {
+      "family": "tls",
+      "mode": "graph",
+      "negative_train_rows": 650,
+      "old_thresholds": [
+        -0.5574875473976135,
+        -0.5774183869361877
+      ],
+      "new_thresholds": [
+        -0.7078467011451721,
+        -0.709965169429779
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.009230769230769232,
+        0.024615384615384615
+      ]
+    },
+    {
+      "family": "access",
+      "mode": "edge_free",
+      "negative_train_rows": 540,
+      "old_thresholds": [
+        -0.5644909739494324,
+        -0.5644976496696472
+      ],
+      "new_thresholds": [
+        -0.5703746676445007,
+        -0.6888146996498108
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.005555555555555556,
+        0.024074074074074074
+      ]
+    },
+    {
+      "family": "config",
+      "mode": "edge_free",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5729789733886719,
+        -0.5729819536209106
+      ],
+      "new_thresholds": [
+        -0.6642200350761414,
+        -0.754612147808075
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.025
+      ]
+    },
+    {
+      "family": "controller",
+      "mode": "edge_free",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5647967457771301,
+        -0.5648006200790405
+      ],
+      "new_thresholds": [
+        -0.6727723479270935,
+        -0.7423768639564514
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.025
+      ]
+    },
+    {
+      "family": "deployment",
+      "mode": "edge_free",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5257204174995422,
+        -0.5257230401039124
+      ],
+      "new_thresholds": [
+        -0.6625897884368896,
+        -0.7327840924263
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.025
+      ]
+    },
+    {
+      "family": "gateway",
+      "mode": "edge_free",
+      "negative_train_rows": 694,
+      "old_thresholds": [
+        -0.5793901085853577,
+        -0.5793924927711487
+      ],
+      "new_thresholds": [
+        -0.6695766448974609,
+        -0.7552180290222168
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008645533141210375,
+        0.024495677233429394
+      ]
+    },
+    {
+      "family": "joint-hpa-namespace",
+      "mode": "edge_free",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.5793901085853577,
+        -0.5793924927711487
+      ],
+      "new_thresholds": [
+        -0.6704909205436707,
+        -0.7529560923576355
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.024285714285714285
+      ]
+    },
+    {
+      "family": "joint-topology",
+      "mode": "edge_free",
+      "negative_train_rows": 686,
+      "old_thresholds": [
+        -0.5647967457771301,
+        -0.5648006200790405
+      ],
+      "new_thresholds": [
+        -0.6700165271759033,
+        -0.7390996813774109
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008746355685131196,
+        0.02478134110787172
+      ]
+    },
+    {
+      "family": "pod",
+      "mode": "edge_free",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.5734844207763672,
+        -0.5735027194023132
+      ],
+      "new_thresholds": [
+        -0.6649343371391296,
+        -0.7373483777046204
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.024285714285714285
+      ]
+    },
+    {
+      "family": "rbac",
+      "mode": "edge_free",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.5734996199607849,
+        -0.5735031962394714
+      ],
+      "new_thresholds": [
+        -0.6642194390296936,
+        -0.730279266834259
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.024285714285714285
+      ]
+    },
+    {
+      "family": "route",
+      "mode": "edge_free",
+      "negative_train_rows": 710,
+      "old_thresholds": [
+        -0.5807801485061646,
+        -0.5807840824127197
+      ],
+      "new_thresholds": [
+        -0.6706478595733643,
+        -0.745673418045044
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008450704225352112,
+        0.023943661971830985
+      ]
+    },
+    {
+      "family": "storage",
+      "mode": "edge_free",
+      "negative_train_rows": 720,
+      "old_thresholds": [
+        -0.6091641783714294,
+        -0.6091794967651367
+      ],
+      "new_thresholds": [
+        -0.6896335482597351,
+        -0.7744763493537903
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008333333333333333,
+        0.025
+      ]
+    },
+    {
+      "family": "tls",
+      "mode": "edge_free",
+      "negative_train_rows": 650,
+      "old_thresholds": [
+        -0.5600489974021912,
+        -0.5757264494895935
+      ],
+      "new_thresholds": [
+        -0.7285124659538269,
+        -0.7305946946144104
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.009230769230769232,
+        0.024615384615384615
+      ]
+    },
+    {
+      "family": "access",
+      "mode": "shuffled",
+      "negative_train_rows": 540,
+      "old_thresholds": [
+        -0.5641254186630249,
+        -0.5641319155693054
+      ],
+      "new_thresholds": [
+        -0.573540210723877,
+        -0.691103458404541
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.005555555555555556,
+        0.024074074074074074
+      ]
+    },
+    {
+      "family": "config",
+      "mode": "shuffled",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5721933245658875,
+        -0.5721964240074158
+      ],
+      "new_thresholds": [
+        -0.6708147525787354,
+        -0.7556719779968262
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.025
+      ]
+    },
+    {
+      "family": "controller",
+      "mode": "shuffled",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5632540583610535,
+        -0.5632576942443848
+      ],
+      "new_thresholds": [
+        -0.6726129651069641,
+        -0.7415823340415955
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.025
+      ]
+    },
+    {
+      "family": "deployment",
+      "mode": "shuffled",
+      "negative_train_rows": 680,
+      "old_thresholds": [
+        -0.5237322449684143,
+        -0.5237351655960083
+      ],
+      "new_thresholds": [
+        -0.6622786521911621,
+        -0.7375027537345886
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008823529411764706,
+        0.025
+      ]
+    },
+    {
+      "family": "gateway",
+      "mode": "shuffled",
+      "negative_train_rows": 694,
+      "old_thresholds": [
+        -0.5824832916259766,
+        -0.5824858546257019
+      ],
+      "new_thresholds": [
+        -0.6718131899833679,
+        -0.7539038062095642
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008645533141210375,
+        0.024495677233429394
+      ]
+    },
+    {
+      "family": "joint-hpa-namespace",
+      "mode": "shuffled",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.5824832916259766,
+        -0.5824858546257019
+      ],
+      "new_thresholds": [
+        -0.6656627058982849,
+        -0.7495667934417725
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.024285714285714285
+      ]
+    },
+    {
+      "family": "joint-topology",
+      "mode": "shuffled",
+      "negative_train_rows": 686,
+      "old_thresholds": [
+        -0.5632540583610535,
+        -0.5632576942443848
+      ],
+      "new_thresholds": [
+        -0.6696619987487793,
+        -0.7416464686393738
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008746355685131196,
+        0.02478134110787172
+      ]
+    },
+    {
+      "family": "pod",
+      "mode": "shuffled",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.574709951877594,
+        -0.5747153162956238
+      ],
+      "new_thresholds": [
+        -0.6669571995735168,
+        -0.7376694679260254
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.024285714285714285
+      ]
+    },
+    {
+      "family": "rbac",
+      "mode": "shuffled",
+      "negative_train_rows": 700,
+      "old_thresholds": [
+        -0.5747120976448059,
+        -0.5747154355049133
+      ],
+      "new_thresholds": [
+        -0.6688454747200012,
+        -0.7308346629142761
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008571428571428572,
+        0.024285714285714285
+      ]
+    },
+    {
+      "family": "route",
+      "mode": "shuffled",
+      "negative_train_rows": 710,
+      "old_thresholds": [
+        -0.5813708901405334,
+        -0.5813748240470886
+      ],
+      "new_thresholds": [
+        -0.6745633482933044,
+        -0.7466287612915039
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008450704225352112,
+        0.023943661971830985
+      ]
+    },
+    {
+      "family": "storage",
+      "mode": "shuffled",
+      "negative_train_rows": 720,
+      "old_thresholds": [
+        -0.6062964200973511,
+        -0.6063118577003479
+      ],
+      "new_thresholds": [
+        -0.6865199208259583,
+        -0.7686206698417664
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.008333333333333333,
+        0.025
+      ]
+    },
+    {
+      "family": "tls",
+      "mode": "shuffled",
+      "negative_train_rows": 650,
+      "old_thresholds": [
+        -0.5659260153770447,
+        -0.5814569592475891
+      ],
+      "new_thresholds": [
+        -0.7253727912902832,
+        -0.7261942028999329
+      ],
+      "nominal_target_far": [
+        0.01,
+        0.025
+      ],
+      "train_realized_far": [
+        0.009230769230769232,
+        0.024615384615384615
+      ]
+    }
+  ],
+  "disposition": "Diagnostic only. Threshold changes leave registered ranking AUC unchanged."
+}

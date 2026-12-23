@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-05T11:40:12.489380+07:00",
+  "cluster_absent": true,
+  "counts": {
+    "decoy-transient-witness": 0,
+    "multihop-quorum": 0,
+    "quorum-noisy-missing": 0
+  },
+  "eligible": false
+}

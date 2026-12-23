@@ -1,0 +1,42 @@
+{
+  "graph_provenance": "tier-derived-from-verified-file",
+  "change": "dro",
+  "metrics": {
+    "fault": {
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5408499288762446,
+        "edge_free": 0.5085295163584638,
+        "shuffled": 0.5105565433854907
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.010977944643664774,
+          0.02805863667953118
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.0028360597439544,
+        "edge_free": 0.003860241820768273,
+        "shuffled": 0.005517425320056835
+      },
+      "fraction_of_gain_removed_by_both_controls": -0.9454545454545782,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    }
+  },
+  "seeds": [
+    1305,
+    1306,
+    1307
+  ],
+  "oof_sha256": "c152b25c3b753cb58473e69f8f7ca9102d7bfd4e0f069c404792fba25ac9bdb3",
+  "candidate_configs": [],
+  "search_trace": []
+}

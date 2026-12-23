@@ -1,0 +1,62 @@
+{
+  "scope": "development LOFO; same-model negative calibration",
+  "source_sha256": "b8f238ace314c074d76fa026fb904ed9726567f084beae8854546d48c1ffd6ea",
+  "by_family": {
+    "joint-topology": {
+      "normal": 54,
+      "fault": 27
+    },
+    "pod": {
+      "normal": 40,
+      "fp_0.025": 6,
+      "fault": 20,
+      "tp_0.025": 2
+    },
+    "deployment": {
+      "normal": 60,
+      "fault": 30
+    },
+    "joint-hpa-namespace": {
+      "normal": 40,
+      "fault": 20
+    },
+    "controller": {
+      "normal": 60,
+      "fault": 30
+    },
+    "config": {
+      "normal": 60,
+      "fault": 30
+    },
+    "access": {
+      "normal": 200,
+      "fault": 100,
+      "fp_0.025": 9,
+      "tp_0.025": 4
+    },
+    "storage": {
+      "normal": 20,
+      "fault": 20
+    },
+    "tls": {
+      "normal": 90,
+      "fp_0.01": 90,
+      "fp_0.025": 90,
+      "fault": 45,
+      "tp_0.01": 45,
+      "tp_0.025": 45
+    },
+    "route": {
+      "normal": 30,
+      "fault": 15
+    },
+    "gateway": {
+      "normal": 46,
+      "fault": 23
+    },
+    "rbac": {
+      "normal": 40,
+      "fault": 20
+    }
+  }
+}

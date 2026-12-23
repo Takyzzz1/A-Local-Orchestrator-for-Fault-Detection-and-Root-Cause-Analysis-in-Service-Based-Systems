@@ -1,0 +1,89 @@
+{
+  "preregistered_sha256": "aa99a7be658c2f0b5c65230898a5c82fe17b130e1cb5e7e64a3fae1de67717f7",
+  "development_file_sha256": "86086baa2e87e6e3697a692d716032066ae900feece46b36fbd85ac11142b44a",
+  "source_topology_audit_sha256": "546fe4a3f14063ab5e36a4f1c36a9f666d230d5943815fd6ab8aaa2b7b23a378",
+  "rows": 1120,
+  "snapshots": 3360,
+  "feature_inventory": {
+    "api_read_seconds": {
+      "all_nodes": 16612,
+      "target": 2370,
+      "target_kinds": [
+        "ConfigMap",
+        "DaemonSet",
+        "Gateway",
+        "HorizontalPodAutoscaler",
+        "Ingress",
+        "Namespace",
+        "NetworkPolicy",
+        "PersistentVolumeClaim",
+        "Role",
+        "RoleBinding",
+        "Secret",
+        "ServiceAccount",
+        "StatefulSet",
+        "StorageClass"
+      ],
+      "successive_node_observation_pairs": 11072
+    },
+    "cpu_ticks": {
+      "target_kinds": [],
+      "successive_node_observation_pairs": 0
+    },
+    "kubectl_read_seconds": {
+      "all_nodes": 1260,
+      "target": 450,
+      "target_kinds": [
+        "Deployment",
+        "KubernetesService",
+        "Pod"
+      ],
+      "successive_node_observation_pairs": 840
+    },
+    "routed_response_seconds": {
+      "all_nodes": 270,
+      "target": 135,
+      "target_kinds": [
+        "Route"
+      ],
+      "successive_node_observation_pairs": 180
+    },
+    "rss_bytes": {
+      "target_kinds": [],
+      "successive_node_observation_pairs": 0
+    },
+    "tcp_connect_seconds": {
+      "all_nodes": 1215,
+      "target": 405,
+      "target_kinds": [
+        "Application",
+        "Certificate",
+        "Task"
+      ],
+      "successive_node_observation_pairs": 810
+    },
+    "tls_handshake_seconds": {
+      "all_nodes": 1215,
+      "target": 405,
+      "target_kinds": [
+        "Application",
+        "Certificate",
+        "Task"
+      ],
+      "successive_node_observation_pairs": 810
+    }
+  },
+  "candidate_globally_missing_channels": [
+    "cpu_ticks",
+    "rss_bytes"
+  ],
+  "additional_explicit_topology_fields": {},
+  "verified_derived_edges": {
+    "CONTAINS": 1360,
+    "MOUNTED_BY": 20
+  },
+  "covered_rows": 790,
+  "topology_decision": "No evidence for additional owner, selector, scheduling or dependency edges.",
+  "co_generation_risk": "Probe presence and measurement type depend on sandbox scenarios. Test numeric transforms with graph removed and edges shuffled. Do not pass source paths, names, UUIDs, bundle/family IDs, telemetry feature-name tokens or gold labels as numeric inputs.",
+  "normalization_rule": "Any bundle-relative scaling uses only observations already available in each incident snapshot; never estimate moment statistics from other held-family rows."
+}

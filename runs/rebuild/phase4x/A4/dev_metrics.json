@@ -1,0 +1,2660 @@
+{
+  "P3_rounds": 2,
+  "a4_sha256": "82d258d7399f49db490dd52509d77f28e88e3856a750ee5c969aa55f5683128d",
+  "generated_at": "2026-12-05T12:11:12.684234+07:00",
+  "gnn3": "NOT RUN",
+  "kind": "NOT RUN",
+  "rounds_per_tool": 1,
+  "strata": {
+    "pooled": {
+      "chain": {
+        "paired_ci95": {
+          "edge_free": [
+            0.7775641025641026,
+            1.0
+          ],
+          "shuffled": [
+            0.5192307692307693,
+            0.7241379310344828
+          ],
+          "trivial": [
+            0.0,
+            0.6666666666666666
+          ]
+        },
+        "point": {
+          "edge_free": {
+            "all_three": 0,
+            "all_three_rate": 0.0,
+            "false_alerts": 11,
+            "fault_and_root": 0,
+            "fault_detected": 163,
+            "impact_given_first_two": null,
+            "impact_pass": 155,
+            "n": 168,
+            "root_correct": 0,
+            "root_given_detected": 0.0
+          },
+          "graph": {
+            "all_three": 156,
+            "all_three_rate": 0.9285714285714286,
+            "false_alerts": 11,
+            "fault_and_root": 156,
+            "fault_detected": 163,
+            "impact_given_first_two": 1.0,
+            "impact_pass": 157,
+            "n": 168,
+            "root_correct": 156,
+            "root_given_detected": 0.9570552147239264
+          },
+          "shuffled": {
+            "all_three": 49,
+            "all_three_rate": 0.2916666666666667,
+            "false_alerts": 11,
+            "fault_and_root": 50,
+            "fault_detected": 163,
+            "impact_given_first_two": 0.98,
+            "impact_pass": 160,
+            "n": 168,
+            "root_correct": 52,
+            "root_given_detected": 0.3067484662576687
+          },
+          "trivial": {
+            "all_three": 112,
+            "all_three_rate": 0.6666666666666666,
+            "false_alerts": 11,
+            "fault_and_root": 113,
+            "fault_detected": 163,
+            "impact_given_first_two": 0.9911504424778761,
+            "impact_pass": 112,
+            "n": 168,
+            "root_correct": 113,
+            "root_given_detected": 0.6932515337423313
+          }
+        }
+      },
+      "families": {
+        "multihop-quorum": 30,
+        "quorum-noisy-missing": 30,
+        "reply-corruption": 36,
+        "upstream-explicit-rejection": 36,
+        "upstream-response-delay": 36
+      },
+      "graph_provenance": "tier-A",
+      "random_root": {
+        "Hit@1": 0.3333333333333333,
+        "MRR": 0.6111111111111112
+      },
+      "rows": 168,
+      "tasks": {
+        "fault": {
+          "families": 5,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "ROC_AUC": [
+                -0.023880735292327253,
+                0.0
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "ROC_AUC": [
+                -0.022012985825331306,
+                1.1102230246251565e-16
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "ROC_AUC": [
+                -0.03103566529492474,
+                0.0
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "ROC_AUC": [
+                -0.031721536351166035,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "ROC_AUC": [
+                -0.04166666666666652,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "ROC_AUC": [
+                0.0,
+                0.011621315192743675
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "ROC_AUC": [
+                -0.03741522999001636,
+                0.0
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "ROC_AUC": [
+                -0.0231755424063117,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "ROC_AUC": [
+                -0.023880735292327253,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "ROC_AUC": [
+                -0.022012985825331306,
+                1.1102230246251565e-16
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "ROC_AUC": [
+                -0.07270233196159126,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "ROC_AUC": [
+                -0.03103566529492474,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "ROC_AUC": [
+                -0.023719707361682718,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "ROC_AUC": [
+                -0.06916298746560508,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "ROC_AUC": [
+                -0.031721536351166035,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "ROC_AUC": [
+                -0.054062739699759166,
+                0.0
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "ROC_AUC": [
+                -0.023880735292327253,
+                0.0
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "ROC_AUC": [
+                -0.022012985825331306,
+                1.1102230246251565e-16
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "ROC_AUC": [
+                -0.08041838134430734,
+                0.0
+              ]
+            }
+          },
+          "point": {
+            "P0.edge_free": {
+              "ROC_AUC": 0.9142219387755104
+            },
+            "P0.graph": {
+              "ROC_AUC": 0.9117594954648526
+            },
+            "P0.shuffled": {
+              "ROC_AUC": 0.914983701814059
+            },
+            "P2.edge_free": {
+              "ROC_AUC": 0.9391121031746033
+            },
+            "P2.graph": {
+              "ROC_AUC": 0.9229024943310659
+            },
+            "P2.shuffled": {
+              "ROC_AUC": 0.9164540816326531
+            },
+            "P3.edge_free": {
+              "ROC_AUC": 0.9350552721088435
+            },
+            "P3.graph": {
+              "ROC_AUC": 0.9170209750566893
+            },
+            "P3.shuffled": {
+              "ROC_AUC": 0.9294571995464852
+            },
+            "cascade.edge_free": {
+              "ROC_AUC": 0.9142219387755104
+            },
+            "cascade.graph": {
+              "ROC_AUC": 0.9117594954648526
+            },
+            "cascade.shuffled": {
+              "ROC_AUC": 0.914983701814059
+            },
+            "trivial": {
+              "ROC_AUC": 0.9523809523809524
+            }
+          }
+        },
+        "impact": {
+          "families": 5,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "AP": [
+                -0.01626772003020649,
+                0.00012084998485025312
+              ],
+              "AP_lift": [
+                -0.048621406498296604,
+                0.0004189466174767129
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "AP": [
+                -1.1102230246251565e-16,
+                0.017800267048694307
+              ],
+              "AP_lift": [
+                -4.440892098500626e-16,
+                0.06170759292588146
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "AP": [
+                -1.1102230246251565e-16,
+                0.008468598629728081
+              ],
+              "AP_lift": [
+                -4.440892098500626e-16,
+                0.0268638428170608
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "AP": [
+                -0.06472732107710688,
+                0.05166359729895664
+              ],
+              "AP_lift": [
+                -0.1982079921469766,
+                0.13317726809812047
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "AP": [
+                -0.024076710990859507,
+                0.0
+              ],
+              "AP_lift": [
+                -0.06206440825241222,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "AP": [
+                0.0,
+                0.022014231350031888
+              ],
+              "AP_lift": [
+                0.0,
+                0.07631600261994897
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "AP": [
+                -0.03933307247549778,
+                0.046907533805493506
+              ],
+              "AP_lift": [
+                -0.10139191639870493,
+                0.14092614375737833
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "AP": [
+                -0.06441826718402277,
+                0.032518204627279945
+              ],
+              "AP_lift": [
+                -0.1987763761120669,
+                0.08791298903414146
+              ]
+            },
+            "cascade.graph minus BFS_oracle_diagnostic": {
+              "AP": [
+                -0.048140521547012205,
+                0.09692972406914246
+              ],
+              "AP_lift": [
+                -0.1347934571179077,
+                0.336023046110165
+              ]
+            },
+            "cascade.graph minus BFS_predicted_root": {
+              "AP": [
+                0.0,
+                0.20112815734903067
+              ],
+              "AP_lift": [
+                0.0,
+                0.6972442843511728
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "AP": [
+                -0.013999499987060135,
+                0.010691332809616818
+              ],
+              "AP_lift": [
+                -0.04124808270993441,
+                0.033177512186362876
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "AP": [
+                -0.0018311504663699463,
+                0.012870307840724335
+              ],
+              "AP_lift": [
+                -0.004720298804912648,
+                0.05128372734501997
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "AP": [
+                -1.1102230246251565e-16,
+                0.032560917272589564
+              ],
+              "AP_lift": [
+                -4.440892098500626e-16,
+                0.11305864063504156
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "AP": [
+                -0.013999499987060135,
+                0.010691332809616818
+              ],
+              "AP_lift": [
+                -0.04124808270993441,
+                0.033177512186362876
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "AP": [
+                0.0,
+                0.019507342569415522
+              ],
+              "AP_lift": [
+                0.0,
+                0.07615560753284302
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "AP": [
+                -1.1102230246251565e-16,
+                0.04140058776797663
+              ],
+              "AP_lift": [
+                -4.440892098500626e-16,
+                0.15700559583831408
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "AP": [
+                -0.013138206443303657,
+                0.020858167256472382
+              ],
+              "AP_lift": [
+                -0.036786977164180445,
+                0.05840286692568997
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "AP": [
+                -0.05974736035363859,
+                0.05166359729895664
+              ],
+              "AP_lift": [
+                -0.1682543908261498,
+                0.13323704078872822
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "AP": [
+                -0.045355002265599076,
+                2.220446049250313e-16
+              ],
+              "AP_lift": [
+                -0.14872139824412756,
+                4.440892098500626e-16
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "AP": [
+                -0.01472015590835285,
+                0.010691332809616818
+              ],
+              "AP_lift": [
+                -0.042742548761670385,
+                0.033177512186362876
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "AP": [
+                -2.220446049250313e-16,
+                0.010411436674256369
+              ],
+              "AP_lift": [
+                -4.440892098500626e-16,
+                0.03278593116634232
+              ]
+            },
+            "cascade.graph minus prevalence": {
+              "AP": [
+                0.410056290716169,
+                0.6759259259259259
+              ],
+              "AP_lift": [
+                1.265206509503492,
+                2.0857143780649965
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "AP": [
+                0.0,
+                0.22519177209863217
+              ],
+              "AP_lift": [
+                0.0,
+                0.7806648161460914
+              ]
+            },
+            "cascade.graph minus trivial_composed": {
+              "AP": [
+                -0.04547177220867682,
+                0.3175479325604853
+              ],
+              "AP_lift": [
+                -0.11962883964178106,
+                1.1008328416249824
+              ]
+            }
+          },
+          "point": {
+            "BFS_oracle_diagnostic": {
+              "AP": 0.906055900621118,
+              "AP_lift": 2.5369564612533746,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "BFS_predicted_root": {
+              "AP": 0.8368224968897062,
+              "AP_lift": 2.3431029354272503,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P0.edge_free": {
+              "AP": 0.8805649882903982,
+              "AP_lift": 2.4655819084290616,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P0.graph": {
+              "AP": 0.8740389374376126,
+              "AP_lift": 2.4473089664769225,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P0.shuffled": {
+              "AP": 0.8677762134913649,
+              "AP_lift": 2.4297733398455112,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P2.edge_free": {
+              "AP": 0.8805649882903982,
+              "AP_lift": 2.4655819084290616,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P2.graph": {
+              "AP": 0.8703760109463758,
+              "AP_lift": 2.4370527725459863,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P2.shuffled": {
+              "AP": 0.8644676031388869,
+              "AP_lift": 2.4205092310794463,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P3.edge_free": {
+              "AP": 0.8808398056464549,
+              "AP_lift": 2.4663513970076743,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P3.graph": {
+              "AP": 0.9009462638744994,
+              "AP_lift": 2.522649478703948,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "P3.shuffled": {
+              "AP": 0.8962501720167828,
+              "AP_lift": 2.509500421815839,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "cascade.edge_free": {
+              "AP": 0.8805649882903982,
+              "AP_lift": 2.4655819084290616,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "cascade.graph": {
+              "AP": 0.8770656209062245,
+              "AP_lift": 2.455783679986983,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "cascade.shuffled": {
+              "AP": 0.8723546692175081,
+              "AP_lift": 2.4425930155730673,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "prevalence": {
+              "AP": 0.35714285714285715,
+              "AP_lift": 0.9999999761581427,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "trivial": {
+              "AP": 0.7969938335046249,
+              "AP_lift": 2.2315826806078727,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            },
+            "trivial_composed": {
+              "AP": 0.8444343646549528,
+              "AP_lift": 2.364416164661794,
+              "positives": 240,
+              "prevalence": 0.3571428656578064
+            }
+          }
+        },
+        "root": {
+          "families": 5,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "Hit@1": [
+                0.7775641025641026,
+                1.0
+              ],
+              "MRR": [
+                0.2653133903133904,
+                0.38888888888888906
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "Hit@1": [
+                0.46153846153846156,
+                0.7241379310344828
+              ],
+              "MRR": [
+                0.2510288065843621,
+                0.3955938697318008
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "Hit@1": [
+                -0.055608974358974377,
+                0.0
+              ],
+              "MRR": [
+                -0.04325142450142447,
+                0.0
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "Hit@1": [
+                -0.01851851851851849,
+                0.1858974358974359
+              ],
+              "MRR": [
+                -0.006172839506172867,
+                0.09401709401709402
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "Hit@1": [
+                0.833173076923077,
+                1.0
+              ],
+              "MRR": [
+                0.30856481481481485,
+                0.38888888888888906
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "Hit@1": [
+                0.5128205128205128,
+                0.7701149425287357
+              ],
+              "MRR": [
+                0.3086419753086419,
+                0.41666666666666663
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "Hit@1": [
+                0.16666666666666663,
+                0.9333333333333333
+              ],
+              "MRR": [
+                0.08760683760683752,
+                0.4666666666666667
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "Hit@1": [
+                0.2564102564102564,
+                0.9111111111111111
+              ],
+              "MRR": [
+                0.12393162393162405,
+                0.4555555555555556
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "Hit@1": [
+                0.7775641025641026,
+                1.0
+              ],
+              "MRR": [
+                0.2653133903133904,
+                0.38888888888888906
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "Hit@1": [
+                0.0,
+                0.0
+              ],
+              "MRR": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "Hit@1": [
+                0.46153846153846156,
+                0.7241379310344828
+              ],
+              "MRR": [
+                0.2510288065843621,
+                0.3955938697318008
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "Hit@1": [
+                0.7775641025641026,
+                1.0
+              ],
+              "MRR": [
+                0.2653133903133904,
+                0.38888888888888906
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "Hit@1": [
+                -0.055608974358974377,
+                0.0
+              ],
+              "MRR": [
+                -0.04325142450142447,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "Hit@1": [
+                0.4551282051282052,
+                0.7701149425287357
+              ],
+              "MRR": [
+                0.26543209876543206,
+                0.41666666666666663
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "Hit@1": [
+                0.28205128205128205,
+                0.9333333333333333
+              ],
+              "MRR": [
+                0.14743589743589758,
+                0.4666666666666667
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "Hit@1": [
+                -0.01851851851851849,
+                0.1858974358974359
+              ],
+              "MRR": [
+                -0.006172839506172867,
+                0.09401709401709402
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "Hit@1": [
+                0.31410256410256415,
+                0.9111111111111111
+              ],
+              "MRR": [
+                0.15705128205128205,
+                0.4555555555555556
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "Hit@1": [
+                0.7775641025641026,
+                1.0
+              ],
+              "MRR": [
+                0.2653133903133904,
+                0.38888888888888906
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "Hit@1": [
+                0.46153846153846156,
+                0.7241379310344828
+              ],
+              "MRR": [
+                0.2510288065843621,
+                0.3955938697318008
+              ]
+            },
+            "cascade.graph minus conditional_prior": {
+              "Hit@1": [
+                0.44423076923076926,
+                0.6666666666666667
+              ],
+              "MRR": [
+                0.2653133903133903,
+                0.38888888888888895
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "Hit@1": [
+                0.0,
+                0.6602564102564104
+              ],
+              "MRR": [
+                0.0,
+                0.2451923076923077
+              ]
+            }
+          },
+          "point": {
+            "P0.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111109,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P0.graph": {
+              "Hit@1": 0.9285714285714286,
+              "MRR": 0.9603174603174603,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P0.shuffled": {
+              "Hit@1": 0.30952380952380953,
+              "MRR": 0.6195436507936508,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111109,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.graph": {
+              "Hit@1": 0.9464285714285714,
+              "MRR": 0.9742063492063492,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.shuffled": {
+              "Hit@1": 0.2976190476190476,
+              "MRR": 0.6036706349206349,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.edge_free": {
+              "Hit@1": 0.2976190476190476,
+              "MRR": 0.6418650793650794,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.graph": {
+              "Hit@1": 0.875,
+              "MRR": 0.9325396825396824,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.shuffled": {
+              "Hit@1": 0.30357142857142855,
+              "MRR": 0.6478174603174602,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111109,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.graph": {
+              "Hit@1": 0.9285714285714286,
+              "MRR": 0.9603174603174603,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.shuffled": {
+              "Hit@1": 0.30952380952380953,
+              "MRR": 0.6195436507936508,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "conditional_prior": {
+              "Hit@1": 0.3333333333333333,
+              "MRR": 0.611111111111111,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "trivial": {
+              "Hit@1": 0.6726190476190477,
+              "MRR": 0.8715277777777777,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            }
+          }
+        }
+      }
+    },
+    "v4": {
+      "chain": {
+        "paired_ci95": {
+          "edge_free": [
+            1.0,
+            1.0
+          ],
+          "shuffled": [
+            0.6388888888888888,
+            0.75
+          ],
+          "trivial": [
+            0.0,
+            0.0
+          ]
+        },
+        "point": {
+          "edge_free": {
+            "all_three": 0,
+            "all_three_rate": 0.0,
+            "false_alerts": 0,
+            "fault_and_root": 0,
+            "fault_detected": 108,
+            "impact_given_first_two": null,
+            "impact_pass": 108,
+            "n": 108,
+            "root_correct": 0,
+            "root_given_detected": 0.0
+          },
+          "graph": {
+            "all_three": 108,
+            "all_three_rate": 1.0,
+            "false_alerts": 0,
+            "fault_and_root": 108,
+            "fault_detected": 108,
+            "impact_given_first_two": 1.0,
+            "impact_pass": 108,
+            "n": 108,
+            "root_correct": 108,
+            "root_given_detected": 1.0
+          },
+          "shuffled": {
+            "all_three": 35,
+            "all_three_rate": 0.32407407407407407,
+            "false_alerts": 0,
+            "fault_and_root": 35,
+            "fault_detected": 108,
+            "impact_given_first_two": 1.0,
+            "impact_pass": 108,
+            "n": 108,
+            "root_correct": 35,
+            "root_given_detected": 0.32407407407407407
+          },
+          "trivial": {
+            "all_three": 108,
+            "all_three_rate": 1.0,
+            "false_alerts": 0,
+            "fault_and_root": 108,
+            "fault_detected": 108,
+            "impact_given_first_two": 1.0,
+            "impact_pass": 108,
+            "n": 108,
+            "root_correct": 108,
+            "root_given_detected": 1.0
+          }
+        }
+      },
+      "families": {
+        "reply-corruption": 36,
+        "upstream-explicit-rejection": 36,
+        "upstream-response-delay": 36
+      },
+      "graph_provenance": "tier-A",
+      "random_root": {
+        "Hit@1": 0.3333333333333333,
+        "MRR": 0.6111111111111112
+      },
+      "rows": 108,
+      "tasks": {
+        "fault": {
+          "families": 3,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "ROC_AUC": [
+                0.0,
+                1.1102230246251565e-16
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "ROC_AUC": [
+                0.0,
+                1.1102230246251565e-16
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "point": {
+            "P0.edge_free": {
+              "ROC_AUC": 1.0
+            },
+            "P0.graph": {
+              "ROC_AUC": 1.0
+            },
+            "P0.shuffled": {
+              "ROC_AUC": 1.0
+            },
+            "P2.edge_free": {
+              "ROC_AUC": 1.0
+            },
+            "P2.graph": {
+              "ROC_AUC": 1.0
+            },
+            "P2.shuffled": {
+              "ROC_AUC": 1.0
+            },
+            "P3.edge_free": {
+              "ROC_AUC": 1.0
+            },
+            "P3.graph": {
+              "ROC_AUC": 1.0
+            },
+            "P3.shuffled": {
+              "ROC_AUC": 0.9999999999999999
+            },
+            "cascade.edge_free": {
+              "ROC_AUC": 1.0
+            },
+            "cascade.graph": {
+              "ROC_AUC": 1.0
+            },
+            "cascade.shuffled": {
+              "ROC_AUC": 1.0
+            },
+            "trivial": {
+              "ROC_AUC": 1.0
+            }
+          }
+        },
+        "impact": {
+          "families": 3,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "AP": [
+                0.0,
+                1.1102230246251565e-16
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "AP": [
+                0.0,
+                0.0971428571428572
+              ],
+              "AP_lift": [
+                0.0,
+                0.23314286270141604
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "AP": [
+                0.0,
+                1.1102230246251565e-16
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "AP": [
+                -0.0971428571428572,
+                0.0
+              ],
+              "AP_lift": [
+                -0.23314286270141604,
+                0.0
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "AP": [
+                -0.0971428571428572,
+                1.1102230246251565e-16
+              ],
+              "AP_lift": [
+                -0.23314286270141604,
+                0.0
+              ]
+            },
+            "cascade.graph minus BFS_oracle_diagnostic": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus BFS_predicted_root": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "AP": [
+                0.0,
+                1.1102230246251565e-16
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "AP": [
+                0.0,
+                1.1102230246251565e-16
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "AP": [
+                0.0,
+                1.1102230246251565e-16
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "AP": [
+                0.0,
+                0.0971428571428572
+              ],
+              "AP_lift": [
+                0.0,
+                0.23314286270141604
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "AP": [
+                0.0,
+                1.1102230246251565e-16
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "AP": [
+                0.0,
+                1.1102230246251565e-16
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus prevalence": {
+              "AP": [
+                0.5833333333333333,
+                0.5833333333333333
+              ],
+              "AP_lift": [
+                1.4000000333786018,
+                1.4000000333786018
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus trivial_composed": {
+              "AP": [
+                0.0,
+                0.0
+              ],
+              "AP_lift": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "point": {
+            "BFS_oracle_diagnostic": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "BFS_predicted_root": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P0.edge_free": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P0.graph": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P0.shuffled": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P2.edge_free": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P2.graph": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P2.shuffled": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P3.edge_free": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P3.graph": {
+              "AP": 0.9877124183006536,
+              "AP_lift": 2.370509860438928,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "P3.shuffled": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "cascade.edge_free": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "cascade.graph": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "cascade.shuffled": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "prevalence": {
+              "AP": 0.4166666666666667,
+              "AP_lift": 1.0000000238418585,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "trivial": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            },
+            "trivial_composed": {
+              "AP": 1.0,
+              "AP_lift": 2.4000000572204603,
+              "positives": 180,
+              "prevalence": 0.4166666567325592
+            }
+          }
+        },
+        "root": {
+          "families": 3,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "Hit@1": [
+                1.0,
+                1.0
+              ],
+              "MRR": [
+                0.38888888888888906,
+                0.38888888888888906
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "Hit@1": [
+                0.6388888888888888,
+                0.75
+              ],
+              "MRR": [
+                0.3472222222222223,
+                0.40509259259259256
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "Hit@1": [
+                0.0,
+                0.0
+              ],
+              "MRR": [
+                0.0,
+                0.0
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "Hit@1": [
+                0.0,
+                0.0
+              ],
+              "MRR": [
+                0.0,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "Hit@1": [
+                1.0,
+                1.0
+              ],
+              "MRR": [
+                0.38888888888888906,
+                0.38888888888888906
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "Hit@1": [
+                0.5833333333333333,
+                0.8333333333333334
+              ],
+              "MRR": [
+                0.34259259259259256,
+                0.44212962962962965
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "Hit@1": [
+                0.6666666666666667,
+                1.0
+              ],
+              "MRR": [
+                0.33333333333333337,
+                0.5
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "Hit@1": [
+                0.5555555555555556,
+                1.0
+              ],
+              "MRR": [
+                0.2777777777777778,
+                0.5
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "Hit@1": [
+                1.0,
+                1.0
+              ],
+              "MRR": [
+                0.38888888888888906,
+                0.38888888888888906
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "Hit@1": [
+                0.0,
+                0.0
+              ],
+              "MRR": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "Hit@1": [
+                0.6388888888888888,
+                0.75
+              ],
+              "MRR": [
+                0.3472222222222223,
+                0.40509259259259256
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "Hit@1": [
+                1.0,
+                1.0
+              ],
+              "MRR": [
+                0.38888888888888906,
+                0.38888888888888906
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "Hit@1": [
+                0.0,
+                0.0
+              ],
+              "MRR": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "Hit@1": [
+                0.5833333333333333,
+                0.8333333333333334
+              ],
+              "MRR": [
+                0.34259259259259256,
+                0.44212962962962965
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "Hit@1": [
+                0.6666666666666667,
+                1.0
+              ],
+              "MRR": [
+                0.33333333333333337,
+                0.5
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "Hit@1": [
+                0.0,
+                0.0
+              ],
+              "MRR": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "Hit@1": [
+                0.5555555555555556,
+                1.0
+              ],
+              "MRR": [
+                0.2777777777777778,
+                0.5
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "Hit@1": [
+                1.0,
+                1.0
+              ],
+              "MRR": [
+                0.38888888888888906,
+                0.38888888888888906
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "Hit@1": [
+                0.6388888888888888,
+                0.75
+              ],
+              "MRR": [
+                0.3472222222222223,
+                0.40509259259259256
+              ]
+            },
+            "cascade.graph minus conditional_prior": {
+              "Hit@1": [
+                0.6666666666666667,
+                0.6666666666666667
+              ],
+              "MRR": [
+                0.38888888888888884,
+                0.38888888888888906
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "Hit@1": [
+                0.0,
+                0.0
+              ],
+              "MRR": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "point": {
+            "P0.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111109,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P0.graph": {
+              "Hit@1": 1.0,
+              "MRR": 1.0,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P0.shuffled": {
+              "Hit@1": 0.32407407407407407,
+              "MRR": 0.6180555555555556,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111109,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.graph": {
+              "Hit@1": 1.0,
+              "MRR": 1.0,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.shuffled": {
+              "Hit@1": 0.3148148148148148,
+              "MRR": 0.6072530864197531,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.edge_free": {
+              "Hit@1": 0.1111111111111111,
+              "MRR": 0.5555555555555556,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.graph": {
+              "Hit@1": 1.0,
+              "MRR": 1.0,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.shuffled": {
+              "Hit@1": 0.14814814814814814,
+              "MRR": 0.5740740740740741,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111109,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.graph": {
+              "Hit@1": 1.0,
+              "MRR": 1.0,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.shuffled": {
+              "Hit@1": 0.32407407407407407,
+              "MRR": 0.6180555555555556,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "conditional_prior": {
+              "Hit@1": 0.3333333333333333,
+              "MRR": 0.6111111111111112,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "trivial": {
+              "Hit@1": 1.0,
+              "MRR": 1.0,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            }
+          }
+        }
+      }
+    },
+    "v5": {
+      "chain": {
+        "paired_ci95": {
+          "edge_free": [
+            0.6,
+            1.0
+          ],
+          "shuffled": [
+            0.4,
+            0.7333333333333333
+          ],
+          "trivial": [
+            0.4666666666666667,
+            1.0
+          ]
+        },
+        "point": {
+          "edge_free": {
+            "all_three": 0,
+            "all_three_rate": 0.0,
+            "false_alerts": 11,
+            "fault_and_root": 0,
+            "fault_detected": 55,
+            "impact_given_first_two": null,
+            "impact_pass": 47,
+            "n": 60,
+            "root_correct": 0,
+            "root_given_detected": 0.0
+          },
+          "graph": {
+            "all_three": 48,
+            "all_three_rate": 0.8,
+            "false_alerts": 11,
+            "fault_and_root": 48,
+            "fault_detected": 55,
+            "impact_given_first_two": 1.0,
+            "impact_pass": 49,
+            "n": 60,
+            "root_correct": 48,
+            "root_given_detected": 0.8727272727272727
+          },
+          "shuffled": {
+            "all_three": 14,
+            "all_three_rate": 0.23333333333333334,
+            "false_alerts": 11,
+            "fault_and_root": 15,
+            "fault_detected": 55,
+            "impact_given_first_two": 0.9333333333333333,
+            "impact_pass": 52,
+            "n": 60,
+            "root_correct": 17,
+            "root_given_detected": 0.2727272727272727
+          },
+          "trivial": {
+            "all_three": 4,
+            "all_three_rate": 0.06666666666666667,
+            "false_alerts": 11,
+            "fault_and_root": 5,
+            "fault_detected": 55,
+            "impact_given_first_two": 0.8,
+            "impact_pass": 4,
+            "n": 60,
+            "root_correct": 5,
+            "root_given_detected": 0.09090909090909091
+          }
+        }
+      },
+      "families": {
+        "multihop-quorum": 30,
+        "quorum-noisy-missing": 30
+      },
+      "graph_provenance": "tier-A",
+      "random_root": {
+        "Hit@1": 0.3333333333333333,
+        "MRR": 0.6111111111111112
+      },
+      "rows": 60,
+      "tasks": {
+        "fault": {
+          "families": 2,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "ROC_AUC": [
+                -0.07722222222222219,
+                0.0
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "ROC_AUC": [
+                -0.06111111111111123,
+                0.0
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "ROC_AUC": [
+                -0.029444444444444606,
+                0.0
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "ROC_AUC": [
+                -0.08500000000000008,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "ROC_AUC": [
+                -0.02833333333333321,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "ROC_AUC": [
+                -0.027777777777777568,
+                0.0
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "ROC_AUC": [
+                -0.04138888888888892,
+                0.0
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "ROC_AUC": [
+                -0.02749999999999997,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "ROC_AUC": [
+                -0.07722222222222219,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "ROC_AUC": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "ROC_AUC": [
+                -0.06111111111111123,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "ROC_AUC": [
+                -0.05777777777777782,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "ROC_AUC": [
+                -0.029444444444444606,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "ROC_AUC": [
+                -0.057222222222222174,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "ROC_AUC": [
+                -0.11722222222222223,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "ROC_AUC": [
+                -0.08500000000000008,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "ROC_AUC": [
+                -0.09499999999999997,
+                0.0
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "ROC_AUC": [
+                -0.07722222222222219,
+                0.0
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "ROC_AUC": [
+                -0.06111111111111123,
+                0.0
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "ROC_AUC": [
+                -0.07847222222222228,
+                0.0
+              ]
+            }
+          },
+          "point": {
+            "P0.edge_free": {
+              "ROC_AUC": 0.8075
+            },
+            "P0.graph": {
+              "ROC_AUC": 0.7881944444444443
+            },
+            "P0.shuffled": {
+              "ROC_AUC": 0.8034722222222223
+            },
+            "P2.edge_free": {
+              "ROC_AUC": 0.8026388888888889
+            },
+            "P2.graph": {
+              "ROC_AUC": 0.7955555555555555
+            },
+            "P2.shuffled": {
+              "ROC_AUC": 0.8025
+            },
+            "P3.edge_free": {
+              "ROC_AUC": 0.8508333333333333
+            },
+            "P3.graph": {
+              "ROC_AUC": 0.8094444444444444
+            },
+            "P3.shuffled": {
+              "ROC_AUC": 0.8369444444444444
+            },
+            "cascade.edge_free": {
+              "ROC_AUC": 0.8075
+            },
+            "cascade.graph": {
+              "ROC_AUC": 0.7881944444444443
+            },
+            "cascade.shuffled": {
+              "ROC_AUC": 0.8034722222222223
+            },
+            "trivial": {
+              "ROC_AUC": 0.8666666666666666
+            }
+          }
+        },
+        "impact": {
+          "families": 2,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "AP": [
+                0.0,
+                0.024266541315857704
+              ],
+              "AP_lift": [
+                0.0,
+                0.09706616526343081
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "AP": [
+                0.0,
+                0.02842634904084862
+              ],
+              "AP_lift": [
+                0.0,
+                0.11370539616339448
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "AP": [
+                0.0,
+                0.01801129270678603
+              ],
+              "AP_lift": [
+                0.0,
+                0.07204517082714412
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "AP": [
+                -0.02747907451971099,
+                0.0
+              ],
+              "AP_lift": [
+                -0.10991629807884395,
+                0.0
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "AP": [
+                -0.006854346929253241,
+                0.006255248609071673
+              ],
+              "AP_lift": [
+                -0.027417387717012964,
+                0.025020994436286692
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "AP": [
+                0.0,
+                0.03537230595142804
+              ],
+              "AP_lift": [
+                0.0,
+                0.14148922380571216
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "AP": [
+                0.0,
+                0.03197285217619561
+              ],
+              "AP_lift": [
+                0.0,
+                0.12789140870478244
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "AP": [
+                -0.06148118478030051,
+                0.0
+              ],
+              "AP_lift": [
+                -0.24592473912120205,
+                0.0
+              ]
+            },
+            "cascade.graph minus BFS_oracle_diagnostic": {
+              "AP": [
+                0.03572950641443795,
+                0.4
+              ],
+              "AP_lift": [
+                0.1429180256577518,
+                1.6
+              ]
+            },
+            "cascade.graph minus BFS_predicted_root": {
+              "AP": [
+                0.2998077064569706,
+                0.4
+              ],
+              "AP_lift": [
+                1.1992308258278823,
+                1.6
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "AP": [
+                0.0,
+                0.045882763119418746
+              ],
+              "AP_lift": [
+                0.0,
+                0.18353105247767498
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "AP": [
+                0.0,
+                0.021616221803561042
+              ],
+              "AP_lift": [
+                0.0,
+                0.08646488721424417
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "AP": [
+                0.0,
+                0.05004257084440966
+              ],
+              "AP_lift": [
+                0.0,
+                0.20017028337763865
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "AP": [
+                0.0,
+                0.045882763119418746
+              ],
+              "AP_lift": [
+                0.0,
+                0.18353105247767498
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "AP": [
+                0.0,
+                0.03962751451034707
+              ],
+              "AP_lift": [
+                0.0,
+                0.1585100580413883
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "AP": [
+                0.0,
+                0.07499982046177511
+              ],
+              "AP_lift": [
+                0.0,
+                0.29999928184710045
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "AP": [
+                0.0,
+                0.026109999460045663
+              ],
+              "AP_lift": [
+                0.0,
+                0.10443999784018265
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "AP": [
+                -0.005862852716149947,
+                0.0
+              ],
+              "AP_lift": [
+                -0.023451410864599787,
+                0.0
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "AP": [
+                -0.06734403749645046,
+                0.0
+              ],
+              "AP_lift": [
+                -0.26937614998580184,
+                0.0
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "AP": [
+                0.0,
+                0.045882763119418746
+              ],
+              "AP_lift": [
+                0.0,
+                0.18353105247767498
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "AP": [
+                -0.013147310571242188,
+                0.012787414863995594
+              ],
+              "AP_lift": [
+                -0.05258924228496875,
+                0.05114965945598238
+              ]
+            },
+            "cascade.graph minus prevalence": {
+              "AP": [
+                0.38572950641443793,
+                0.75
+              ],
+              "AP_lift": [
+                1.5429180256577517,
+                3.0
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "AP": [
+                0.26536893094676645,
+                0.4
+              ],
+              "AP_lift": [
+                1.0614757237870658,
+                1.6
+              ]
+            },
+            "cascade.graph minus trivial_composed": {
+              "AP": [
+                0.30834855403348554,
+                0.75
+              ],
+              "AP_lift": [
+                1.2333942161339422,
+                3.0
+              ]
+            }
+          },
+          "point": {
+            "BFS_oracle_diagnostic": {
+              "AP": 0.6,
+              "AP_lift": 2.4,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "BFS_predicted_root": {
+              "AP": 0.40739795918367344,
+              "AP_lift": 1.6295918367346938,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P0.edge_free": {
+              "AP": 0.6906679151061174,
+              "AP_lift": 2.7626716604244694,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P0.graph": {
+              "AP": 0.6917326951537478,
+              "AP_lift": 2.766930780614991,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P0.shuffled": {
+              "AP": 0.6701987768084596,
+              "AP_lift": 2.6807951072338385,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P2.edge_free": {
+              "AP": 0.6906679151061174,
+              "AP_lift": 2.7626716604244694,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P2.graph": {
+              "AP": 0.6838135681768641,
+              "AP_lift": 2.7352542727074565,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P2.shuffled": {
+              "AP": 0.6585697870599384,
+              "AP_lift": 2.6342791482397536,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P3.edge_free": {
+              "AP": 0.7009955331106468,
+              "AP_lift": 2.803982132442587,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P3.graph": {
+              "AP": 0.7088556018489511,
+              "AP_lift": 2.8354224073958045,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "P3.shuffled": {
+              "AP": 0.7237522412501401,
+              "AP_lift": 2.8950089650005606,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "cascade.edge_free": {
+              "AP": 0.6906679151061174,
+              "AP_lift": 2.7626716604244694,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "cascade.graph": {
+              "AP": 0.707205665640644,
+              "AP_lift": 2.828822662562576,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "cascade.shuffled": {
+              "AP": 0.6944182507766484,
+              "AP_lift": 2.7776730031065937,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "prevalence": {
+              "AP": 0.25,
+              "AP_lift": 1.0,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "trivial": {
+              "AP": 0.4418367346938776,
+              "AP_lift": 1.7673469387755103,
+              "positives": 60,
+              "prevalence": 0.25
+            },
+            "trivial_composed": {
+              "AP": 0.28869047619047616,
+              "AP_lift": 1.1547619047619047,
+              "positives": 60,
+              "prevalence": 0.25
+            }
+          }
+        },
+        "root": {
+          "families": 2,
+          "paired_ci95": {
+            "P0.graph minus P0.edge_free": {
+              "Hit@1": [
+                0.6,
+                1.0
+              ],
+              "MRR": [
+                0.16666666666666663,
+                0.38888888888888873
+              ]
+            },
+            "P0.graph minus P0.shuffled": {
+              "Hit@1": [
+                0.3,
+                0.7333333333333334
+              ],
+              "MRR": [
+                0.15555555555555578,
+                0.3777777777777779
+              ]
+            },
+            "P0.graph minus P2.graph": {
+              "Hit@1": [
+                -0.09999999999999998,
+                0.0
+              ],
+              "MRR": [
+                -0.07777777777777761,
+                0.0
+              ]
+            },
+            "P0.graph minus P3.graph": {
+              "Hit@1": [
+                -0.033333333333333326,
+                0.33333333333333337
+              ],
+              "MRR": [
+                -0.011111111111111072,
+                0.16666666666666663
+              ]
+            },
+            "P2.graph minus P2.edge_free": {
+              "Hit@1": [
+                0.7,
+                1.0
+              ],
+              "MRR": [
+                0.24444444444444424,
+                0.38888888888888873
+              ]
+            },
+            "P2.graph minus P2.shuffled": {
+              "Hit@1": [
+                0.39999999999999997,
+                0.7666666666666666
+              ],
+              "MRR": [
+                0.26111111111111107,
+                0.4
+              ]
+            },
+            "P3.graph minus P3.edge_free": {
+              "Hit@1": [
+                0.0,
+                0.033333333333333326
+              ],
+              "MRR": [
+                0.0,
+                0.02777777777777779
+              ]
+            },
+            "P3.graph minus P3.shuffled": {
+              "Hit@1": [
+                0.033333333333333326,
+                0.09999999999999998
+              ],
+              "MRR": [
+                0.011111111111111183,
+                0.050000000000000044
+              ]
+            },
+            "cascade.graph minus P0.edge_free": {
+              "Hit@1": [
+                0.6,
+                1.0
+              ],
+              "MRR": [
+                0.16666666666666663,
+                0.38888888888888873
+              ]
+            },
+            "cascade.graph minus P0.graph": {
+              "Hit@1": [
+                0.0,
+                0.0
+              ],
+              "MRR": [
+                0.0,
+                0.0
+              ]
+            },
+            "cascade.graph minus P0.shuffled": {
+              "Hit@1": [
+                0.3,
+                0.7333333333333334
+              ],
+              "MRR": [
+                0.15555555555555578,
+                0.3777777777777779
+              ]
+            },
+            "cascade.graph minus P2.edge_free": {
+              "Hit@1": [
+                0.6,
+                1.0
+              ],
+              "MRR": [
+                0.16666666666666663,
+                0.38888888888888873
+              ]
+            },
+            "cascade.graph minus P2.graph": {
+              "Hit@1": [
+                -0.09999999999999998,
+                0.0
+              ],
+              "MRR": [
+                -0.07777777777777761,
+                0.0
+              ]
+            },
+            "cascade.graph minus P2.shuffled": {
+              "Hit@1": [
+                0.3,
+                0.7666666666666666
+              ],
+              "MRR": [
+                0.18333333333333346,
+                0.4
+              ]
+            },
+            "cascade.graph minus P3.edge_free": {
+              "Hit@1": [
+                0.0,
+                0.33333333333333337
+              ],
+              "MRR": [
+                0.01666666666666672,
+                0.16666666666666663
+              ]
+            },
+            "cascade.graph minus P3.graph": {
+              "Hit@1": [
+                -0.033333333333333326,
+                0.33333333333333337
+              ],
+              "MRR": [
+                -0.011111111111111072,
+                0.16666666666666663
+              ]
+            },
+            "cascade.graph minus P3.shuffled": {
+              "Hit@1": [
+                0.0,
+                0.43333333333333335
+              ],
+              "MRR": [
+                1.1102230246251565e-16,
+                0.21666666666666667
+              ]
+            },
+            "cascade.graph minus cascade.edge_free": {
+              "Hit@1": [
+                0.6,
+                1.0
+              ],
+              "MRR": [
+                0.16666666666666663,
+                0.38888888888888873
+              ]
+            },
+            "cascade.graph minus cascade.shuffled": {
+              "Hit@1": [
+                0.3,
+                0.7333333333333334
+              ],
+              "MRR": [
+                0.15555555555555578,
+                0.3777777777777779
+              ]
+            },
+            "cascade.graph minus conditional_prior": {
+              "Hit@1": [
+                0.26666666666666666,
+                0.6666666666666667
+              ],
+              "MRR": [
+                0.16666666666666685,
+                0.38888888888888895
+              ]
+            },
+            "cascade.graph minus trivial": {
+              "Hit@1": [
+                0.43333333333333335,
+                1.0
+              ],
+              "MRR": [
+                0.10833333333333339,
+                0.38888888888888873
+              ]
+            }
+          },
+          "point": {
+            "P0.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111113,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P0.graph": {
+              "Hit@1": 0.8,
+              "MRR": 0.888888888888889,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P0.shuffled": {
+              "Hit@1": 0.2833333333333333,
+              "MRR": 0.6222222222222221,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111113,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.graph": {
+              "Hit@1": 0.85,
+              "MRR": 0.9277777777777777,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P2.shuffled": {
+              "Hit@1": 0.26666666666666666,
+              "MRR": 0.5972222222222222,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.edge_free": {
+              "Hit@1": 0.6333333333333333,
+              "MRR": 0.7972222222222224,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.graph": {
+              "Hit@1": 0.65,
+              "MRR": 0.8111111111111112,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "P3.shuffled": {
+              "Hit@1": 0.5833333333333334,
+              "MRR": 0.7805555555555556,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.edge_free": {
+              "Hit@1": 0.0,
+              "MRR": 0.6111111111111113,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.graph": {
+              "Hit@1": 0.8,
+              "MRR": 0.888888888888889,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "cascade.shuffled": {
+              "Hit@1": 0.2833333333333333,
+              "MRR": 0.6222222222222221,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "conditional_prior": {
+              "Hit@1": 0.3333333333333333,
+              "MRR": 0.611111111111111,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            },
+            "trivial": {
+              "Hit@1": 0.08333333333333333,
+              "MRR": 0.6402777777777778,
+              "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "outcome": "NO-GO: resource floor; partial bundles excluded from evaluation",
+  "incidents": 62,
+  "root_verified": 62,
+  "incidents_with_four_impact_nodes": 62,
+  "downstream_node_labels": 248,
+  "measured_action_outcomes": 0,
+  "families": {
+    "reply-corruption": 36,
+    "reply-truncation": 26
+  },
+  "partition_counts": {
+    "dev": 36,
+    "sealed": 26
+  },
+  "dev_root_candidate_slot_counts": {
+    "reply-corruption": {
+      "1": 12,
+      "0": 12,
+      "2": 12
+    }
+  },
+  "ledger_sha256": "55d1fce817ff207010f895e90c6b3b13f72dbed02b4fc84c0db20bfe09e64f70",
+  "training": {
+    "GNN2": "NOT RUN",
+    "GNN-P": "NOT RUN",
+    "GNN3": "NOT RUN"
+  },
+  "verification": "Dev payload hashes and all partition checksum sidecars verified. No sealed payload read."
+}

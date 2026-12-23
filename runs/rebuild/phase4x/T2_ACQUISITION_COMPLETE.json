@@ -1,0 +1,18 @@
+{
+  "completed_at": "2026-12-05T09:38:27.307880+07:00",
+  "eligible": 144,
+  "by_split": {
+    "dev": 72,
+    "sealed": 72
+  },
+  "by_family": {
+    "container-process-stop": 24,
+    "listener-bind-mismatch": 24,
+    "loopback-bind-only": 24,
+    "connection-backlog-pressure": 24,
+    "backend-accept-delay": 24,
+    "persistent-client-session-reset": 24
+  },
+  "verification": "Dev payload hashes checked by training. Sealed payloads preserved; count uses the acquisition ledger and checksum sidecars.",
+  "scope": "Tier-A single-node fixture; families share server architecture but are isolated by namespace and object UID."
+}

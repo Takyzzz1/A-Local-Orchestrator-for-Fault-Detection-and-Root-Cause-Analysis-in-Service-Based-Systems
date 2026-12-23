@@ -1,0 +1,2 @@
+{"event": "started", "pid": 13728, "timestamp": "2026-12-05T09:21:53.577797+07:00", "scheduled": "14:30+07:00"}
+{"timestamp": "2026-12-05T10:10:00.104344+07:00", "event": "command_finished", "script": "summarize_phase4x.py", "args": ["--log"], "exit_code": 0}

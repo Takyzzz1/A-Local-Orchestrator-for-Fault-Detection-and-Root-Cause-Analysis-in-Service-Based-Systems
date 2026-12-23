@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-05T08:15:45.621314+07:00",
+  "is_scheduled_gate": false,
+  "docker_server": {
+    "exit": 0,
+    "output": "28.5.2"
+  },
+  "kind_node_ready": true,
+  "kind_cli_on_path": false,
+  "available_host_ram_bytes": 2293858304,
+  "disk_free_bytes": 12055691264,
+  "image_pull": "Not attempted while the resource gate is unmet",
+  "decision": "NO-GO",
+  "reasons": [
+    "Available host RAM below the 6 GB collection stop floor"
+  ]
+}

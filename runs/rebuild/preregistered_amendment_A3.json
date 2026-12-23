@@ -1,0 +1,36 @@
+{
+  "id": "A3",
+  "locked_at": "2026-12-05T11:11:08.598310+07:00",
+  "preregistered_v4_sha256": "d04ff85f6c895ace70ed03419e8119870415236298929e89415011ccddd502cc",
+  "ledger_sha256": "568ddf774802470496a99033517976f4752102dafb02916c46dc3671dbd47b20",
+  "reason": "V4 was assigned 3 development and 3 sealed families before acquisition. No V4 model result or sealed payload has been viewed.",
+  "amendments": {
+    "GNN2_GNNP_min_dev_families": 3,
+    "scope": "exploratory only; original >=4 gate not met; only 3 outer folds and wide or unstable family bootstrap intervals",
+    "root_primary": [
+      "Hit@1",
+      "MRR"
+    ],
+    "root_reference": "conditional prior and uniform random Hit@1=1/3, MRR=(1+1/2+1/3)/3",
+    "hit_at_3": "uninformative: exactly 3 candidates"
+  },
+  "unchanged": "V4 acquisition, split, lineage, no holdout tuning, resource and round limits.",
+  "paired_method_design": {
+    "methods": [
+      "P0 independent",
+      "P2 shared encoder",
+      "P3 fusion trained on family OOF logits"
+    ],
+    "heads": [
+      "fault phase",
+      "root",
+      "impact"
+    ],
+    "common_support": "two phase rows per incident; root and impact losses masked on normal rows; all methods use identical supervised denominators",
+    "graph": "directed measured dependency with reverse message edges shared across methods; GNN-P uses known injector root only in standalone oracle comparison; multi-head impact uses symptoms without gold root input",
+    "budget": "one fixed 3-seed round; 55 AdamW epochs per estimator and 55 epochs for OOF fusion; no search. P3 cross-fitting adds fits.",
+    "loss_weights": "one per head, mean of supported head losses; proportions measured at labeled examples",
+    "cutoff": "baseline and symptomatic observations before each own cutoff; impact outcomes from only post-cutoff probes"
+  },
+  "freeze": "14:30 Vietnam time; one-time T3 with verified hashes."
+}

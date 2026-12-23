@@ -1,0 +1,26 @@
+{
+  "action_outcomes": 0,
+  "additional": 154,
+  "completed_at": "2026-12-05T11:08:14.480557+07:00",
+  "disk": 18479943680,
+  "downstream_node_labels": 864,
+  "families": {
+    "reply-corruption": 36,
+    "reply-truncation": 36,
+    "upstream-empty-response": 36,
+    "upstream-explicit-rejection": 36,
+    "upstream-request-drop": 36,
+    "upstream-response-delay": 36
+  },
+  "ledger_sha256": "568ddf774802470496a99033517976f4752102dafb02916c46dc3671dbd47b20",
+  "preregistered_v4_sha256": "d04ff85f6c895ace70ed03419e8119870415236298929e89415011ccddd502cc",
+  "ram": 4457074688,
+  "root_verified": 216,
+  "splits": {
+    "dev": 108,
+    "sealed": 108
+  },
+  "status": "completed",
+  "total": 216,
+  "v4_training": "NOT RUN; locked V4 has at most three dev families"
+}

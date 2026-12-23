@@ -1,0 +1,90 @@
+{
+  "time": "2026-12-05T08:24:05.262888+07:00",
+  "volume_free_bytes": 8495099904,
+  "development": [
+    {
+      "name": "drop_missing",
+      "status": "REJECTED",
+      "kind_raw_accuracy": 0.0026785714285714286,
+      "fault_auc": 0.5289918207681366,
+      "fault_paired_delta_ci": [
+        -0.038472757584177494,
+        0.011085828638972412
+      ],
+      "fault_fraction_removed": null,
+      "artifact": "runs/rebuild/phase4x/drop_missing/metrics.json"
+    },
+    {
+      "name": "causal_center",
+      "status": "PENDING"
+    },
+    {
+      "name": "dynamics",
+      "status": "PENDING"
+    },
+    {
+      "name": "ssl",
+      "status": "REJECTED",
+      "kind_raw_accuracy": 0.026785714285714284,
+      "fault_auc": 0.5463709103840684,
+      "fault_paired_delta_ci": [
+        -0.027375482578154735,
+        0.04922752372537657
+      ],
+      "fault_fraction_removed": -0.08446808510635395,
+      "artifact": "runs/rebuild/phase4x/ssl/metrics.json"
+    },
+    {
+      "name": "dro",
+      "status": "PENDING"
+    },
+    {
+      "name": "hierarchy",
+      "status": "PENDING"
+    },
+    {
+      "name": "asha",
+      "status": "PENDING"
+    },
+    {
+      "name": "p2",
+      "status": "COMPARISON",
+      "kind_raw_accuracy": 0.011607142857142858,
+      "fault_auc": 0.49948079658605976,
+      "fault_paired_delta_ci": [
+        -0.11349181525965181,
+        0.00218741571189881
+      ],
+      "fault_fraction_removed": null,
+      "artifact": "runs/rebuild/phase4x/p2/metrics.json"
+    },
+    {
+      "name": "p3",
+      "status": "PENDING"
+    }
+  ],
+  "baseline_and_gates": {
+    "26r-lofo": {
+      "raw_kind_accuracy": 0.026785714285714284,
+      "raw_kind_macro_f1": 0.002954646181119811,
+      "fault_auc": 0.5380138691322902,
+      "far_at_0.01": 0.12162162162162163,
+      "recall_at_0.01": 0.11842105263157894,
+      "far_at_0.025": 0.12162162162162163,
+      "recall_at_0.025": 0.11842105263157894
+    },
+    "26r-a1": {
+      "raw_kind_accuracy": 0.15803571428571428,
+      "raw_kind_macro_f1": 0.019029478772273005,
+      "fault_auc": 0.5776706970128023,
+      "far_at_0.01": 0.016216216216216217,
+      "recall_at_0.01": 0.031578947368421054,
+      "far_at_0.025": 0.022972972972972974,
+      "recall_at_0.025": 0.039473684210526314
+    },
+    "temperature": null,
+    "sandbox": null,
+    "frozen": null,
+    "holdout": null
+  }
+}

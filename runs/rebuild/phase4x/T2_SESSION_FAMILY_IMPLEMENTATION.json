@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-12-05T09:32:09.131802+07:00",
+  "scope": "Sixth already registered mechanism only; no change to v3 family split or eligibility rule.",
+  "collector_sha256": "bbdedcbe4ef23d17e75860c221ce62d0c8fe91e7ef6d8308d66b5bb38920713b",
+  "family": "persistent-client-session-reset",
+  "partition": "dev",
+  "evidence": "Existing live client TCP session measured before and after acknowledged server-initiated disconnect. Separate namespace and independent UID set.",
+  "initial_collector_sha256": "bec862873f38aa8b40cabb436d2b55f0a08385695466525adcd1fa9abcf1e92f",
+  "retry_reason": "Initial run aborted before the first injection because host-side time import was missing."
+}

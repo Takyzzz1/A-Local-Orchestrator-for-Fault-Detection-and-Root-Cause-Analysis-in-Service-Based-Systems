@@ -1,0 +1,64 @@
+{
+  "graph_provenance": "tier-derived-from-verified-file",
+  "change": "causal_center",
+  "metrics": {
+    "kind": {
+      "baseline": {
+        "graph": 0.026785714285714284,
+        "edge_free": 0.026785714285714284,
+        "shuffled": 0.026785714285714284
+      },
+      "candidate": {
+        "graph": 0.026785714285714284,
+        "edge_free": 0.026785714285714284,
+        "shuffled": 0.026785714285714284
+      },
+      "paired_delta": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.0,
+        "edge_free": 0.0,
+        "shuffled": 0.0
+      },
+      "fraction_of_gain_removed_by_both_controls": null,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": "Raw kind accuracy is diagnostic. Hybrid acceptance requires valid resolver coverage."
+    },
+    "fault": {
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.546977240398293,
+        "edge_free": 0.5143207681365576,
+        "shuffled": 0.5370039118065435
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.018600002902634232,
+          0.040238106943740505
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.008963371266002773,
+        "edge_free": 0.009651493598862082,
+        "shuffled": 0.03196479374110961
+      },
+      "fraction_of_gain_removed_by_both_controls": -2.566157508430904,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    }
+  },
+  "oof_sha256": "e7bdf5b5365c14faca4d4096948145e12f75d082e9c8193cb6acf827c199fd3d",
+  "operating_points": "Not selected by these rounds. Run nested FAR calibration before any accepted configuration is frozen."
+}

@@ -1,0 +1,39 @@
+{
+  "cluster": "kind-logrca-t2",
+  "kind": "kind v0.27.0 go1.23.6 windows/amd64",
+  "kubectl": {
+    "clientVersion": {
+      "major": "1",
+      "minor": "34",
+      "gitVersion": "v1.34.1",
+      "gitCommit": "93248f9ae092f571eb870b7664c534bfc7d00f03",
+      "gitTreeState": "clean",
+      "buildDate": "2025-09-09T19:44:50Z",
+      "goVersion": "go1.24.6",
+      "compiler": "gc",
+      "platform": "windows/amd64"
+    },
+    "kustomizeVersion": "v5.7.1",
+    "serverVersion": {
+      "major": "1",
+      "minor": "32",
+      "gitVersion": "v1.32.2",
+      "gitCommit": "67a30c0adcf52bd3f56ff0893ce19966be12991f",
+      "gitTreeState": "clean",
+      "buildDate": "2025-02-12T21:19:47Z",
+      "goVersion": "go1.23.6",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    }
+  },
+  "node_image": "kindest/node:v1.32.2@sha256:f226345927d7e348497136874b6d207e0b32cc52154ad8323129352923a3142f",
+  "node_image_id": "sha256:f226345927d7e348497136874b6d207e0b32cc52154ad8323129352923a3142f",
+  "created_at": "2026-12-05T02:23:08Z",
+  "verified_at": "2026-12-05T09:25:17.472516+07:00",
+  "node_uid": "d7726998-f7fc-4b35-b337-0cd1d21e9598",
+  "runtime": "containerd://2.0.2",
+  "workload_image_digest": "sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20",
+  "workload_image_bytes": 18052454,
+  "workload_tag": "logrca-t2-fixture:py312",
+  "graph_provenance": "tier-A"
+}

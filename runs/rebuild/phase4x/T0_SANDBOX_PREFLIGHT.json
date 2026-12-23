@@ -1,0 +1,15 @@
+{
+    "checked_at":  "2026-12-05T08:14:25.5113932+07:00",
+    "docker_server":  "28.5.2",
+    "kind_on_path":  false,
+    "active_context":  "kind-logrca-gnn0-train",
+    "ready_node_probe":  "node/kind-control-plane",
+    "ready_node_probe_exit":  0,
+    "disk_free_bytes":  11769733120,
+    "ram_free_kib":  2709688,
+    "disk_go_minimum_bytes":  10000000000,
+    "collection_stop_ram_minimum_bytes":  6000000000,
+    "collection_stop_disk_minimum_bytes":  6000000000,
+    "image_pull_attempted":  false,
+    "decision":  "NO-GO"
+}

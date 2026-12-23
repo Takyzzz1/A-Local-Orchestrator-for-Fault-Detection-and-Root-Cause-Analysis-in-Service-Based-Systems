@@ -1,0 +1,93 @@
+{
+  "balanced_root": "10 per candidate, seeded order",
+  "base_collector_sha256": "e6cc0a7a1f9b0b55b31f080bf19a2c6841776b418fc1568f513e32b63131aa39",
+  "collection_vn": [
+    "11:40",
+    "12:45"
+  ],
+  "collector_sha256": "662b8ab18065f50ffb3c3a824625659c4b85dce0e7a3192018a6b4fe36f2f7fb",
+  "evaluation": "Separate pilot. Never pool with v4. New holdout remains sealed until an eligible model and scoring plan are locked.",
+  "families": {
+    "decoy-transient-witness": {
+      "down-0": [
+        "up-0"
+      ],
+      "down-1": [
+        "up-1"
+      ],
+      "down-2": [
+        "up-2"
+      ],
+      "down-3": [
+        "up-0",
+        "up-1",
+        "up-2"
+      ]
+    },
+    "multihop-quorum": {
+      "down-0": [
+        "mid-0"
+      ],
+      "down-1": [
+        "mid-1"
+      ],
+      "down-2": [
+        "mid-2"
+      ],
+      "down-3": [
+        "mid-0",
+        "mid-2"
+      ],
+      "mid-0": [
+        "up-0"
+      ],
+      "mid-1": [
+        "up-1"
+      ],
+      "mid-2": [
+        "up-2"
+      ]
+    },
+    "quorum-noisy-missing": {
+      "down-0": [
+        "up-0"
+      ],
+      "down-1": [
+        "up-1"
+      ],
+      "down-2": [
+        "up-2"
+      ],
+      "down-3": [
+        "up-2",
+        "up-1"
+      ]
+    }
+  },
+  "fault": "one injected primary root, negative pre-inject and positive post-inject phase",
+  "freeze_vn": "14:30",
+  "impact": "same v4 rule: both probes after cutoff are degraded, uncorrupted probes",
+  "reason": "V4 dev saturated simple rules; no sealed labels inspected",
+  "resource_floor_bytes": {
+    "disk": 6000000000,
+    "ram": 3000000000
+  },
+  "seed": 1505,
+  "split": {
+    "dev": [
+      "multihop-quorum",
+      "quorum-noisy-missing"
+    ],
+    "sealed": [
+      "decoy-transient-witness"
+    ]
+  },
+  "target_per_family": 30,
+  "telemetry": {
+    "all": "preserve raw observations for lineage, restrict benchmark inputs to observed_*",
+    "decoy-transient-witness": "random different backend briefly rejects requests only before cutoff; root sustained",
+    "multihop-quorum": "two-hop dependency path; downstream node 3 tolerates one degraded input",
+    "quorum-noisy-missing": "mask each available binary probe with p=.25; otherwise flip with p=.15"
+  },
+  "written_at": "2026-12-05T11:25:45.749229+07:00"
+}

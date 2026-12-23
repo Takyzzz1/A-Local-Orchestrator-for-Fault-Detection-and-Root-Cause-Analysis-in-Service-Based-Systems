@@ -1,0 +1,7 @@
+{
+  "graph_provenance": "tier-A",
+  "n": 72,
+  "gatv2_hit_at_1_unique": 1.0,
+  "gatv2_hit_at_3": 1.0,
+  "conditional_endpoint_prior_hit_at_1": 1.0
+}

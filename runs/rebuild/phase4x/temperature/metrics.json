@@ -1,0 +1,105 @@
+{
+  "graph_provenance": "tier-derived-from-verified-file",
+  "folds": [
+    {
+      "held_family": "access",
+      "kind_temperature": 0.6869768237290445,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "config",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "controller",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "deployment",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "gateway",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "joint-hpa-namespace",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "joint-topology",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "pod",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "rbac",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "route",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "storage",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    },
+    {
+      "held_family": "tls",
+      "kind_temperature": 8.0,
+      "fault_temperature": 1.0594630943592949
+    }
+  ],
+  "seeds": [
+    1305,
+    1306,
+    1307
+  ],
+  "kind_nll": {
+    "raw": 16.16702533566015,
+    "temperature": 16.23694279995461
+  },
+  "fault_nll": {
+    "raw": 0.6378194784100407,
+    "temperature": 0.637401966263876
+  },
+  "risk_coverage": [
+    {
+      "nominal_coverage": 0.25,
+      "realized_coverage": 0.0026785714285714286,
+      "covered_error": 1.0,
+      "accuracy_abstain_is_wrong": 0.0
+    },
+    {
+      "nominal_coverage": 0.5,
+      "realized_coverage": 0.009821428571428571,
+      "covered_error": 1.0,
+      "accuracy_abstain_is_wrong": 0.0
+    },
+    {
+      "nominal_coverage": 0.75,
+      "realized_coverage": 0.3196428571428571,
+      "covered_error": 1.0,
+      "accuracy_abstain_is_wrong": 0.0
+    },
+    {
+      "nominal_coverage": 0.9,
+      "realized_coverage": 0.3196428571428571,
+      "covered_error": 1.0,
+      "accuracy_abstain_is_wrong": 0.0
+    }
+  ],
+  "scope": "Diagnostics. Resolver unavailable. No temperatures or gate selected for P0."
+}

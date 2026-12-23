@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-05T11:52:42.048026+07:00",
+  "development": {
+    "multihop-quorum": {
+      "direct_exact_signature_Hit@1": 0.0,
+      "fault_any_degraded_AUC": 1.0,
+      "impact_all_reachable_AP": 0.6,
+      "impact_nodes": 120,
+      "impact_positive": 30,
+      "masked_reachable_signature_Hit@1": 0.3333333333333333,
+      "root_counts_by_slot": {
+        "0": 10,
+        "1": 10,
+        "2": 10
+      },
+      "rows": 30
+    },
+    "quorum-noisy-missing": {
+      "direct_exact_signature_Hit@1": 0.16666666666666666,
+      "fault_any_degraded_AUC": 0.7333333333333334,
+      "impact_all_reachable_AP": 0.6,
+      "impact_nodes": 120,
+      "impact_positive": 30,
+      "masked_reachable_signature_Hit@1": 0.5333333333333333,
+      "root_counts_by_slot": {
+        "0": 10,
+        "1": 10,
+        "2": 10
+      },
+      "rows": 30
+    }
+  },
+  "manifest_sha256": "448c45e3d4da95a51689ff62e8a9c6117f02d0270acb0b926edc842f008a7fce",
+  "policy_sha256": "81f3779989e485409ece89f15bc9e4f03f54ea74c4fb4ae313c8cabf89bbeac0",
+  "sealed_ledger_counts": {
+    "decoy-transient-witness": 30
+  }
+}

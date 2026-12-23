@@ -1,0 +1,70 @@
+{
+  "graph_provenance": "26R tier-derived-from-verified-file plus tier-C auxiliary dev only",
+  "auxiliary_nodes": 12837,
+  "seeds": [
+    1305,
+    1306,
+    1307
+  ],
+  "feature_amendment_sha256": "f19646ffd5b421f42c3e5b2705883ca2f2069c5006e191af5405167a6d8e8d46",
+  "ssl_epochs": 6,
+  "metrics": {
+    "kind": {
+      "baseline": {
+        "graph": 0.026785714285714284,
+        "edge_free": 0.026785714285714284,
+        "shuffled": 0.026785714285714284
+      },
+      "candidate": {
+        "graph": 0.026785714285714284,
+        "edge_free": 0.026785714285714284,
+        "shuffled": 0.026785714285714284
+      },
+      "paired_delta": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.0,
+        "edge_free": 0.0,
+        "shuffled": 0.0
+      },
+      "fraction_of_gain_removed_by_both_controls": null,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": "Raw kind accuracy is diagnostic. Hybrid acceptance requires valid resolver coverage."
+    },
+    "fault": {
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5463709103840684,
+        "edge_free": 0.5009975106685632,
+        "shuffled": 0.5141020625889046
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.027375482578154735,
+          0.04922752372537657
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.008357041251778163,
+        "edge_free": -0.0036717638691322607,
+        "shuffled": 0.009062944523470673
+      },
+      "fraction_of_gain_removed_by_both_controls": -0.08446808510635395,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    }
+  },
+  "oof_sha256": "e1a2323b141e87fd906cc47fd1a1351415cc5fc2b6a2aa748ca6900dc41b9a8d"
+}

@@ -1,0 +1,40 @@
+{
+  "roots_by_candidate_slot_dev": {
+    "reply-corruption": {
+      "1": 12,
+      "0": 12,
+      "2": 12
+    },
+    "upstream-response-delay": {
+      "1": 12,
+      "0": 12,
+      "2": 12
+    },
+    "upstream-explicit-rejection": {
+      "2": 12,
+      "0": 12,
+      "1": 12
+    }
+  },
+  "incidents_by_family": {
+    "reply-corruption": 36,
+    "reply-truncation": 36,
+    "upstream-response-delay": 36,
+    "upstream-empty-response": 36,
+    "upstream-request-drop": 36,
+    "upstream-explicit-rejection": 36
+  },
+  "incidents_by_split": {
+    "dev": 108,
+    "sealed": 108
+  },
+  "total": 216,
+  "additional": 154,
+  "root_labels": 216,
+  "downstream_node_labels": 864,
+  "action_outcomes": 0,
+  "sealed_check": "Only metadata, sidecars and payload existence checked. Sealed payloads not loaded.",
+  "preregistered_v4_sha256": "d04ff85f6c895ace70ed03419e8119870415236298929e89415011ccddd502cc",
+  "ledger_sha256": "568ddf774802470496a99033517976f4752102dafb02916c46dc3671dbd47b20",
+  "training": "NOT RUN: 3 development families under locked v4; minimum 4 requested."
+}

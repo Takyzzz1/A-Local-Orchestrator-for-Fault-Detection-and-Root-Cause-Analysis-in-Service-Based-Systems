@@ -1,0 +1,35 @@
+{
+  "cluster": "kind-logrca-t2-v2",
+  "collector_sha256": "e6cc0a7a1f9b0b55b31f080bf19a2c6841776b418fc1568f513e32b63131aa39",
+  "created_at": "2026-12-05T03:20:44Z",
+  "fixture_image_digest": "sha256:a61cbd76a882645de7f91423329fe43a67eed60d7da24f9e5331414bb3618b20",
+  "graph_provenance": "tier-A",
+  "kind": "kind v0.27.0 go1.23.6 windows/amd64",
+  "kubectl": {
+    "clientVersion": {
+      "buildDate": "2025-09-09T19:44:50Z",
+      "compiler": "gc",
+      "gitCommit": "93248f9ae092f571eb870b7664c534bfc7d00f03",
+      "gitTreeState": "clean",
+      "gitVersion": "v1.34.1",
+      "goVersion": "go1.24.6",
+      "major": "1",
+      "minor": "34",
+      "platform": "windows/amd64"
+    },
+    "kustomizeVersion": "v5.7.1",
+    "serverVersion": {
+      "buildDate": "2025-02-12T21:19:47Z",
+      "compiler": "gc",
+      "gitCommit": "67a30c0adcf52bd3f56ff0893ce19966be12991f",
+      "gitTreeState": "clean",
+      "gitVersion": "v1.32.2",
+      "goVersion": "go1.23.6",
+      "major": "1",
+      "minor": "32",
+      "platform": "linux/amd64"
+    }
+  },
+  "node_image": "kindest/node:v1.32.2@sha256:f226345927d7e348497136874b6d207e0b32cc52154ad8323129352923a3142f",
+  "node_uid": "37bd7c0e-f381-4cb0-a09b-1d7074bf15fc"
+}

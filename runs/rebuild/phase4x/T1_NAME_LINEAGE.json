@@ -1,0 +1,10 @@
+{
+  "preregistered_sha256": "aa99a7be658c2f0b5c65230898a5c82fe17b130e1cb5e7e64a3fae1de67717f7",
+  "graph_provenance": "tier-derived-from-verified-file",
+  "rows": 1120,
+  "target_locator_rows": 790,
+  "direct_kind_or_kind_name_match_rows": 790,
+  "generated_path_marker_rows": 790,
+  "standalone_independently_observed_label_fields": 0,
+  "decision": "Reject locator name and label n-grams before model fitting; generator-shaped paths and direct type tokens violate the input rule."
+}

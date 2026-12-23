@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-05T11:40:42.602862+07:00",
+  "policy_sha256": "81f3779989e485409ece89f15bc9e4f03f54ea74c4fb4ae313c8cabf89bbeac0",
+  "collector_sha256": "d0fda6fd83dccc8e2b061d7b3deca7f2421020566b05020cd164c95f10bf1086",
+  "reason": "Kubernetes omits value for an empty DEPENDS variable. Accept omitted value as empty, and allow retry only into an empty dataset. First attempt wrote zero incidents. Split, labels, windows and topology unchanged."
+}

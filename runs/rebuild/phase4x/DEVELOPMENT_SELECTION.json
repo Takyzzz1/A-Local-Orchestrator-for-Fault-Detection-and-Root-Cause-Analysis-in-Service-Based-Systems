@@ -1,0 +1,187 @@
+{
+  "scope": "development-only preview; final selection at freeze",
+  "current_fault_variant": "p0",
+  "source_oof": "C:\\Users\\12050\\OneDrive\\Desktop\\LogRCA\\runs\\rebuild\\phase3c\\26r-lofo\\oof.csv",
+  "decisions": [
+    {
+      "candidate": {
+        "graph": 0.5289918207681366,
+        "edge_free": 0.49767603129445237,
+        "shuffled": 0.5025462304409672
+      },
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.038472757584177494,
+          0.011085828638972412
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": -0.009022048364153656,
+        "edge_free": -0.00699324324324313,
+        "shuffled": -0.0024928876244666442
+      },
+      "fraction_of_gain_removed_by_both_controls": null,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null,
+      "variant": "drop_missing"
+    },
+    {
+      "candidate": {
+        "graph": 0.546977240398293,
+        "edge_free": 0.5143207681365576,
+        "shuffled": 0.5370039118065435
+      },
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.018600002902634232,
+          0.040238106943740505
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.008963371266002773,
+        "edge_free": 0.009651493598862082,
+        "shuffled": 0.03196479374110961
+      },
+      "fraction_of_gain_removed_by_both_controls": -2.566157508430904,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null,
+      "variant": "causal_center"
+    },
+    {
+      "candidate": {
+        "graph": 0.5610561877667142,
+        "edge_free": 0.5333534850640114,
+        "shuffled": 0.5560526315789474
+      },
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.03032203917853754,
+          0.08260136047970384
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.023042318634423964,
+        "edge_free": 0.028684210526315868,
+        "shuffled": 0.051013513513513464
+      },
+      "fraction_of_gain_removed_by_both_controls": -1.2139053939347089,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null,
+      "variant": "dynamics"
+    },
+    {
+      "candidate": {
+        "graph": 0.5463709103840684,
+        "edge_free": 0.5009975106685632,
+        "shuffled": 0.5141020625889046
+      },
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.027375482578154735,
+          0.04922752372537657
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.008357041251778163,
+        "edge_free": -0.0036717638691322607,
+        "shuffled": 0.009062944523470673
+      },
+      "fraction_of_gain_removed_by_both_controls": -0.08446808510635395,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null,
+      "variant": "ssl"
+    },
+    {
+      "candidate": {
+        "graph": 0.5408499288762446,
+        "edge_free": 0.5085295163584638,
+        "shuffled": 0.5105565433854907
+      },
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.010977944643664774,
+          0.02805863667953118
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.0028360597439544,
+        "edge_free": 0.003860241820768273,
+        "shuffled": 0.005517425320056835
+      },
+      "fraction_of_gain_removed_by_both_controls": -0.9454545454545782,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null,
+      "variant": "dro"
+    },
+    {
+      "candidate": {
+        "graph": 0.5491269559032718,
+        "edge_free": 0.5098577524893315,
+        "shuffled": 0.5156756756756757
+      },
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "paired_delta": {
+        "ci95": [
+          0.0,
+          0.03476712152083826
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.01111308677098155,
+        "edge_free": 0.005188477951636017,
+        "shuffled": 0.010636557610241848
+      },
+      "fraction_of_gain_removed_by_both_controls": 0.04288000000000125,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null,
+      "variant": "asha"
+    }
+  ]
+}

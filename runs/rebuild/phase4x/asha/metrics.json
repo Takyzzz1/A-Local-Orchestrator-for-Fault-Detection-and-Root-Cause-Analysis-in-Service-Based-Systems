@@ -1,0 +1,1026 @@
+{
+  "graph_provenance": "tier-derived-from-verified-file",
+  "change": "asha",
+  "metrics": {
+    "kind": {
+      "baseline": {
+        "graph": 0.026785714285714284,
+        "edge_free": 0.026785714285714284,
+        "shuffled": 0.026785714285714284
+      },
+      "candidate": {
+        "graph": 0.026785714285714284,
+        "edge_free": 0.026785714285714284,
+        "shuffled": 0.026785714285714284
+      },
+      "paired_delta": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.0,
+        "edge_free": 0.0,
+        "shuffled": 0.0
+      },
+      "fraction_of_gain_removed_by_both_controls": null,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": "Raw kind accuracy is diagnostic. Hybrid acceptance requires valid resolver coverage."
+    },
+    "fault": {
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5491269559032718,
+        "edge_free": 0.5098577524893315,
+        "shuffled": 0.5156756756756757
+      },
+      "paired_delta": {
+        "ci95": [
+          0.0,
+          0.03476712152083826
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.01111308677098155,
+        "edge_free": 0.005188477951636017,
+        "shuffled": 0.010636557610241848
+      },
+      "fraction_of_gain_removed_by_both_controls": 0.04288000000000125,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    }
+  },
+  "seeds": [
+    1305,
+    1306,
+    1307
+  ],
+  "oof_sha256": "0e87f11c3486a3c5fdb715ac55b644c7b0c41fda921a85aa70377c22218b4a1b",
+  "candidate_configs": [
+    {
+      "hidden": 16,
+      "heads": 2,
+      "layers": 1,
+      "dropout": 0.1,
+      "residual": true,
+      "pooling": "mean"
+    },
+    {
+      "hidden": 24,
+      "heads": 2,
+      "layers": 1,
+      "dropout": 0.1,
+      "residual": true,
+      "pooling": "mean"
+    },
+    {
+      "hidden": 16,
+      "heads": 2,
+      "layers": 2,
+      "dropout": 0.1,
+      "residual": true,
+      "pooling": "last"
+    }
+  ],
+  "search_trace": [
+    {
+      "held_family": "access",
+      "task": "kind",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.025609756097560974,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.025609756097560974,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.02195121951219512,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.0,
+          "promoted": false
+        }
+      ]
+    },
+    {
+      "held_family": "access",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.5164219576719576,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5663955026455026,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.4636706349206349,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.5205555555555555,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.5410714285714285,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "config",
+      "task": "kind",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.027184466019417475,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.01262135922330097,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.02912621359223301,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.02912621359223301,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.02912621359223301,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.02912621359223301,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "config",
+      "task": "fault",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.4692689075630252,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5198130252100841,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.48609663865546215,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.5307773109243697,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.4754180672268908,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.4853613445378151,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "controller",
+      "task": "kind",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.02621359223300971,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.01262135922330097,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.02912621359223301,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.02912621359223301,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.02912621359223301,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.02912621359223301,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "controller",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.4755105042016807,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5268844537815126,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.47106932773109245,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.4817352941176471,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.492594537815126,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "deployment",
+      "task": "kind",
+      "chosen_trial": 2,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.031067961165048542,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.01262135922330097,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.02912621359223301,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.02912621359223301,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.02912621359223301,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "deployment",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.47784453781512604,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5370714285714285,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.4717289915966386,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.4827310924369749,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.48936554621848743,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "gateway",
+      "task": "kind",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.014272121788772598,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.014272121788772598,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.028544243577545196,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.028544243577545196,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.028544243577545196,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.028544243577545196,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "gateway",
+      "task": "fault",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.47548817798012577,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5294258913940216,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.47633174307186854,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.5365538146094172,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.4801358583779333,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.49346337958814646,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "joint-hpa-namespace",
+      "task": "kind",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.01981132075471698,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.014150943396226415,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.02830188679245283,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.02830188679245283,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.02830188679245283,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.02830188679245283,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "joint-hpa-namespace",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.4810615079365079,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5350972222222222,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.4767142857142857,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.48070634920634925,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.49502182539682543,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "joint-topology",
+      "task": "kind",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.014436958614051972,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.014436958614051972,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.028873917228103944,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.028873917228103944,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.028873917228103944,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.028873917228103944,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "joint-topology",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.48492306675806707,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5302013561393801,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.4626318354132426,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.4891517108664591,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.4982573361193931,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "pod",
+      "task": "kind",
+      "chosen_trial": 2,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.033962264150943396,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.014150943396226415,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.02830188679245283,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.02830188679245283,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.02830188679245283,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "pod",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.4859067460317461,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5320773809523809,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.4748015873015873,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.4906964285714286,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.4964007936507937,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "rbac",
+      "task": "kind",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.01981132075471698,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.002830188679245283,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.0,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.0,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.0,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "rbac",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.4964543650793651,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5376011904761905,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.45703373015873017,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.490609126984127,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.49736904761904766,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "route",
+      "task": "kind",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.03348837209302326,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.013953488372093023,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.04372093023255814,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.027906976744186046,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.027906976744186046,
+          "promoted": false
+        }
+      ]
+    },
+    {
+      "held_family": "route",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.4822477329731815,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5331603318541386,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.4736716187536175,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.49176538684159754,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.49451475979162646,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "storage",
+      "task": "kind",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.03333333333333333,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.014814814814814815,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.04351851851851852,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.027777777777777776,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.027777777777777776,
+          "promoted": false
+        }
+      ]
+    },
+    {
+      "held_family": "storage",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.4900829475308642,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5409317129629629,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.4783719135802469,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.501460262345679,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.5132677469135802,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "tls",
+      "task": "kind",
+      "chosen_trial": 1,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.0,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.012182741116751269,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.030456852791878174,
+          "promoted": true
+        },
+        {
+          "trial": 1,
+          "epochs": 12,
+          "score": 0.030456852791878174,
+          "promoted": null
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.030456852791878174,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.030456852791878174,
+          "promoted": null
+        }
+      ]
+    },
+    {
+      "held_family": "tls",
+      "task": "fault",
+      "chosen_trial": 0,
+      "rungs": [
+        {
+          "trial": 0,
+          "epochs": 4,
+          "score": 0.4969483352468427,
+          "promoted": true
+        },
+        {
+          "trial": 0,
+          "epochs": 12,
+          "score": 0.5442158438576349,
+          "promoted": null
+        },
+        {
+          "trial": 1,
+          "epochs": 4,
+          "score": 0.47462686567164175,
+          "promoted": false
+        },
+        {
+          "trial": 2,
+          "epochs": 4,
+          "score": 0.485187141216992,
+          "promoted": true
+        },
+        {
+          "trial": 2,
+          "epochs": 12,
+          "score": 0.49307462686567166,
+          "promoted": null
+        }
+      ]
+    }
+  ]
+}

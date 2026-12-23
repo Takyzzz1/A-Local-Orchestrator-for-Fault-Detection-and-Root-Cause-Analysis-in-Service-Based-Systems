@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-05T09:00:00.211585+07:00",
+  "is_scheduled_gate": true,
+  "docker_server": {
+    "exit": 0,
+    "output": "28.5.2"
+  },
+  "kind_node_ready": true,
+  "kind_cli_on_path": false,
+  "available_host_ram_bytes": 5127143424,
+  "disk_free_bytes": 9926320128,
+  "image_pull": "Not attempted in this read-only gate",
+  "decision": "NO-GO",
+  "reasons": [
+    "Disk already below the 10 GB post-pull GO minimum",
+    "Available host RAM below the 6 GB collection stop floor"
+  ]
+}

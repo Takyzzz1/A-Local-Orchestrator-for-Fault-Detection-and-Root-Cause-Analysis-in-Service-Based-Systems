@@ -1,0 +1,360 @@
+{
+  "method": "p3",
+  "graph_provenance": "tier-derived-from-verified-file",
+  "scope": "Two-tool diagnostic kind/fault; complete mentor four-tool comparison remains unavailable.",
+  "folds": [
+    {
+      "outer_family": "access",
+      "fit_rows": 820,
+      "held_rows": 300,
+      "inner_validation_families": [
+        [
+          "gateway",
+          "pod",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "rbac",
+          "storage"
+        ],
+        [
+          "controller",
+          "joint-hpa-namespace",
+          "joint-topology",
+          "route"
+        ]
+      ]
+    },
+    {
+      "outer_family": "config",
+      "fit_rows": 1030,
+      "held_rows": 90,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "joint-hpa-namespace",
+          "joint-topology",
+          "pod",
+          "tls"
+        ],
+        [
+          "controller",
+          "deployment",
+          "gateway",
+          "rbac",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "controller",
+      "fit_rows": 1030,
+      "held_rows": 90,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "joint-hpa-namespace",
+          "joint-topology",
+          "pod",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "gateway",
+          "rbac",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "deployment",
+      "fit_rows": 1030,
+      "held_rows": 90,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "joint-hpa-namespace",
+          "joint-topology",
+          "pod",
+          "tls"
+        ],
+        [
+          "config",
+          "controller",
+          "gateway",
+          "rbac",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "gateway",
+      "fit_rows": 1051,
+      "held_rows": 69,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "controller",
+          "joint-hpa-namespace",
+          "pod",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "joint-topology",
+          "rbac",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "joint-hpa-namespace",
+      "fit_rows": 1060,
+      "held_rows": 60,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "controller",
+          "gateway",
+          "pod",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "joint-topology",
+          "rbac",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "joint-topology",
+      "fit_rows": 1039,
+      "held_rows": 81,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "controller",
+          "joint-hpa-namespace",
+          "pod",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "gateway",
+          "rbac",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "pod",
+      "fit_rows": 1060,
+      "held_rows": 60,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "controller",
+          "gateway",
+          "rbac",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "joint-hpa-namespace",
+          "joint-topology",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "rbac",
+      "fit_rows": 1060,
+      "held_rows": 60,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "controller",
+          "gateway",
+          "pod",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "joint-hpa-namespace",
+          "joint-topology",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "route",
+      "fit_rows": 1075,
+      "held_rows": 45,
+      "inner_validation_families": [
+        [
+          "access",
+          "pod"
+        ],
+        [
+          "controller",
+          "gateway",
+          "rbac",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "joint-hpa-namespace",
+          "joint-topology",
+          "storage"
+        ]
+      ]
+    },
+    {
+      "outer_family": "storage",
+      "fit_rows": 1080,
+      "held_rows": 40,
+      "inner_validation_families": [
+        [
+          "access",
+          "pod"
+        ],
+        [
+          "controller",
+          "gateway",
+          "rbac",
+          "tls"
+        ],
+        [
+          "config",
+          "deployment",
+          "joint-hpa-namespace",
+          "joint-topology",
+          "route"
+        ]
+      ]
+    },
+    {
+      "outer_family": "tls",
+      "fit_rows": 985,
+      "held_rows": 135,
+      "inner_validation_families": [
+        [
+          "access",
+          "route"
+        ],
+        [
+          "config",
+          "controller",
+          "joint-hpa-namespace",
+          "rbac",
+          "storage"
+        ],
+        [
+          "deployment",
+          "gateway",
+          "joint-topology",
+          "pod"
+        ]
+      ]
+    }
+  ],
+  "seeds": [
+    1305,
+    1306,
+    1307
+  ],
+  "metrics": {
+    "kind": {
+      "baseline": {
+        "graph": 0.026785714285714284,
+        "edge_free": 0.026785714285714284,
+        "shuffled": 0.026785714285714284
+      },
+      "candidate": {
+        "graph": 0.026785714285714284,
+        "edge_free": 0.026785714285714284,
+        "shuffled": 0.026785714285714284
+      },
+      "paired_delta": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.0,
+        "edge_free": 0.0,
+        "shuffled": 0.0
+      },
+      "fraction_of_gain_removed_by_both_controls": null,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": "Raw kind accuracy is diagnostic. Hybrid acceptance requires valid resolver coverage."
+    },
+    "fault": {
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5106916785206259,
+        "edge_free": 0.5127613798008535,
+        "shuffled": 0.5119452347083926
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.06606977291312591,
+          0.005742424099948952
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": -0.0273221906116643,
+        "edge_free": 0.008092105263157956,
+        "shuffled": 0.006906116642958704
+      },
+      "fraction_of_gain_removed_by_both_controls": null,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    }
+  },
+  "oof_sha256": "965fab1734b159039a2280ee06a4408197243684d29d94529a47ffaebdb29d8d",
+  "far": "NOT RUN for this comparison. Do not substitute ranking AUC for realized FAR or validated hybrid accuracy."
+}

@@ -1,0 +1,275 @@
+{
+  "a3_sha256": "357d9ef260090871e311e8056c8c6df5e38dc2a8f88ac558321f833a735826eb",
+  "checkpoint_hashes": {
+    "seed-1305.pt": "4cf042201f844ee2c8987cad1103be275c4f07058ec7ea6a571e3dc76e780673",
+    "seed-1306.pt": "1282d837c46f7b37db81f489e81149b9490a5912eb643d969d8993bc9213ccb5",
+    "seed-1307.pt": "b81fa0a8470e17abc9df66d70e4394593efe372191aa8a22d03de50224bbbbd9"
+  },
+  "families": {
+    "reply-corruption": 36,
+    "upstream-explicit-rejection": 36,
+    "upstream-response-delay": 36
+  },
+  "gnn3": "NOT RUN: no action outcomes",
+  "kind": "NOT RUN: all seven graph vertices per incident are Kubernetes Pods",
+  "label_inventory": {
+    "fault_phase_rows": 216,
+    "fault_positive_rows": 108,
+    "impact_nodes": 432,
+    "incident_rows": 108,
+    "kind_records_pod_only": 756,
+    "positive_impact_nodes": 180,
+    "verified_root_rows": 108
+  },
+  "ledger_sha256": "568ddf774802470496a99033517976f4752102dafb02916c46dc3671dbd47b20",
+  "main_comparison": {
+    "fault": {
+      "paired_P0_minus": {
+        "P2": {
+          "ROC_AUC": [
+            0.0,
+            0.0
+          ]
+        },
+        "P3": {
+          "ROC_AUC": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "point": {
+        "P0": {
+          "ROC_AUC": 1.0
+        },
+        "P2": {
+          "ROC_AUC": 1.0
+        },
+        "P3": {
+          "ROC_AUC": 1.0
+        }
+      }
+    },
+    "impact": {
+      "paired_P0_minus": {
+        "P2": {
+          "AP": [
+            0.0,
+            0.0
+          ]
+        },
+        "P3": {
+          "AP": [
+            0.0,
+            0.03333333333333344
+          ]
+        }
+      },
+      "point": {
+        "P0": {
+          "AP": 1.0,
+          "AP_lift": 2.4000000572204603,
+          "positives": 180,
+          "prevalence": 0.4166666567325592
+        },
+        "P2": {
+          "AP": 1.0,
+          "AP_lift": 2.4000000572204603,
+          "positives": 180,
+          "prevalence": 0.4166666567325592
+        },
+        "P3": {
+          "AP": 0.9888888888888889,
+          "AP_lift": 2.373333389918011,
+          "positives": 180,
+          "prevalence": 0.4166666567325592
+        }
+      }
+    },
+    "root": {
+      "paired_P0_minus": {
+        "P2": {
+          "Hit@1": [
+            0.0,
+            0.0
+          ],
+          "MRR": [
+            0.0,
+            0.0
+          ]
+        },
+        "P3": {
+          "Hit@1": [
+            0.33333333333333337,
+            0.6666666666666667
+          ],
+          "MRR": [
+            0.16666666666666663,
+            0.38888888888888884
+          ]
+        }
+      },
+      "point": {
+        "P0": {
+          "Hit@1": 1.0,
+          "MRR": 1.0,
+          "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+        },
+        "P2": {
+          "Hit@1": 1.0,
+          "MRR": 1.0,
+          "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+        },
+        "P3": {
+          "Hit@1": 0.5555555555555556,
+          "MRR": 0.7407407407407407,
+          "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+        }
+      }
+    }
+  },
+  "root_uniform_random": {
+    "Hit@1": 0.3333333333333333,
+    "MRR": 0.611111111111111
+  },
+  "rounds_per_tool": 1,
+  "scope": "exploratory A3; original >=4 dev-family gate not met; 3 outer folds, wide/unstable intervals",
+  "seeds": [
+    1305,
+    1306,
+    1307
+  ],
+  "standalone": {
+    "fault": {
+      "paired_graph_minus": {
+        "edge_free": {
+          "ROC_AUC": [
+            0.0,
+            0.0
+          ]
+        },
+        "shuffled": {
+          "ROC_AUC": [
+            0.0,
+            1.1102230246251565e-16
+          ]
+        }
+      },
+      "point": {
+        "edge_free": {
+          "ROC_AUC": 1.0
+        },
+        "graph": {
+          "ROC_AUC": 1.0
+        },
+        "shuffled": {
+          "ROC_AUC": 1.0
+        }
+      }
+    },
+    "impact": {
+      "paired_graph_minus": {
+        "BFS_diffusion": {
+          "AP": [
+            0.0,
+            0.0
+          ]
+        },
+        "edge_free": {
+          "AP": [
+            0.5833333333333333,
+            0.5833333333333333
+          ]
+        },
+        "shuffled": {
+          "AP": [
+            0.5475872842525771,
+            0.6062840451662852
+          ]
+        }
+      },
+      "point": {
+        "BFS_diffusion": {
+          "AP": 1.0,
+          "AP_lift": 2.4000000572204603,
+          "positives": 180,
+          "prevalence": 0.4166666567325592
+        },
+        "edge_free": {
+          "AP": 0.4166666666666667,
+          "AP_lift": 1.0000000238418585,
+          "positives": 180,
+          "prevalence": 0.4166666567325592
+        },
+        "graph": {
+          "AP": 1.0,
+          "AP_lift": 2.4000000572204603,
+          "positives": 180,
+          "prevalence": 0.4166666567325592
+        },
+        "shuffled": {
+          "AP": 0.4161677349182693,
+          "AP_lift": 0.9988025876171557,
+          "positives": 180,
+          "prevalence": 0.4166666567325592
+        }
+      }
+    },
+    "root": {
+      "paired_graph_minus": {
+        "conditional_prior": {
+          "Hit@1": [
+            0.6666666666666667,
+            0.6666666666666667
+          ],
+          "MRR": [
+            0.38888888888888873,
+            0.38888888888888884
+          ]
+        },
+        "edge_free": {
+          "Hit@1": [
+            1.0,
+            1.0
+          ],
+          "MRR": [
+            0.38888888888888906,
+            0.38888888888888906
+          ]
+        },
+        "shuffled": {
+          "Hit@1": [
+            0.75,
+            0.8333333333333334
+          ],
+          "MRR": [
+            0.4212962962962963,
+            0.4259259259259258
+          ]
+        }
+      },
+      "point": {
+        "conditional_prior": {
+          "Hit@1": 0.3333333333333333,
+          "MRR": 0.6111111111111113,
+          "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+        },
+        "edge_free": {
+          "Hit@1": 0.0,
+          "MRR": 0.6111111111111109,
+          "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+        },
+        "graph": {
+          "Hit@1": 1.0,
+          "MRR": 1.0,
+          "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+        },
+        "shuffled": {
+          "Hit@1": 0.2037037037037037,
+          "MRR": 0.576388888888889,
+          "tie_handling": "Hit@1 requires unique top; MRR averages positions within each tie."
+        }
+      }
+    }
+  }
+}

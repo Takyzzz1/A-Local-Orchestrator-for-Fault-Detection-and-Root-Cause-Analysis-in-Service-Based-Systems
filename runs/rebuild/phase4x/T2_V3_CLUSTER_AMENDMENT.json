@@ -1,0 +1,12 @@
+{
+  "cluster": "kind-logrca-t2",
+  "locked_at": "2026-12-05T09:25:17.473198+07:00",
+  "preregistered_v3_sha256": "6c311ca31b07176561d1ed6d145270e825c6747e7506ecc1dbf6ce1657bdf5d4",
+  "reason": "User authorization 09:25 moved collection to a dedicated one-node cluster after the original CRI failure.",
+  "split_change": false,
+  "collection_outcomes_seen": 0,
+  "first_hashed_incident_deadline": "2026-12-05T10:15:00+07:00",
+  "impact_measurement": "Independent Service TCP client records binary failure; three distinct stable baseline and two consecutive post-cutoff probe observations. An all-success stable control has exact zero deviation.",
+  "unavailable_family": "persistent-client-session-reset not implemented by this fixture; retain the locked assignment without replacing it.",
+  "collector": "single-node adaptation of the original deployment/Service, client probe, and EndpointSlice evidence pattern"
+}

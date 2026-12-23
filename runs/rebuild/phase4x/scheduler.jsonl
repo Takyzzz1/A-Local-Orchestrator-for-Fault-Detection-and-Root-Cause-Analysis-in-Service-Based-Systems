@@ -1,0 +1,3 @@
+{"timestamp": "2026-12-05T08:23:27.230861+07:00", "event": "started", "pid": 19240}
+{"timestamp": "2026-12-05T09:00:01.617599+07:00", "event": "command_finished", "script": "check_phase4x_sandbox.py", "args": [], "exit_code": 0}
+{"timestamp": "2026-12-05T09:19:31.643398+07:00", "event": "stopped_or_expired"}

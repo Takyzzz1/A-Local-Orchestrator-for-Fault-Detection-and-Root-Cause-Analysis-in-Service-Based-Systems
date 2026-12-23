@@ -1,0 +1,229 @@
+{
+  "frozen_at": "2026-12-05T14:31:31.318631+07:00",
+  "original_protocol_sha256": "aa99a7be658c2f0b5c65230898a5c82fe17b130e1cb5e7e64a3fae1de67717f7",
+  "v2_protocol_sha256": "c2e559756dabe7070bd646087339b2d318eace026baac210e108fb7899e21168",
+  "v2_feature_amendment_sha256": "f19646ffd5b421f42c3e5b2705883ca2f2069c5006e191af5405167a6d8e8d46",
+  "selected_fault_variant": "p0",
+  "evaluated_fault_selection_rounds": [
+    {
+      "variant": "drop_missing",
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5289918207681366,
+        "edge_free": 0.49767603129445237,
+        "shuffled": 0.5025462304409672
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.038472757584177494,
+          0.011085828638972412
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": -0.009022048364153656,
+        "edge_free": -0.00699324324324313,
+        "shuffled": -0.0024928876244666442
+      },
+      "fraction_of_gain_removed_by_both_controls": null,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    },
+    {
+      "variant": "causal_center",
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.546977240398293,
+        "edge_free": 0.5143207681365576,
+        "shuffled": 0.5370039118065435
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.018600002902634232,
+          0.040238106943740505
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.008963371266002773,
+        "edge_free": 0.009651493598862082,
+        "shuffled": 0.03196479374110961
+      },
+      "fraction_of_gain_removed_by_both_controls": -2.566157508430904,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    },
+    {
+      "variant": "dynamics",
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5610561877667142,
+        "edge_free": 0.5333534850640114,
+        "shuffled": 0.5560526315789474
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.03032203917853754,
+          0.08260136047970384
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.023042318634423964,
+        "edge_free": 0.028684210526315868,
+        "shuffled": 0.051013513513513464
+      },
+      "fraction_of_gain_removed_by_both_controls": -1.2139053939347089,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    },
+    {
+      "variant": "ssl",
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5463709103840684,
+        "edge_free": 0.5009975106685632,
+        "shuffled": 0.5141020625889046
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.027375482578154735,
+          0.04922752372537657
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.008357041251778163,
+        "edge_free": -0.0036717638691322607,
+        "shuffled": 0.009062944523470673
+      },
+      "fraction_of_gain_removed_by_both_controls": -0.08446808510635395,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    },
+    {
+      "variant": "dro",
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5408499288762446,
+        "edge_free": 0.5085295163584638,
+        "shuffled": 0.5105565433854907
+      },
+      "paired_delta": {
+        "ci95": [
+          -0.010977944643664774,
+          0.02805863667953118
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.0028360597439544,
+        "edge_free": 0.003860241820768273,
+        "shuffled": 0.005517425320056835
+      },
+      "fraction_of_gain_removed_by_both_controls": -0.9454545454545782,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    },
+    {
+      "variant": "asha",
+      "reference": "p0",
+      "baseline": {
+        "graph": 0.5380138691322902,
+        "edge_free": 0.5046692745376955,
+        "shuffled": 0.5050391180654339
+      },
+      "candidate": {
+        "graph": 0.5491269559032718,
+        "edge_free": 0.5098577524893315,
+        "shuffled": 0.5156756756756757
+      },
+      "paired_delta": {
+        "ci95": [
+          0.0,
+          0.03476712152083826
+        ],
+        "valid_draws": 2000
+      },
+      "gain_by_mode": {
+        "graph": 0.01111308677098155,
+        "edge_free": 0.005188477951636017,
+        "shuffled": 0.010636557610241848
+      },
+      "fraction_of_gain_removed_by_both_controls": 0.04288000000000125,
+      "diagnostic_gate_passed": false,
+      "accepted": false,
+      "kind_note": null
+    }
+  ],
+  "thresholds": {
+    "0.01": -0.5413665771484375,
+    "0.025": -0.5413859486579895
+  },
+  "threshold_source_oof_sha256": "7d12d4d37f681524d8f4a377a4df3f7f3780b89ab443a5afbc9df9cb19624cba",
+  "threshold_warning": "Family-held dev OOF calibration. Calibration transfer to the refit is evaluated as-is.",
+  "architecture": "GATv2Conv",
+  "seeds": [
+    1305,
+    1306,
+    1307
+  ],
+  "checkpoints": {
+    "26r-kind-1305.pt": "0b50021a2075b61eedf483c27c2fddac22045c205a1fa3cbd83b4ebb77a43956",
+    "26r-fault-1305.pt": "aef9285a3cbfcae8320b6d6829efdcd0926f4d231cbb407dca011c01adc12845",
+    "26r2-kind-1305.pt": "3ca81c369f6171fb3efceb7497855dcebe4e8010cda1b7e4e73eabdd8ff5bff5",
+    "26r-kind-1306.pt": "51221702211b69c05cf7beb53409e47b3e1f12928777e62bbcefd639e60131c8",
+    "26r-fault-1306.pt": "3a0ad5a317cfee13fe54733eb88ac96a198fa3540e3c541ccd6c0296cb4841f4",
+    "26r2-kind-1306.pt": "ff63a54ddae45d90e3ae556c39d8bb95ad7f3e8754a3d32ee1c91774839c13e4",
+    "26r-kind-1307.pt": "2f1d99bac645e74fe300b9f9123533e430c8f198ca33406f35ae26ce44c60fa4",
+    "26r-fault-1307.pt": "4a5804ea7268bdfe421ecaeb651fe2367d5eb48bdfded7ea1733478f5df5ab21",
+    "26r2-kind-1307.pt": "41929ba3339cda89fb1c9a6e23024022d524218de1e14d90df98fdcc3fa04718"
+  },
+  "pipeline_sha256": {
+    "scripts/freeze_phase4x_holdouts.py": "419f3207f5bee11211222518d535d0c88cf2bf60a3a0f14f5d569c0b2f7e23be",
+    "scripts/pretrain_phase4x_gatv2.py": "ac9649b0fd5d3c440410e5ea330e5708bcc5f0dcbc613b6db4f68922658f1a1d",
+    "scripts/tune_phase4x_gatv2.py": "9f952419058e73f763aab8144e58c3edc51c717226dc3ed8a02aff35228e8899",
+    "scripts/try_phase4x_features.py": "1b8290ee065e53a609817bdc4ccf09b5b118d3c1df889ce5d3229fe593deaca6",
+    "scripts/recover_cohort_26r_topology.py": "da17fbc126d7e52b356fc54e43f8af59c1ea9cbd23474c9d9982afbc99f75ac2",
+    "scripts/evaluate_cohort_gatv2.py": "feac262401485663971b593d7badc63963cc60ea1a85fee4c9d14a6204733107",
+    "scripts/repair_cohort_26r2_features.py": "dcaecd91b774fdd8ab4e4c9ed9956ec5b04bd9f4ea83c38301fda6cab18229bc",
+    "src/logrca/training/cohort_gatv2.py": "982228a20e103e2c1f72354027f099dabd72647f7ee6381c911f33b60cff8710"
+  },
+  "no_eligible_tasks": [
+    "GNN2",
+    "GNN-P",
+    "GNN3",
+    "End-to-end"
+  ],
+  "excluded_from_main_selection": "P2/P3 have two tool heads only. Full mentor comparison remains unavailable."
+}

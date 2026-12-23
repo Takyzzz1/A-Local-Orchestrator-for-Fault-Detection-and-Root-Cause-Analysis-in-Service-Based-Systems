@@ -1,0 +1,81 @@
+{
+  "graph_provenance": "tier-A; isolated synthetic fixture",
+  "scope": "dev family LOFO; fixed diagnostic only",
+  "candidate_count": 3,
+  "rows": 72,
+  "folds": [
+    {
+      "held_family": "backend-accept-delay",
+      "graph": {
+        "n": 24,
+        "gatv2_hit_at_1_unique": 1.0,
+        "gatv2_hit_at_3": 1.0,
+        "conditional_endpoint_prior_hit_at_1": 1.0
+      },
+      "edge_free": {
+        "n": 24,
+        "gatv2_hit_at_1_unique": 0.0,
+        "gatv2_hit_at_3": 1.0,
+        "conditional_endpoint_prior_hit_at_1": 1.0
+      }
+    },
+    {
+      "held_family": "container-process-stop",
+      "graph": {
+        "n": 24,
+        "gatv2_hit_at_1_unique": 1.0,
+        "gatv2_hit_at_3": 1.0,
+        "conditional_endpoint_prior_hit_at_1": 1.0
+      },
+      "edge_free": {
+        "n": 24,
+        "gatv2_hit_at_1_unique": 0.0,
+        "gatv2_hit_at_3": 1.0,
+        "conditional_endpoint_prior_hit_at_1": 1.0
+      }
+    },
+    {
+      "held_family": "persistent-client-session-reset",
+      "graph": {
+        "n": 24,
+        "gatv2_hit_at_1_unique": 1.0,
+        "gatv2_hit_at_3": 1.0,
+        "conditional_endpoint_prior_hit_at_1": 1.0
+      },
+      "edge_free": {
+        "n": 24,
+        "gatv2_hit_at_1_unique": 0.0,
+        "gatv2_hit_at_3": 1.0,
+        "conditional_endpoint_prior_hit_at_1": 1.0
+      }
+    }
+  ],
+  "checkpoint_hashes": {
+    "gnn2-1305.pt": "44ec3b5013635d6ea8e2862e1f7e8abd2fe6dc8dc209751e35bb4ea963259277",
+    "gnn2-1306.pt": "106127c62ddeece9c8a2c1f79942cde99cc793d82a454bfd5026062923d3b28f",
+    "gnn2-1307.pt": "44aa52afdf9b874e5ed3c6fadf05b93baa8797271f237016ff8264b1c997f606"
+  },
+  "config": {
+    "hidden": 8,
+    "heads": 2,
+    "layers": 2,
+    "dropout": 0.0,
+    "residual": true,
+    "pooling": "mean"
+  },
+  "collector_sha256": "7a953ec73dec1f4a9650c12a5544769c9af70260d6621098162d4177171ed3c4",
+  "ledger_sha256": "8db91ec232f85beafb8b8df453ebe2ecbbd94f63716cb4061e363f9138bba1bd",
+  "gnnp": {
+    "status": "NOT RUN",
+    "observed_client_impact_counts": {
+      "0": 24,
+      "1": 48
+    },
+    "reason": "Only one node has a measured outcome per incident; other nodes are unscored. No supported multi-node propagation ranking."
+  },
+  "gnn3": {
+    "status": "NOT RUN",
+    "reason": "No reviewed action targets or independent outcome-ranked action inventory."
+  },
+  "limitations": "One three-node graph topology and a single backend root role across all development families. Hit@3 is trivial. Prior is the unique EndpointSlice backend; ties abstain in GATv2 Hit@1."
+}
