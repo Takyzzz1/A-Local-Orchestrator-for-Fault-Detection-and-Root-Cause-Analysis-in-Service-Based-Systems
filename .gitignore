@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
@@ -10,3 +10,7 @@ runs/
 data/raw*/
 data/processed*/
 node_modules/
+*.age
+*.key
+*.pem
+models/local/

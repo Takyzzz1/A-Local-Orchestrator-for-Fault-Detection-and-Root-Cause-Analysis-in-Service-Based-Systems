@@ -1,0 +1,7 @@
+# Vast balance and estimated collection cost
+
+Observed v4.1 timeline in `experiments/logrca-test-k8s/multi-system/NIGHT_LOG.md`: VM rented 16:32:33 UTC at $0.1837/hour; readiness passed by 17:01 (about 28.5 minutes setup/preflight); cases 01–05 were recorded complete by 17:58, and cases 06–07 were valid before the 18:30 fail-stop at invalid case 08. The log does not provide per-case injection→archive→sync completion timestamps for all seven, so per-case measured duration cannot be recovered exactly. Approximate operational envelope: 86 minutes from readiness pass to case-08 stop, containing 7 valid and 1 invalid; ~10.75 minutes per attempted case, not a clean per-case benchmark.
+
+Observed attempts across v4.1/v4.2/v4.3: v4.1 cases 01–07 valid, 08 invalid; v4.2 case 08 invalid; v4.3 case 08 invalid before injection. For a conservative planning ratio, use 3 invalid / 10 attempts = 30% invalid, requiring 13 / 0.70 = 18.6 attempts (round up to 19).
+
+Cost estimate: 19 attempts × 10.75 minutes + 28.5-minute setup = 232.6 VM minutes. Add 30% reserve = 302.4 minutes (5.04 hours). At the observed $0.1837/hour, estimated total is $0.93. Live Vast CLI credit was $1.5526928381100085 and no instance was active; balance API field was $0. Therefore estimated top-up is $0.00, with approximately $0.62 credit remaining before other fees/idle time. This estimate is approximate because per-case archive/sync timestamps are missing; do not rent until the preflight confirms current offer price and the exact planned campaign duration. No VM was rented.

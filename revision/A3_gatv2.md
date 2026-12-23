@@ -1,0 +1,4 @@
+# A3. Lý do chọn GATv2
+Nguồn: `docs/thesis_src/04_ch3.txt`, `05_ch4.txt`, `FIGURES.md`; `docs/thesis_src/EQ_AUDIT.md`; các kết quả đã lưu trong experiments. GATv2 cho attention động theo cặp nút; ablation edge/no-edge và edge shuffle phải trích đúng bảng gốc trước khi điền số. Không suy rộng lợi ích message passing khi đồ thị quan sát thưa.
+
+Đoạn dán: “GATv2 được chọn vì hệ số chú ý phụ thuộc trạng thái tương tác giữa nút gửi và nút nhận, phù hợp với quan hệ gọi dịch vụ không đồng nhất. Mô hình được giữ trong hệ thống vì các trọng số đã khóa dương và kết quả ablation không cho thấy suy giảm đáng kể trong cấu hình đầy đủ. Tuy nhiên, đồ thị quan sát có thể thưa; các phép thử loại bỏ hoặc xáo trộn cạnh chưa đủ để khẳng định message passing tạo lợi ích ổn định ở mọi trường hợp. Vì vậy kết luận về GATv2 được giới hạn ở hiệu năng của cấu hình và tập phát triển đã đánh giá.”

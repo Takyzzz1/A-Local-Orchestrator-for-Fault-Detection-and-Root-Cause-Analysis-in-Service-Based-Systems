@@ -1,84 +1,59 @@
 # LogRCA
 
-**LogRCA** là Workbench cục bộ hỗ trợ người vận hành điều tra sự cố trong hệ thống microservice. Công cụ phân tích snapshot JSON, xếp hạng ứng viên nguyên nhân gốc và hiển thị bằng chứng có sẵn. Khi dữ liệu thiếu hoặc độ tin cậy dưới ngưỡng, ứng dụng báo **chưa đủ chắc chắn**. Mọi đề xuất xử lý đều cần người vận hành xác nhận.
+LogRCA is a local Workbench for investigating microservice incidents. It accepts a JSON snapshot, analyzes available signals and topology, ranks possible root causes, and displays supporting evidence. When input is incomplete or incompatible, the system may abstain instead of presenting a confident conclusion. Operational recommendations require human review.
 
-| Nhiệm vụ | Cấu hình phát hành |
-|---|---|
-| Vai trò dịch vụ (T0) | Resolver theo luật |
-| Phát hiện lỗi (T1) | P1 |
-| Xếp hạng nguyên nhân gốc (T2) | P1 |
-| Dự báo ảnh hưởng (TP) | `max_z` sớm |
-| Đề xuất kiểm tra (T4) | Playbook hỗ trợ, chỉ đọc |
-| Diễn giải (T3) | Chỉ diễn đạt lại bằng chứng có cấu trúc |
+**Author:** Trương Anh Kỳ
+**Supervisors:** TS. Trần Thanh Trúc; TS. Nguyễn Sĩ Thìn
 
-## 1. Dữ liệu và huấn luyện
+## FREEZE v1 and data
 
-RCAEval gồm **735 ca** trên Online Boutique, Sock Shop và Train Ticket; nguồn gốc là [Zenodo record 14590730](https://zenodo.org/records/14590730). Dữ liệu thô không được phân phối trong repository.
-
-`data/final_v1/` chỉ chứa metadata chia tập: `train.parquet`, `validate.parquet` và `cases_index.parquet`, cùng README và SHA-256. FREEZE v1 có SHA-256:
+FREEZE v1 is the locked model/configuration version used for the reported evaluations. SHA-256 of `experiments/logrca-product-freeze-20261209/FREEZE.json`:
 
 ```text
 83105469ace4b8325c0bab8afb8393abc4b985440e68d042207c47a94529c2f5
 ```
 
-Các lệnh trong mã nguồn:
+Model weights are not included in this repository. The optional local Qwen2.5-3B-Instruct Q4_K_M model is available from [Hugging Face - bartowski/Qwen2.5-3B-Instruct-GGUF](https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/blob/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf). Verify this SHA-256 after download:
 
-```powershell
-python scripts/export_final_v1.py
-python scripts/run_prompt_c.py refit
+```text
+9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94
 ```
 
-Tái lập đầy đủ cần dữ liệu RCAEval gốc và các đầu vào OOF/preregistration của Prompt A–C. Chúng không nằm trong gói phát hành; vì vậy chỉ chạy lệnh `refit` khi đã cung cấp đúng các đầu vào đã khóa.
+The Workbench has a deterministic path when the optional model/runtime is unavailable. Raw RCAEval data is not distributed here.
 
-## 2. Cụm Kubernetes riêng và dữ liệu thử
+## Installation
 
-Thử nghiệm kỹ thuật sử dụng Hotel Reservation trên kind cùng Prometheus, Jaeger 1.41 và Vector → Loki.
-
-| Kiểm tra kỹ thuật không tiêm lỗi | Kết quả |
-|---|---:|
-| Request | 2.400 |
-| Span xuất được | 26.240 |
-| Dịch vụ ứng dụng có span | 8/8 |
-
-Trace QC đạt theo metadata đã lưu trong `experiments/logrca-test-k8s/trace-qc-20261212/meta.json`. Cấu hình thu log Vector → Loki được lưu kèm; **chưa có xác nhận hoàn chỉnh về độ phủ log cho một ca pilot hợp lệ**. Không đưa telemetry thô vào repository.
-
-## 3. Tiêm lỗi vào gốc
-
-Kịch bản đăng ký trước dùng `stress-ng` cho CPU/MEM/DISK và `tc netem` cho DELAY/LOSS. Runner đo hiệu lực sau khi tiêm, ghi PID của tiến trình và kiểm tra việc dọn tiến trình/qdisc.
-
-Chiến dịch Hotel dự kiến gồm **5 kiểu lỗi × 5 đích × 2 lần lặp**. Chiến dịch chính thức chưa bắt đầu: các pilot dừng vì cổng hiệu lực tiêm hoặc điều kiện trace chưa đạt. Do đó chưa có ca test hợp lệ và chưa có điểm mô hình từ dữ liệu Hotel.
-
-## 4. Chia train/validate/test
-
-| Tầng | Phép chia | Vai trò |
-|---|---|---|
-| Outer theo hệ thống | 3 fold | Đánh giá giữ riêng một hệ thống |
-| Outer theo loại lỗi | 11 fold | Đánh giá giữ riêng một loại lỗi |
-| Nested fit và cross-fit | Theo provenance đã lưu | Học trọng số, hiệu chỉnh và ngưỡng trên phần fit; validation outer chỉ dùng để chấm |
-
-Trong `data/final_v1/`, mỗi ca thuộc validation outer đúng một lần trên mỗi trục. Cả 735 ca RCAEval đã được dùng cho development. Danh mục từng được gọi là holdout trùng **735/735 ID**, nên **chưa có tập kiểm tra độc lập**. Hotel/Social Network là hướng thu dữ liệu riêng trong tương lai, chưa phải tập test đã hoàn thành.
-
-## Chạy Workbench
+Use Python and the packages listed in `requirements.txt`. In PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-$env:PYTHONPATH = 'src'
+$env:PYTHONPATH = 'src;scripts'
+```
+
+## Run the Workbench
+
+```powershell
 python -m uvicorn logrca.api:app --host 127.0.0.1 --port 8816
 ```
 
-Mở <http://127.0.0.1:8816/v3/>. Các snapshot trong `demo/` chỉ minh họa cách dùng giao diện, không phải dữ liệu benchmark hay kết quả đánh giá.
+Open <http://127.0.0.1:8816/v3/>. Snapshots in `demo/` illustrate usage and are not benchmark results.
 
-## Kiểm thử
+## Tests
+
+Run the product test suite:
 
 ```powershell
-$env:PYTHONPATH = 'src;scripts'
-python -m pytest -q
+python -m pytest src/logrca/tests -q --import-mode=importlib -p no:cacheprovider
 ```
 
-Trong gói phát hành hiện tại, pytest dừng ở bước thu thập với **16 lỗi import** vì các script audit/nghiên cứu phụ không được đưa vào allowlist. Đây không phải kết quả “toàn bộ test đạt”; cần checkout phát triển đầy đủ cùng các đầu vào tương ứng để chạy cả suite.
+On the release clone, 34/35 product tests pass. The remaining A4 test requires a bundle in a sealed directory, which is not packaged. The full research suite needs raw/cohort inputs that are not shipped.
 
-## Giấy phép
+## Council revisions
 
-Mã nguồn LogRCA phát hành theo MIT. Không tái phân phối RCAEval hoặc các bộ dữ liệu bên ngoài; xem [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+Responses, thesis patch text, limitations, and test status are in [`revision/`](revision/). The N1-N6 collection workflow is documented there and in `collection/kit/` as a prototype design; it has not been used to collect official data.
+
+## License
+
+Source code is licensed under MIT. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for third-party dependencies.

@@ -1,0 +1,9 @@
+{
+  "snapshot": "C:\\work\\LogRCA-revision\\experiments\\logrca-test-k8s\\dev\\hotel\\pilot-dev-stopped",
+  "files": 5,
+  "bytes": 11688,
+  "read_ms_median": 0.07819999973435188,
+  "read_ms_p90": 0.08139999999912106,
+  "max_rss_bytes": 19009536,
+  "scope": "development snapshot file-read benchmark; no model scoring"
+}

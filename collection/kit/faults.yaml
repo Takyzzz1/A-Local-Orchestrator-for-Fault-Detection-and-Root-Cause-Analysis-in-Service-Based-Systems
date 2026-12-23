@@ -1,0 +1,16 @@
+version: 1
+CPU:
+  mechanism: stress-ng --cpu 1 --cpu-load 85 --timeout 210s
+  gate: exact target container >=0.8 core AND >=3x baseline median continuously 30s, sampled every 10s; missing/dip fails
+MEM:
+  mechanism: stress-ng --vm 1 --vm-bytes 512M --vm-keep --timeout 210s
+  gate: working-set increase >=268435456 bytes in both +30..45s and +45..60s windows
+DISK:
+  mechanism: stress-ng --hdd 1 --hdd-bytes 256M --timeout 210s
+  gate: exact-container write rate >=5x baseline AND >=10485760 bytes/s in both +30..45s and +45..60s windows
+DELAY:
+  mechanism: tc netem delay 200ms 20ms on target egress
+  gate: qdisc packet count increases; five TCP connect samples; fault p50 increase >=100ms; caller CLIENT-span p50 rises >=100ms over baseline
+LOSS:
+  mechanism: tc netem loss 5% on target egress
+  gate: configured qdisc and >=1 dropped packet; caller CLIENT-span p50 diagnostic only
