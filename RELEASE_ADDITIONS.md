@@ -1869,3 +1869,6 @@ results\logrca-phase4x-v5\dev\quorum-noisy-missing-029.json -> results\logrca-ph
 results\logrca-phase4x-v5\dev\quorum-noisy-missing-029.sha256 -> results\logrca-phase4x-v5\dev\quorum-noisy-missing-029.sha256 | 377CF38C9AB08B70EBE0C30FE16200446E842F495D63AC4A0DC06F80E4D0F734
 results\logrca-t2-v2-tools\images-before.txt -> results\logrca-t2-v2-tools\images-before.txt | 79CA6C35EFCF81C2571DD6B18D98CA2C6C803C6E5C61DECC1A4F8BD1650758C6
 results\logrca-t2-v2-tools\volumes-before.txt -> results\logrca-t2-v2-tools\volumes-before.txt | 49B177C26EE22C465116FFB50E15FADB49662939FD56C865BF3B592A15649058
+web/llm/index.html -> web/llm/index.html | 432157BFDAA5AE0AA4DB4C3D0C0D1A98F5E2478495DC9D0F3A686BDE5947228A
+web/llm/local.css -> web/llm/local.css | 1FAF8279646C2873321C90149F51E4D4F90302C8CB44CF8914F700CE4A56AF4C
+web/llm/local.js -> web/llm/local.js | E34567B77DB6C6656A204117ABC0770A4C389E6A02294947CCE8FCB02F7AFB98
