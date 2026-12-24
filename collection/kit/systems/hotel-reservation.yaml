@@ -1,0 +1,20 @@
+name: hotel-reservation
+namespace: hotel
+deploy:
+  kind: manifest
+  path: systems/hotel-reservation.yaml
+ready_check: [kubectl, wait, --for=condition=Ready, pod, --all, -n, hotel, --timeout=180s]
+services:
+  - {name: frontend, pod_selector: app=frontend, container: frontend, injectable_faults: [CPU, MEM, DISK, DELAY, LOSS]}
+  - {name: search, pod_selector: app=search, container: search, injectable_faults: [CPU, MEM, DISK, DELAY, LOSS]}
+load: {tool: locust, endpoint: http://frontend.hotel.svc.cluster.local, rps: 20, duration_seconds: 210}
+metrics:
+  traffic: sum(rate(http_requests_total[30s]))
+  errors: sum(rate(http_requests_total{status=~"5.."}[30s]))
+  latency: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[30s])) by (le))
+  cpu: sum(rate(container_cpu_usage_seconds_total[30s]))
+  memory: sum(container_memory_working_set_bytes)
+  disk: null
+  network: sum(rate(container_network_receive_bytes_total[30s]))
+traces: {kind: jaeger, endpoint: http://jaeger-query.observability.svc:16686, service_field: process.serviceName}
+logs: {kind: loki, endpoint: http://loki.observability.svc:3100}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "note": "Aggregate evaluation summary only; no case-level predictions or labels are distributed.",
+  "rcaeval_development": {
+    "root_ranking": {
+      "held_out_fault_type": {"folds": 11, "p1_hit_at_1": 0.8607, "rf_full_hit_at_1": 0.8316},
+      "held_out_system": {"folds": 3, "p1_hit_at_1": 0.8814, "rf_full_hit_at_1": 0.8676}
+    },
+    "seeds": [1305, 1306, 1307]
+  },
+  "gaia_micross_external": {
+    "cases": 963,
+    "p1_hit_at_1": 0.1963,
+    "p1_hit_at_3": 0.4881,
+    "max_z_hit_at_1": 0.1391,
+    "random_hit_at_1": 0.1032,
+    "note": "Existing aggregate result; not recomputed for this release."
+  },
+  "hotel_v4_1": {
+    "valid_cases": 7,
+    "invalid_cases": 1,
+    "not_run_cases": 17,
+    "p1_hit_at_1": 3,
+    "p1_hit_at_3": 6,
+    "p1_mrr": 0.671,
+    "max_z_hit_at_1": 2,
+    "max_z_hit_at_3": 6,
+    "max_z_mrr": 0.556,
+    "note": "Small descriptive result; case labels and raw records are not distributed."
+  }
+}

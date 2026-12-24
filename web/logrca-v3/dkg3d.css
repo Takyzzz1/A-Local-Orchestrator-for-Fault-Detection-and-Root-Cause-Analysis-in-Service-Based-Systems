@@ -1,0 +1,65 @@
+.graph-stage{isolation:isolate;background:#0b131b;touch-action:none}
+.graph-stage #graph2d[hidden],.graph-stage #graph3d[hidden],.graph-stage #emptyGraph[hidden]{display:none!important}
+.graph-panel .graph-stage{height:520px}
+.workbench .graph-panel{grid-column:1/-1;min-width:0}
+@media(min-width:901px){
+  .workbench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .workbench .input-panel{grid-column:1;grid-row:1}
+  .workbench .assistant-panel{grid-column:2;grid-row:1}
+  .workbench .graph-panel{grid-row:2}
+}
+.graph-stage:has(#graph3d[hidden]) .graph3d-status{display:none}
+.graph-panel .graph-stage:fullscreen{height:100vh}
+.graph-stage #graph2d{display:block;width:100%;height:100%;touch-action:none}
+.graph-stage #graph2d .graph-edge{fill:none}
+.graph-stage #graph2d .graph-node circle:first-child{fill:#254b5c}
+.graph-stage #graph2d .graph-node text,.graph-stage .dkg-isolated{
+  font-size:var(--dkg-label,15px);paint-order:stroke;stroke:#0b131b;stroke-width:4px;stroke-linejoin:round;fill:#eaf1f4
+}
+.graph-stage #graph2d .node-tag{fill:#ffd1ca}
+.graph-stage #graph2d .graph-node.root circle:first-child{fill:#bd4544;stroke:#ffd7cf;stroke-width:3px}
+.graph-stage #graph2d .graph-node.candidate circle:first-child{fill:#82414c}
+.graph-stage #graph2d .graph-node.abstained circle:first-child{fill:#304958;stroke:#ff847c;stroke-dasharray:4 3}
+.graph-stage #graph2d .graph-node.affected:not(.root):not(.abstained) circle:first-child{stroke:#efaf63;stroke-width:3px}
+.graph-stage #graph2d .graph-node.selected circle:first-child{stroke:#eaf1f4;stroke-width:3px}
+.graph-stage #graph2d .graph-node .early-dot{fill:#ffdb66;stroke:#15202a;stroke-width:1px}
+.graph-stage #graph2d .path-muted{opacity:.16}
+.graph-stage #graph2d .graph-edge.path-active{stroke:#72eed6;stroke-width:3px;opacity:1}
+.graph-stage #graph2d .graph-node.path-pulse circle:first-child{stroke:#72eed6;stroke-width:6px}
+.swatch.early{background:#ffdb66}.swatch.affected{background:transparent;border:2px solid #efaf63}.swatch.root{background:#bd4544}
+.graph-actions [aria-pressed="true"]{border-color:var(--teal);color:var(--teal)}
+.graph-stage:fullscreen{height:100vh;max-height:100vh;border:0;border-radius:0}
+.graph-stage canvas{position:absolute;inset:0;z-index:1}
+.graph3d-tools{position:absolute;z-index:5;inset:8px 8px auto;display:flex;align-items:end;gap:5px;flex-wrap:wrap;padding:6px;border:1px solid rgba(81,132,151,.32);border-radius:8px;background:rgba(7,14,24,.76);backdrop-filter:blur(12px)}
+.graph3d-tools[hidden],.graph3d-hud[hidden],.graph-tooltip[hidden],.graph3d-status[hidden]{display:none!important}
+.graph3d-tools .button{padding:6px 9px;font-size:12px;white-space:nowrap}
+.graph3d-search{display:grid;gap:3px;min-width:120px;flex:1;color:#9eb8c7;font-size:8px}
+.graph3d-search input{width:100%;min-width:0;padding:6px 8px;border:1px solid #2b4b5a;border-radius:5px;background:#0b1521;color:#e8f7ff;font:10px/1.2 inherit}
+.graph3d-search input:focus{outline:1px solid #66dbd5}
+.graph3d-hud{position:absolute;z-index:4;right:13px;top:66px;display:grid;justify-items:center;gap:4px;padding:7px;border:1px solid rgba(89,145,163,.38);border-radius:9px;background:rgba(7,14,24,.68);color:#c8dde9;font:8px/1.2 ui-monospace,Consolas,monospace;backdrop-filter:blur(8px)}
+.graph-compass{position:relative;width:35px;height:35px;border:1px solid #49697b;border-radius:50%;display:grid;place-items:start center;padding-top:2px;color:#a6e8ed}
+.graph-compass:after{content:"";position:absolute;inset:5px;border:1px solid rgba(113,169,186,.28);border-radius:50%}
+.graph-compass span{z-index:1;font-size:7px}
+.graph-compass i{position:absolute;left:16px;top:7px;width:2px;height:19px;background:linear-gradient(#ff6680 0 50%,#6cdfe0 50%);transform-origin:50% 11px}
+.graph3d-hud output{white-space:nowrap}
+.graph-tooltip{position:absolute;z-index:7;max-width:210px;min-width:128px;padding:8px 10px;border:1px solid #3e7482;border-radius:7px;background:rgba(5,13,22,.95);box-shadow:0 10px 24px #0009;color:#e9faff;font-size:9px;pointer-events:none}
+.graph-tooltip b,.graph-tooltip small{display:block}
+.graph-tooltip b{margin-bottom:4px;font-size:10px}
+.graph-tooltip small{color:#a9c5d1;line-height:1.55}
+.graph3d-status{position:absolute;z-index:4;left:10px;bottom:9px;max-width:calc(100% - 20px);padding:5px 8px;border:1px solid rgba(73,132,149,.4);border-radius:5px;background:rgba(5,13,22,.72);color:#9fc4d0;font:8px/1.3 ui-monospace,Consolas,monospace;pointer-events:none}
+.graph-stage .empty-graph{z-index:8;inset:0;display:grid;place-items:center;text-align:center;padding:16px;color:#71818a;background:#0b131b;font-size:11px}
+.graph-stage canvas:focus-visible{outline:2px solid #70dfd4;outline-offset:-3px}
+.graph3d-tools button[aria-pressed="true"]{color:#86f0df;border-color:#38857e;background:#143a39}
+@media(max-width:900px){.graph3d-tools{inset:6px 6px auto;gap:4px}.graph3d-search{flex-basis:100%}.graph3d-hud{top:110px;right:9px}.graph-stage .empty-graph{inset:108px 0 0}}
+@media(prefers-reduced-motion:reduce){.graph3d-tools,.graph3d-hud,.graph-tooltip{scroll-behavior:auto}}
+
+/* Empty DKG state: plain surface and one instruction only. */
+.graph-stage[data-empty="true"] .graph3d-tools,.graph-stage[data-empty="true"] .graph3d-hud,.graph-stage[data-empty="true"] .graph-tooltip,.graph-stage[data-empty="true"] .graph3d-status{display:none!important}
+.graph-stage[data-empty="true"]{background:#0b131b}
+.graph-stage[data-empty="true"] #graph3d{visibility:hidden}
+
+
+/* The prompt occupies the frame only for the empty DKG state. */
+.graph-stage .empty-graph:not([hidden]){z-index:8;background:#0b131b}
+.graph-stage #graph3d:not([hidden])~.empty-graph[hidden]{display:none!important}
+

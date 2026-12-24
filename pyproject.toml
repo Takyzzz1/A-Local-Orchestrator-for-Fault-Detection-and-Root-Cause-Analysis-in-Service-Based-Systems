@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logrca"
+version = "1.0.0"
+description = "Local Workbench for fault detection and root-cause analysis in microservice systems"
+requires-python = ">=3.11"
+authors = [{name = "Trương Anh Kỳ"}]
+license = {file = "LICENSE"}
+dependencies = [
+  "numpy==2.2.6",
+  "pyarrow==21.0.0",
+  "PyYAML==6.0.2",
+  "torch==2.10.0",
+  "torch-geometric==2.8.0.post1",
+  "psutil==7.0.0",
+  "scikit-learn==1.6.1",
+  "scipy",
+  "fastapi==0.128.4",
+  "jsonschema==4.25.1",
+  "pandas",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest==9.1.1",
+  "httpx==0.28.1",
+  "cryptography==49.0.0",
+  "matplotlib==3.10.0",
+  "polars==1.41.2",
+  "networkx",
+  "requests",
+  "PyMuPDF",
+  "Pillow",
+  "python-docx",
+]
+app = ["uvicorn==0.40.0"]
+bench = ["matplotlib==3.10.0"]
+collection = ["cryptography==49.0.0"]
+research = [
+  "polars==1.41.2",
+  "networkx",
+  "requests",
+  "PyMuPDF",
+  "Pillow",
+  "python-docx",
+]
+[tool.pytest.ini_options]
+markers = [
+  "requires_sealed_bundle: requires sealed evaluation bundle (not published)",
+  "requires_rcaeval_raw: requires raw RCAEval data not distributed publicly",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

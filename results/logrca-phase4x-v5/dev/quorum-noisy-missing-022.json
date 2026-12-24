@@ -1,0 +1,225 @@
+{
+  "baseline": [
+    {
+      "nodes": {
+        "32149161-7b12-4dc8-82db-63660f77d71d": {
+          "available_at": 1796446046.6602623,
+          "degraded": 0,
+          "observed_at": 1796446046.6279027
+        },
+        "39a1c448-cb7e-4baa-a7c2-fe8571202721": {
+          "available_at": 1796446046.6609097,
+          "degraded": 0,
+          "observed_at": 1796446046.6271486
+        },
+        "43e1c2bd-d603-4b94-a93c-7a28cf8a8547": {
+          "available_at": 1796446046.6270938,
+          "degraded": 0,
+          "observed_at": 1796446046.5256245
+        },
+        "695389bf-837c-4453-bd14-b9d16933d5ae": {
+          "available_at": 1796446046.6603765,
+          "degraded": 0,
+          "observed_at": 1796446046.5609632
+        },
+        "85c90df8-606e-4b7d-849e-f787e7ba89a2": {
+          "available_at": 1796446046.626653,
+          "degraded": 0,
+          "observed_at": 1796446046.522006
+        },
+        "9ca919e8-5fea-415a-adb0-766474803f91": {
+          "available_at": 1796446046.6278126,
+          "degraded": 0,
+          "observed_at": 1796446046.4608846
+        },
+        "bb89d5c4-61ec-4486-a02b-60fcfe95fc96": {
+          "available_at": 1796446046.7198477,
+          "degraded": 0,
+          "observed_at": 1796446046.6267016
+        }
+      },
+      "scheduled_at": 0
+    }
+  ],
+  "candidates": [
+    "9ca919e8-5fea-415a-adb0-766474803f91",
+    "85c90df8-606e-4b7d-849e-f787e7ba89a2",
+    "43e1c2bd-d603-4b94-a93c-7a28cf8a8547"
+  ],
+  "decoy_ack": null,
+  "decoy_reset": null,
+  "decoy_uid": null,
+  "dependency_edges": [
+    {
+      "evidence": "observed Pod spec DEPENDS",
+      "source": "9ca919e8-5fea-415a-adb0-766474803f91",
+      "target": "695389bf-837c-4453-bd14-b9d16933d5ae"
+    },
+    {
+      "evidence": "observed Pod spec DEPENDS",
+      "source": "85c90df8-606e-4b7d-849e-f787e7ba89a2",
+      "target": "bb89d5c4-61ec-4486-a02b-60fcfe95fc96"
+    },
+    {
+      "evidence": "observed Pod spec DEPENDS",
+      "source": "43e1c2bd-d603-4b94-a93c-7a28cf8a8547",
+      "target": "39a1c448-cb7e-4baa-a7c2-fe8571202721"
+    },
+    {
+      "evidence": "observed Pod spec DEPENDS",
+      "source": "43e1c2bd-d603-4b94-a93c-7a28cf8a8547",
+      "target": "32149161-7b12-4dc8-82db-63660f77d71d"
+    },
+    {
+      "evidence": "observed Pod spec DEPENDS",
+      "source": "85c90df8-606e-4b7d-849e-f787e7ba89a2",
+      "target": "32149161-7b12-4dc8-82db-63660f77d71d"
+    }
+  ],
+  "downstream": [
+    "695389bf-837c-4453-bd14-b9d16933d5ae",
+    "bb89d5c4-61ec-4486-a02b-60fcfe95fc96",
+    "39a1c448-cb7e-4baa-a7c2-fe8571202721",
+    "32149161-7b12-4dc8-82db-63660f77d71d"
+  ],
+  "edges_available_at": 1796445955.722048,
+  "family": "quorum-noisy-missing",
+  "fault_labels": [
+    0,
+    1
+  ],
+  "graph_provenance": "tier-A",
+  "impact_by_uid": {
+    "32149161-7b12-4dc8-82db-63660f77d71d": 0,
+    "39a1c448-cb7e-4baa-a7c2-fe8571202721": 0,
+    "695389bf-837c-4453-bd14-b9d16933d5ae": 0,
+    "bb89d5c4-61ec-4486-a02b-60fcfe95fc96": 1
+  },
+  "impact_label_source": "rule-derived",
+  "incident_id": "quorum-noisy-missing-022",
+  "injection_ack": {
+    "acknowledged_at": 1796446047.1807241,
+    "mode": "upstream-explicit-rejection"
+  },
+  "manifest_sha256": "448c45e3d4da95a51689ff62e8a9c6117f02d0270acb0b926edc842f008a7fce",
+  "node_uids": {
+    "down-0": "695389bf-837c-4453-bd14-b9d16933d5ae",
+    "down-1": "bb89d5c4-61ec-4486-a02b-60fcfe95fc96",
+    "down-2": "39a1c448-cb7e-4baa-a7c2-fe8571202721",
+    "down-3": "32149161-7b12-4dc8-82db-63660f77d71d",
+    "up-0": "9ca919e8-5fea-415a-adb0-766474803f91",
+    "up-1": "85c90df8-606e-4b7d-849e-f787e7ba89a2",
+    "up-2": "43e1c2bd-d603-4b94-a93c-7a28cf8a8547"
+  },
+  "observed_baseline": {
+    "32149161-7b12-4dc8-82db-63660f77d71d": 0,
+    "39a1c448-cb7e-4baa-a7c2-fe8571202721": 0,
+    "695389bf-837c-4453-bd14-b9d16933d5ae": 0,
+    "bb89d5c4-61ec-4486-a02b-60fcfe95fc96": 0
+  },
+  "observed_symptoms": {
+    "32149161-7b12-4dc8-82db-63660f77d71d": 0,
+    "39a1c448-cb7e-4baa-a7c2-fe8571202721": 0,
+    "695389bf-837c-4453-bd14-b9d16933d5ae": 0,
+    "bb89d5c4-61ec-4486-a02b-60fcfe95fc96": 1
+  },
+  "policy_sha256": "81f3779989e485409ece89f15bc9e4f03f54ea74c4fb4ae313c8cabf89bbeac0",
+  "post_cutoff": [
+    {
+      "nodes": {
+        "32149161-7b12-4dc8-82db-63660f77d71d": {
+          "available_at": 1796446048.7601457,
+          "degraded": 0,
+          "observed_at": 1796446048.583974
+        },
+        "39a1c448-cb7e-4baa-a7c2-fe8571202721": {
+          "available_at": 1796446048.7609444,
+          "degraded": 0,
+          "observed_at": 1796446048.5805833
+        },
+        "695389bf-837c-4453-bd14-b9d16933d5ae": {
+          "available_at": 1796446048.7606695,
+          "degraded": 0,
+          "observed_at": 1796446048.5743449
+        },
+        "bb89d5c4-61ec-4486-a02b-60fcfe95fc96": {
+          "available_at": 1796446048.67694,
+          "degraded": 1,
+          "observed_at": 1796446048.5761173
+        }
+      },
+      "scheduled_at": 1796446048.5726848
+    },
+    {
+      "nodes": {
+        "32149161-7b12-4dc8-82db-63660f77d71d": {
+          "available_at": 1796446049.5776324,
+          "degraded": 0,
+          "observed_at": 1796446049.5734816
+        },
+        "39a1c448-cb7e-4baa-a7c2-fe8571202721": {
+          "available_at": 1796446049.577011,
+          "degraded": 0,
+          "observed_at": 1796446049.573413
+        },
+        "695389bf-837c-4453-bd14-b9d16933d5ae": {
+          "available_at": 1796446049.5758286,
+          "degraded": 0,
+          "observed_at": 1796446049.5730746
+        },
+        "bb89d5c4-61ec-4486-a02b-60fcfe95fc96": {
+          "available_at": 1796446049.5762181,
+          "degraded": 1,
+          "observed_at": 1796446049.5732336
+        }
+      },
+      "scheduled_at": 1796446049.5726848
+    }
+  ],
+  "prediction_cutoff": 1796446048.0726848,
+  "root_label_source": "generator-truth",
+  "root_uid": "85c90df8-606e-4b7d-849e-f787e7ba89a2",
+  "split": "dev",
+  "symptoms": [
+    {
+      "nodes": {
+        "32149161-7b12-4dc8-82db-63660f77d71d": {
+          "available_at": 1796446047.770191,
+          "degraded": 0,
+          "observed_at": 1796446047.7676857
+        },
+        "39a1c448-cb7e-4baa-a7c2-fe8571202721": {
+          "available_at": 1796446047.7703,
+          "degraded": 0,
+          "observed_at": 1796446047.7675192
+        },
+        "43e1c2bd-d603-4b94-a93c-7a28cf8a8547": {
+          "available_at": 1796446047.7676644,
+          "degraded": 0,
+          "observed_at": 1796446047.7633927
+        },
+        "695389bf-837c-4453-bd14-b9d16933d5ae": {
+          "available_at": 1796446047.768555,
+          "degraded": 0,
+          "observed_at": 1796446047.7639987
+        },
+        "85c90df8-606e-4b7d-849e-f787e7ba89a2": {
+          "available_at": 1796446047.7672427,
+          "degraded": 1,
+          "observed_at": 1796446047.7625225
+        },
+        "9ca919e8-5fea-415a-adb0-766474803f91": {
+          "available_at": 1796446047.7674727,
+          "degraded": 0,
+          "observed_at": 1796446047.761965
+        },
+        "bb89d5c4-61ec-4486-a02b-60fcfe95fc96": {
+          "available_at": 1796446047.769114,
+          "degraded": 1,
+          "observed_at": 1796446047.767275
+        }
+      },
+      "scheduled_at": 0
+    }
+  ]
+}

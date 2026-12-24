@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LogRCA · Pipeline RCAEval</title>
+  <link rel="stylesheet" href="/v3/frozen.css">
+</head>
+<body>
+  <main>
+    <header><a href="/v3/index.html">Workbench nạp log và dựng DKG</a><p>development – kiểm định chéo</p></header>
+    <h1>Phân tích sự cố RCAEval</h1>
+    <div class="controls">
+      <label>Ca development<select id="fixture"></select></label>
+      <label>Phương pháp T2 và TP<select id="method">
+        <option value="p1">P1 (chính)</option>
+        <option value="dense">Late Fusion Dense (so sánh – thăm dò)</option>
+      </select></label>
+      <label>Diễn đạt T3<select id="narration"><option value="off">Off · fixed templates</option><option value="live">Qwen cục bộ · thăm dò</option></select></label>
+      <button id="analyze" type="button">Chạy suy luận</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="grid">
+      <section><h2>Phát hiện lỗi</h2><div id="fault"></div></section>
+      <section><h2>Xếp hạng nguyên nhân</h2><div id="root"></div></section>
+      <section><h2>Dự báo ảnh hưởng</h2><div id="impact"></div></section>
+      <section><h2>Đường gọi từ gốc dự đoán</h2><div id="paths"></div><p class="muted">Đường gọi mang tính mô tả, chưa xác nhận lan truyền.</p></section>
+    </div>
+    <section><h2>Điểm nguồn và trọng số</h2><div id="sources"></div></section>
+    <section><h2>Vai trò dịch vụ</h2><div id="role"></div></section>
+    <footer>GNN3: chưa triển khai – hướng phát triển · LLM: giải thích thăm dò</footer>
+      <section aria-labelledby="recommendTitle">
+      <p class="muted">C · ANALYSIS</p><h2 id="recommendTitle">Đề xuất xử lý</h2>
+      <div id="recommendation" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="reportTitle">
+      <h2 id="reportTitle">10 · Báo cáo</h2>
+      <button id="exportReport" type="button" disabled>Tải Markdown</button>
+      <button id="printReport" type="button" disabled>In / lưu PDF</button>
+      <article id="printableReport" hidden><pre id="reportText"></pre></article>
+    </section>
+</main>
+  <script type="module" src="/v3/frozen.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+name: online-boutique
+namespace: boutique
+deploy:
+  kind: manifest
+  path: https://raw.githubusercontent.com/GoogleCloudPlatform/microservices-demo/main/release/kubernetes-manifests.yaml
+ready_check: [kubectl, wait, --for=condition=Ready, pod, --all, -n, boutique, --timeout=180s]
+services:
+  - {name: frontend, pod_selector: app=frontend, container: server, injectable_faults: [CPU, MEM, DISK, DELAY, LOSS]}
+  - {name: checkoutservice, pod_selector: app=checkoutservice, container: server, injectable_faults: [CPU, MEM, DISK, DELAY, LOSS]}
+load: {tool: locust, endpoint: http://frontend.boutique.svc.cluster.local, rps: 20, duration_seconds: 210}
+metrics:
+  traffic: sum(rate(http_server_requests_seconds_count[30s]))
+  errors: sum(rate(http_server_requests_seconds_count{http_response_status_code=~"5.."}[30s]))
+  latency: histogram_quantile(0.95, sum(rate(http_server_request_duration_seconds_bucket[30s])) by (le))
+  cpu: sum(rate(container_cpu_usage_seconds_total[30s]))
+  memory: sum(container_memory_working_set_bytes)
+  disk: null
+  network: sum(rate(container_network_receive_bytes_total[30s]))
+traces: {kind: otel, endpoint: http://otel-collector.observability.svc:4317, service_field: service.name}
+logs: {kind: loki, endpoint: http://loki.observability.svc:3100}

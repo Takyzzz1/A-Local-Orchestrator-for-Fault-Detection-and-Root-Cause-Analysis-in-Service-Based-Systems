@@ -1,0 +1,6 @@
+seed: 1305
+device: auto
+max_epochs: 150
+early_stopping_patience: 18
+selection_metric: validation_macro_f1
+test_access: disabled

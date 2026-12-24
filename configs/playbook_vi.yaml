@@ -1,0 +1,36 @@
+﻿cpu:
+  checks: ["Đối chiếu CPU và throttling với cửa sổ bình thường."]
+  mitigation: {id: cpu-capacity, risk: medium, text: "Cân nhắc tăng năng lực hoặc giảm tải sau khi xác nhận giới hạn tài nguyên."}
+  resolution: {id: cpu-profile, risk: medium, text: "Phân tích đường xử lý tiêu thụ CPU và kiểm thử bản sửa dưới tải."}
+memory:
+  checks: ["Kiểm tra bộ nhớ, OOM và lần khởi động lại."]
+  mitigation: {id: mem-capacity, risk: medium, text: "Cân nhắc điều chỉnh giới hạn bộ nhớ sau khi xác nhận dung lượng nút."}
+  resolution: {id: mem-profile, risk: medium, text: "Tìm nguồn tăng bộ nhớ và kiểm thử bản sửa trước khi triển khai."}
+disk:
+  checks: ["Kiểm tra dung lượng, inode và độ trễ I/O."]
+  mitigation: {id: disk-capacity, risk: medium, text: "Cân nhắc bổ sung dung lượng theo quy trình lưu trữ."}
+  resolution: {id: disk-retention, risk: medium, text: "Rà chính sách lưu trữ và kiểm thử khôi phục dữ liệu."}
+delay:
+  checks: ["Đối chiếu độ trễ từng đoạn gọi với đường cơ sở."]
+  mitigation: {id: delay-load, risk: medium, text: "Cân nhắc giảm tải trên đường gọi đã xác nhận nghẽn."}
+  resolution: {id: delay-trace, risk: medium, text: "Phân tích đoạn gọi chậm và kiểm thử bản sửa bằng tải đại diện."}
+connection:
+  checks: ["Xác nhận lỗi kết nối hoặc mất gói bằng số liệu trực tiếp."]
+  mitigation: {id: conn-route, risk: medium, text: "Cân nhắc đổi tuyến qua phương án dự phòng đã được duyệt."}
+  resolution: {id: conn-config, risk: high, text: "Rà cấu hình kết nối và kiểm thử thay đổi trong môi trường riêng."}
+application:
+  checks: ["Đối chiếu tỷ lệ lỗi với log và lần triển khai gần nhất."]
+  mitigation: {id: app-rollback, risk: high, text: "Cân nhắc quay lại bản ổn định sau khi xác nhận tương thích dữ liệu."}
+  resolution: {id: app-fix, risk: medium, text: "Tái hiện lỗi ứng dụng và kiểm thử bản sửa trước khi triển khai."}
+abstain:
+  checks: ["Xem top-3 của T2, thu thêm trace và mở rộng cửa sổ điều tra."]
+safety: "Đề xuất mang tính hỗ trợ, cần người vận hành xác nhận trước khi thực hiện."
+sources:
+  cpu: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  memory: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  disk: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  delay: https://sre.google/sre-book/monitoring-distributed-systems/
+  connection: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  application: https://sre.google/sre-book/monitoring-distributed-systems/
+  abstain: https://sre.google/sre-book/monitoring-distributed-systems/
+

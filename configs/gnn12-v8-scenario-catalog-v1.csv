@@ -1,0 +1,28 @@
+﻿entity_class,scenario_candidate,confirmation,coverage_status
+Application,application dependency interruption,application-level health probe fails and restores,planned
+Task,isolated worker interruption,exact task execution state and progress probe,planned
+KubernetesService,backend availability lost,exact Service UID EndpointSlice and application probe,pilot
+Pod,readiness failure,exact Pod UID persists while readiness and probe fail,pilot_topology_only
+Deployment,unexpected replica loss,exact Deployment UID and unavailable backend service,pilot
+Namespace,namespace quota exhaustion,exact namespace quota and admission rejection,planned
+ConfigMap,invalid test configuration,exact ConfigMap UID and consumer validation rejects change,planned
+StatefulSet,replica identity or readiness loss,ordinal readiness and continuity probe,planned
+DaemonSet,node-local workload unavailable,per-node scheduled and ready count,planned
+Job,job execution failure,condition plus job workload outcome,planned
+CronJob,scheduled run missed,expected schedule and actual Jobs,planned
+HorizontalPodAutoscaler,scaling metric unavailable,HPA conditions and observed metric timestamps,planned
+NetworkPolicy,test traffic denied,policy selection and isolated path probe,planned
+Ingress,routing backend unavailable,Ingress UID rule path and end-to-end probe,planned
+Host,isolated worker unavailable,node readiness and workload relocation,planned
+Container,readiness or process failure,exact container instance and exit or probe evidence,planned
+Volume,mount failure,volume identity and mount or read-write probe,planned
+PersistentVolumeClaim,binding failure,exact PVC UID conditions and waiting workload,planned
+PersistentVolume,bound storage unavailable,exact PV UID and bound consumer access probe,planned
+StorageClass,provisioning failure,exact StorageClass identity and provisioner condition,planned
+Gateway,listener unavailable,Gateway listener conditions and connectivity probe,planned
+Route,route unresolved,exact route source kind and attachment plus probe,planned
+Certificate,test certificate validity failure,exact certificate identity and TLS validation,planned
+Secret,invalid test credential,exact Secret UID and consumer authentication test,planned
+ServiceAccount,test workload identity rejected,exact ServiceAccount UID and expected authorization probe,planned
+Role,required permission missing,exact Role UID and authorization regression,planned
+RoleBinding,required role grant absent,exact RoleBinding UID and authorization regression,planned
