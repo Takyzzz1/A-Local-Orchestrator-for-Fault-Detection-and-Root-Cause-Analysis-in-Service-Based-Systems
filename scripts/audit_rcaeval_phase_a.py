@@ -1,4 +1,4 @@
-﻿"""CPU-only GNN1 shortcut audit on a single frozen outer-dev split plan."""
+"""CPU-only GNN1 shortcut audit on a single frozen outer-dev split plan."""
 from collections import Counter, defaultdict
 import csv
 import hashlib

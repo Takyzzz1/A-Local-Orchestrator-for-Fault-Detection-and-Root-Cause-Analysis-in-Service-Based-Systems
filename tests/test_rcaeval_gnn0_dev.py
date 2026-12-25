@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 
 from gnn0_rcaeval_dev import classify, labeled_ids, load_graph, scores
 

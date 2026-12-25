@@ -1,4 +1,4 @@
-﻿# PREREG — Local N1–N6 pilot, Vast phase
+# PREREG — Local N1–N6 pilot, Vast phase
 
 Registered: 2026-12-24, after DEV readiness commit `cc3e1b2`.
 Mode: local pilot, not holdout; no accuracy claims. Data are exploratory and limited to this pilot.

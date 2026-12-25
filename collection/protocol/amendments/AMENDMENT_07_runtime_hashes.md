@@ -1,4 +1,4 @@
-﻿# Amendment 07 — correct binary and deployed helper hashes
+# Amendment 07 — correct binary and deployed helper hashes
 
 Committed 2026-12-24 before any recovery packaging or next slot. No official slot has started after `pilot-05`.
 

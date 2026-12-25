@@ -1,4 +1,4 @@
-﻿param(
+param(
     [Parameter(Mandatory=$true)][string]$HostName,
     [Parameter(Mandatory=$true)][int]$Port,
     [Parameter(Mandatory=$true)][string]$UserName,

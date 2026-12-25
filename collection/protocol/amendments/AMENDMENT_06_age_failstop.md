@@ -1,4 +1,4 @@
-﻿# Amendment 06 — age prerequisite and fail-stop archive
+# Amendment 06 — age prerequisite and fail-stop archive
 
 Committed 2026-12-24 before slot 2. Slot `pilot-05` is consumed as a fail-stop and will not be rerun. It completed the 600-second telemetry window, then the runner raised `FileNotFoundError` while producing the label. The case directory contains its metrics and trace export, while `labels/` is empty. Post-run inspection confirmed that the VM had no `age` executable. This is the most likely cause; the stored exception does not name the missing executable, so the report will preserve that uncertainty.
 

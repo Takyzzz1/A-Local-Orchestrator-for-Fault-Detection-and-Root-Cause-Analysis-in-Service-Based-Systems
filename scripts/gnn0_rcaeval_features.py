@@ -1,4 +1,4 @@
-﻿"""GNN0 development-only non-name feature comparison."""
+"""GNN0 development-only non-name feature comparison."""
 import argparse,re,json
 from collections import Counter,defaultdict,deque
 from pathlib import Path

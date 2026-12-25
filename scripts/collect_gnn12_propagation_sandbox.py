@@ -1,4 +1,4 @@
-﻿"""Collect reviewed-intake candidates in distinct local kind sandbox namespaces."""
+"""Collect reviewed-intake candidates in distinct local kind sandbox namespaces."""
 from __future__ import annotations
 
 import argparse

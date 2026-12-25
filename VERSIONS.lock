@@ -1,4 +1,4 @@
-﻿# Pinned local experiment inputs (Linux/amd64 container digests).
+# Pinned local experiment inputs (Linux/amd64 container digests).
 DeathStarBench/hotelReservation=commit:6ecb09706140f8730b5385c08f1386c654c3c526
 jaegertracing/all-in-one=1.41.0@sha256:835018cf270ddbad2fe1eaa13cbfb14edef83d029818c681b6336c70e8aa91db
 grafana/loki=3.7.0@sha256:ac6ad1d73bd4c3c38edc93f91ebc217672fa657c20a5dc7b4b0e25baeec7bebb

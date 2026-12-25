@@ -1,4 +1,4 @@
-﻿# Amendment 04 — correct preregistered load-generator input path
+# Amendment 04 — correct preregistered load-generator input path
 
 Committed 2026-12-24 before any official slot. `collection/PREREG_pilot_n1n6.md` remains unchanged.
 

@@ -1,4 +1,4 @@
-﻿"""Inference for already-built anonymous RCAEval dev/holdout features.
+"""Inference for already-built anonymous RCAEval dev/holdout features.
 
 This module does not read data, folds, or evaluation targets.
 """

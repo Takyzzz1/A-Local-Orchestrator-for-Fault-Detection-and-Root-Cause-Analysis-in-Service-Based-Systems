@@ -1,4 +1,4 @@
-﻿cpu:
+cpu:
   checks: ["Đối chiếu CPU và throttling với cửa sổ bình thường."]
   mitigation: {id: cpu-capacity, risk: medium, text: "Cân nhắc tăng năng lực hoặc giảm tải sau khi xác nhận giới hạn tài nguyên."}
   resolution: {id: cpu-profile, risk: medium, text: "Phân tích đường xử lý tiêu thụ CPU và kiểm thử bản sửa dưới tải."}

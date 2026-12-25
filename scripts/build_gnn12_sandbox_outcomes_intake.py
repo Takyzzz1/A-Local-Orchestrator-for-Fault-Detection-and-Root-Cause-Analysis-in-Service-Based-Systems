@@ -1,4 +1,4 @@
-﻿"""Build development-only candidates from local outcome evidence."""
+"""Build development-only candidates from local outcome evidence."""
 from __future__ import annotations
 
 import argparse

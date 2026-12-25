@@ -1,4 +1,4 @@
-﻿"""Prepare case-local pre-injection graphs and isolated RCAEval evaluation targets."""
+"""Prepare case-local pre-injection graphs and isolated RCAEval evaluation targets."""
 import argparse
 import csv
 import hashlib

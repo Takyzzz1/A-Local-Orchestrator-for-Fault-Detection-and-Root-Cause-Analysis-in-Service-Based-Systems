@@ -1,4 +1,4 @@
-﻿# Amendment 05 — hash the exact source bytes deployed on Vast
+# Amendment 05 — hash the exact source bytes deployed on Vast
 
 Committed 2026-12-24 before any official slot. No case has started. This amendment supersedes the corresponding locked-input SHA-256 values in `collection/PREREG_pilot_n1n6.md` and amendment 04 for files transferred in the source tar.
 

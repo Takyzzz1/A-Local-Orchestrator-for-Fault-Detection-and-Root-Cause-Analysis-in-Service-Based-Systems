@@ -4,9 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "logrca"
-version = "1.2.0"
-description = "Local Workbench for fault detection and root-cause analysis in microservice systems"
+version = "1.2.1"
+description = "Local, CPU-only workbench for fault detection and root-cause analysis in microservice systems."
 requires-python = ">=3.11"
+readme = "README.md"
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.13",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
 authors = [{name = "Trương Anh Kỳ"}]
 license = {file = "LICENSE"}
 dependencies = [
@@ -22,6 +31,11 @@ dependencies = [
   "jsonschema==4.25.1",
   "pandas",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Takyzzz1/A-Local-Orchestrator-for-Fault-Detection-and-Root-Cause-Analysis-in-Service-Based-Systems"
+Repository = "https://github.com/Takyzzz1/A-Local-Orchestrator-for-Fault-Detection-and-Root-Cause-Analysis-in-Service-Based-Systems"
+Issues = "https://github.com/Takyzzz1/A-Local-Orchestrator-for-Fault-Detection-and-Root-Cause-Analysis-in-Service-Based-Systems/issues"
 
 [project.optional-dependencies]
 test = [

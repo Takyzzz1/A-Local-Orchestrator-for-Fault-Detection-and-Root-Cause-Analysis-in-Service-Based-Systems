@@ -1,4 +1,4 @@
-﻿"""CPU GNN2 graph controls on the existing Phase A development split."""
+"""CPU GNN2 graph controls on the existing Phase A development split."""
 from collections import Counter, defaultdict
 from pathlib import Path
 from time import perf_counter

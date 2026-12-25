@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, release-v1.2]
+    branches: [main, release-v1.2, release-v1.2.1]
   pull_request:
     branches: [main]
 
@@ -32,3 +32,5 @@ jobs:
         run: python -m pytest collection/kit/tests -q --import-mode=importlib -p no:cacheprovider
       - name: Verify frozen files
         run: python scripts/verify_freeze.py
+      - name: Check text encoding
+        run: python scripts/check_text_encoding.py

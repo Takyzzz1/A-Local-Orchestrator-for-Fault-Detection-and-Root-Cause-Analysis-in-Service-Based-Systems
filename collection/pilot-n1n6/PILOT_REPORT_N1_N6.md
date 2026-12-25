@@ -1,4 +1,4 @@
-﻿# N1–N6 pilot report
+# N1–N6 pilot report
 
 ## Scope, integrity, and scoring boundary
 

@@ -1,4 +1,4 @@
-﻿"""Build RCAEval temporal sequences on one immutable pre-injection DKG per case."""
+"""Build RCAEval temporal sequences on one immutable pre-injection DKG per case."""
 
 import argparse
 import csv

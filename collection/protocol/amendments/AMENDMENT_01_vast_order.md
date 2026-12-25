@@ -1,4 +1,4 @@
-# Amendment 01 ? Vast order and preflight sequence
+# Amendment 01: Vast order and preflight sequence
 
 This amendment registered 8 primary slots and up to 4 reserve slots. No official slot could start until preflight completed.
 

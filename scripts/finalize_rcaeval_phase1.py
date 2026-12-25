@@ -1,4 +1,4 @@
-﻿"""Seal distinct anonymous model views after RCAEval case preparation."""
+"""Seal distinct anonymous model views after RCAEval case preparation."""
 import argparse
 import hashlib
 import hmac

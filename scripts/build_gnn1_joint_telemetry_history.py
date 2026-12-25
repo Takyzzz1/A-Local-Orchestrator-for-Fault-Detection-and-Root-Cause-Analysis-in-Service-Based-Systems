@@ -1,4 +1,4 @@
-﻿"""Join exact Kubernetes telemetry and topology histories to pending outcome evidence."""
+"""Join exact Kubernetes telemetry and topology histories to pending outcome evidence."""
 from __future__ import annotations
 
 import argparse

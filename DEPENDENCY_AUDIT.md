@@ -1,4 +1,4 @@
-﻿# Dependency audit (AST imports across src/, scripts/, collection/, bench/, tests/)
+# Dependency audit (AST imports across src/, scripts/, collection/, bench/, tests/)
 
 | Dependency | Direct import evidence | Classification |
 |---|---|---|
@@ -22,7 +22,7 @@
 | networkx, requests, PyMuPDF, Pillow, python-docx | scripts only | optional research |
 | joblib | src (1), scripts (11); also scikit-learn dependency | supplied transitively; no duplicate pin |
 
-The AST pass found one pre-existing parse error in `scripts/evaluate_local_llm.py` (unmatched `}` at line 179); it was not changed. No dependency versions recorded in FREEZE v1 were changed.
+The earlier parse error in `scripts/evaluate_local_llm.py` was corrected; `compileall` now passes. No dependency versions recorded in FREEZE v1 were changed.
 
 Install the product core with `python -m pip install -r requirements.txt`; add `.[test]` for tests, `.[app]` to serve the API, and named extras for optional workflows.
 
@@ -30,4 +30,4 @@ Install the product core with `python -m pip install -r requirements.txt`; add `
 
 In the dedicated environment, `python scripts/verify_freeze.py` verified 17 frozen file hashes. The four tests that require sealed evaluation inputs carry the `requires_sealed_bundle` marker and are excluded from public CI. The remaining 31 product tests pass with `pytest -m "not requires_sealed_bundle"`.
 
-The AST pass spans `src/`, `scripts/`, `collection/`, `bench/`, and `tests/`. It found one pre-existing syntax parse error in `scripts/evaluate_local_llm.py`, so import counts for that file are incomplete.
+The AST pass spans `src/`, `scripts/`, `collection/`, `bench/`, and `tests/`. `scripts/evaluate_local_llm.py` is included after correcting its unmatched closing brace.

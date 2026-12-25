@@ -1,6 +1,6 @@
-# Amendment 02 ? detached runner and reconnect/export protocol
+# Amendment 02: detached runner and reconnect/export protocol
 
-Date: 2026-12-24. This amendment records the detached execution and recovery requirements for the N1?N6 pilot.
+Date: 2026-12-24. This amendment records the detached execution and recovery requirements for the N1–N6 pilot.
 
 ## Execution and resume
 

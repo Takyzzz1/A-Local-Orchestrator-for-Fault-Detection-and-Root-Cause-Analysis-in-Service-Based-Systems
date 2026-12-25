@@ -1,4 +1,4 @@
-﻿"""CPU-only GNN0 feature and development split ladder."""
+"""CPU-only GNN0 feature and development split ladder."""
 import ast
 import csv
 import importlib.metadata

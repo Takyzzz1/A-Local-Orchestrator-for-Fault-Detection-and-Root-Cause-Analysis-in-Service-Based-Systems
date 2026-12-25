@@ -171,10 +171,14 @@ def evaluate(cases: list[dict]) -> dict:
         "injection_cases": injection_cases,
         "latency_ms": {"mean": statistics.fmean(durations) if durations else None, "p95": p95},
         "peak_ram_gb": round(peak_rss / (1024**3), 3),
-        "human_rubric": "ch\u01b0a c\u00f3 ng\u01b0\u1eddi ch\u1ea5m",
-            dimension: round(statistics.fmean(scores), 3) if scores else None
-            for dimension, scores in human_scores.items()
-        } if any(human_scores.values()) else "ch\u01b0a c\u00f3 ng\u01b0\u1eddi ch\u1ea5m",
+        "human_rubric": (
+            {
+                dimension: round(statistics.fmean(scores), 3) if scores else None
+                for dimension, scores in human_scores.items()
+            }
+            if any(human_scores.values())
+            else "not rated by humans"
+        ),
         "deterministic_order": list(DETERMINISTIC_ORDER),
     }
     rates_pass = (

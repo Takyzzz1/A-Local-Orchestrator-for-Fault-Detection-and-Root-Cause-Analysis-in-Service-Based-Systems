@@ -1,4 +1,4 @@
-﻿"""Leakage regression checks for the RCAEval RF audit."""
+"""Leakage regression checks for the RCAEval RF audit."""
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq

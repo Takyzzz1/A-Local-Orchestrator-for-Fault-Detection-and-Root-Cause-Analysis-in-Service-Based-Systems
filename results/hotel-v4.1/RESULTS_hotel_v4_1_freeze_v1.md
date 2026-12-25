@@ -1,4 +1,4 @@
-# Hotel v4.1 ? FREEZE v1 aggregate results
+# Hotel v4.1: FREEZE v1 aggregate results
 
 - Cohort: 25 registered; 7 valid; 1 invalid; 17 not run.
 - Interpretation: descriptive, n = 7; the cohort fail-stopped and no cases were replaced.

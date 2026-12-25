@@ -1,4 +1,4 @@
-﻿import pyarrow as pa
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 import prepare_rcaeval_temporal as temporal

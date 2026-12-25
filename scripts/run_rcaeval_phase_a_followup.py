@@ -1,4 +1,4 @@
-﻿"""Run the pre-injection placebo and GNN2 diagnostics on the locked Phase A splits."""
+"""Run the pre-injection placebo and GNN2 diagnostics on the locked Phase A splits."""
 from collections import Counter, defaultdict
 import csv
 import hashlib

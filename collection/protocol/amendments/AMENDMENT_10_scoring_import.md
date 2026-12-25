@@ -1,4 +1,4 @@
-﻿# Amendment 10 — scoring import path correction
+# Amendment 10 — scoring import path correction
 
 Committed 2026-12-25 before any label decryption. The first invocation of the amendment 09 scorer stopped at import with `ModuleNotFoundError: collection`. It created no prediction manifest, snapshot, prediction, or score file and did not open any label path. No label was decrypted.
 

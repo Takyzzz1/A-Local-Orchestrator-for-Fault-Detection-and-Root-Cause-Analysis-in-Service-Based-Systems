@@ -1,4 +1,4 @@
-﻿# Amendment 08 — use a compatible age public recipient
+# Amendment 08 — use a compatible age public recipient
 
 Committed 2026-12-24 before the next official slot. `pilot-05` remains a consumed invalid fail-stop and will not be rerun.
 

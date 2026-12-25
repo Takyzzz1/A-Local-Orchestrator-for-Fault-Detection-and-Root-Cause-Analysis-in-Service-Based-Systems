@@ -1,4 +1,4 @@
-# N1?N6 collection method
+# N1–N6 collection method
 
 This method describes the Compose pilot kit and its evidence boundaries. One pilot ran 12 preregistered slots. Its results are descriptive; the pilot is not a general accuracy estimate.
 
@@ -14,12 +14,12 @@ This method describes the Compose pilot kit and its evidence boundaries. One pil
 
 ## Controls
 
-- **N1 ? sealed labels:** the collection process receives an age public recipient only. The scorer verifies ciphertext SHA-256 before a single local decryption. The private identity stays outside the public repository.
-- **N2 ? measurable effects:** CPU, memory, disk, delay, and loss use preregistered dose/effect gates. Failed gates are reported invalid.
-- **N3 ? randomized onset:** onset is stored in the encrypted label. An online detector must process frames without access to onset. The pilot scorer did not implement this replay, so no detection rate, latency, or false-alarm result is available.
-- **N4 ? sham control:** sham slots follow the same load and telemetry path without fault injection; the gate requires telemetry and no registered threshold crossing.
-- **N5 ? trace impact:** compare per-service baseline and post-onset trace error rates and p95 latency using the preregistered windows. The public pilot report identifies its additional raw-trace recomputation as post-hoc and records the missing paired metric-label comparison.
-- **N6 ? integrity:** SHA-256 each case manifest and archive, link manifests in order, verify after each export, and reject a byte-modified archive. The public repository contains hashes, not archives.
+- **N1: sealed labels:** the collection process receives an age public recipient only. The scorer verifies ciphertext SHA-256 before a single local decryption. The private identity stays outside the public repository.
+- **N2: measurable effects:** CPU, memory, disk, delay, and loss use preregistered dose/effect gates. Failed gates are reported invalid.
+- **N3: randomized onset:** onset is stored in the encrypted label. An online detector must process frames without access to onset. The pilot scorer did not implement this replay, so no detection rate, latency, or false-alarm result is available.
+- **N4: sham control:** sham slots follow the same load and telemetry path without fault injection; the gate requires telemetry and no registered threshold crossing.
+- **N5: trace impact:** compare per-service baseline and post-onset trace error rates and p95 latency using the preregistered windows. The public pilot report identifies its additional raw-trace recomputation as post-hoc and records the missing paired metric-label comparison.
+- **N6: integrity:** SHA-256 each case manifest and archive, link manifests in order, verify after each export, and reject a byte-modified archive. The public repository contains hashes, not archives.
 
 ## Pilot outcome and limits
 

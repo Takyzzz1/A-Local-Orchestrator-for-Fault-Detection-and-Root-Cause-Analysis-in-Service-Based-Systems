@@ -1,12 +1,22 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it."
-title: "LogRCA: Fault Detection and Root-Cause Analysis for Microservice Systems"
+title: "A Local Orchestrator for Fault Detection and Root Cause Analysis in Service-Based Systems"
 authors:
-  - family-names: "K?"
-    given-names: "Tr??ng Anh"
+  - family-names: "Trương"
+    given-names: "Anh Kỳ"
     affiliation: "FPT University"
 year: 2026
 type: software
-version: 1.2.0
+version: 1.2.1
 date-released: 2026-12-25
 license: MIT
+repository-code: "https://github.com/Takyzzz1/A-Local-Orchestrator-for-Fault-Detection-and-Root-Cause-Analysis-in-Service-Based-Systems"
+preferred-citation:
+  type: thesis
+  genre: "Master's thesis"
+  title: "A Local Orchestrator for Fault Detection and Root Cause Analysis in Service-Based Systems"
+  authors:
+    - family-names: "Trương"
+      given-names: "Anh Kỳ"
+  institution: "FPT University"
+  year: 2026

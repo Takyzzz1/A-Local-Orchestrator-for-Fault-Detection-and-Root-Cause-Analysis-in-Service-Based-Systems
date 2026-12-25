@@ -1,4 +1,4 @@
-﻿"""Bounded development-only RCAEval GNN1 and GNN2 comparisons."""
+"""Bounded development-only RCAEval GNN1 and GNN2 comparisons."""
 import argparse,json,warnings
 from collections import Counter,defaultdict,deque
 from pathlib import Path

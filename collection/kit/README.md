@@ -1,6 +1,6 @@
 # Collection kit
 
-This Compose-based research kit was used for one descriptive N1?N6 pilot. The published pilot contained 12 slots: 8 effect-gate valid, 3 invalid, and 1 fail-stop. It is not a production collector or a general accuracy evaluation.
+This Compose-based research kit was used for one descriptive N1–N6 pilot. The published pilot contained 12 slots: 8 effect-gate valid, 3 invalid, and 1 fail-stop. It is not a production collector or a general accuracy evaluation.
 
 ## Components
 

@@ -1,4 +1,4 @@
-﻿"""Train and compare dynamic GNN1 models using independently reviewed histories."""
+"""Train and compare dynamic GNN1 models using independently reviewed histories."""
 from __future__ import annotations
 
 import argparse

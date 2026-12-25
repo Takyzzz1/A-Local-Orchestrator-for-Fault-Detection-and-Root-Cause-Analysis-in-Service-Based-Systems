@@ -1,4 +1,4 @@
-# Amendment 03 ? all-in credit and budget stop
+# Amendment 03: all-in credit and budget stop
 
 Date: 2026-12-24. This amendment supersedes earlier forecast ceilings and reserve floors.
 

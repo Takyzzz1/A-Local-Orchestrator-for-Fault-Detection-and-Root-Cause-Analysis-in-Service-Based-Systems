@@ -1,4 +1,4 @@
-﻿"""Register and seal documented two-level GNN0 labels without opening an evaluation fold."""
+"""Register and seal documented two-level GNN0 labels without opening an evaluation fold."""
 import argparse
 import csv
 import json

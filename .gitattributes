@@ -1,3 +1,4 @@
+* text=auto eol=lf
 experiments/logrca-base-dense-20261209/PROMPT_A_ARTIFACTS.sha256 -text
 experiments/logrca-fusion-dense-20261209/PROMPT_B_ARTIFACTS.sha256 -text
 experiments/logrca-product-freeze-20261209/FREEZE.json -text

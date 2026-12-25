@@ -18,20 +18,23 @@ Source: `experiments/logrca-fusion-dense-20261209/STEP3_SUMMARY.md`, rows `rcaev
 | Dataset / method | n | Hit@1 | Hit@3 | MRR |
 |---|---:|---:|---:|---:|
 | GAIA MicroSS, P1 | 963 | 19.63% | 48.81% | not reported here |
+| GAIA MicroSS, max_z | 963 | 13.91% | not reported here | not reported here |
 | Hotel v4.1, P1 | 7 valid | 3/7 (0.429) | 6/7 (0.857) | 0.671 |
 | Hotel v4.1, max_z | 7 valid | 2/7 (0.286) | 6/7 (0.857) | 0.556 |
 
 Hotel v4.1 is descriptive, n = 7. P1 95% percentile case-bootstrap intervals are Hit@1 [0.143, 0.714], Hit@3 [0.571, 1.000], MRR [0.443, 0.857]. max_z intervals are [0.000, 0.571], [0.571, 1.000], and [0.326, 0.786], respectively. See the [aggregate result](../results/hotel-v4.1/RESULTS_hotel_v4_1_freeze_v1.md) and its [machine-readable summary](../results/hotel-v4.1/RESULTS_hotel_v4_1_freeze_v1.json). Case-level labels are not distributed.
 
-## N1?N6 collection pilot
+## N1–N6 collection pilot
 
 The Compose pilot ran 12 slots: 8 gate-valid, 3 gate-invalid, and 1 fail-stop. It is descriptive. For the six valid non-sham cases, P1 Hit@1 was 5/6 and Hit@3 was 6/6. Existing snapshot `max_z` values yielded 4/6 and 6/6 after post-hoc rank extraction. These small counts are not general performance estimates.
+
+The external aggregate summary records GAIA `max_z` Hit@1 as 13.91%. It does not report max_z Hit@3, so that value is left unreported.
 
 | Check | Status |
 |---|---|
 | N1 | FAIL |
 | N2 | PARTIAL |
-| N3 | PARTIAL ? unknown-onset online replay not evaluated |
+| N3 | PARTIAL: unknown-onset online replay not evaluated |
 | N4 | PASS |
 | N5 | PARTIAL |
 | N6 | PASS |

@@ -1,4 +1,4 @@
-﻿# Amendment 09 — one-pass local scoring procedure
+# Amendment 09 — one-pass local scoring procedure
 
 Committed 2026-12-25 after all 12 preregistered slots were closed, all 12 archives were exported, and local chain verification returned `ok: true, count: 12`. Every local archive SHA-256 matched the direct remote SHA-256. No label has been decrypted yet.
 
