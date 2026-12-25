@@ -1,4 +1,4 @@
-[Ti?ng Vi?t](README.vi.md) | English
+[Tiếng Việt](README.vi.md) | English
 
 # LogRCA
 
@@ -20,11 +20,11 @@
 
 | Evaluation | P1 | max_z | Scope |
 |---|---:|---:|---|
-| RCAEval development, fault-type holdout | Hit@1 0.8607 | ? | 11 folds |
-| RCAEval development, system holdout | Hit@1 0.8814 | ? | 3 folds |
-| GAIA MicroSS external holdout | Hit@1 19.63%; Hit@3 48.81% | ? | 963 cases |
+| RCAEval development, fault-type holdout | Hit@1 0.8607 | not reported | 11 folds |
+| RCAEval development, system holdout | Hit@1 0.8814 | not reported | 3 folds |
+| GAIA MicroSS external holdout | Hit@1 19.63%; Hit@3 48.81% | not reported | 963 cases |
 | Hotel v4.1 | Hit@1 3/7; Hit@3 6/7; MRR 0.671 | Hit@1 2/7; Hit@3 6/7; MRR 0.556 | descriptive, n = 7 |
-| N1?N6 collection pilot | Hit@1 5/6; Hit@3 6/6 | 4/6; 6/6 (post-hoc) | descriptive, 6 valid non-sham cases |
+| N1-N6 collection pilot | Hit@1 5/6; Hit@3 6/6 | 4/6; 6/6 (post-hoc) | descriptive, 6 valid non-sham cases |
 
 The external-system results are substantially below development results. See [results and sources](docs/results.md) for confidence intervals and limitations.
 
@@ -51,18 +51,18 @@ python -m pytest src/logrca/tests -q --import-mode=importlib -p no:cacheprovider
 
 31 product tests pass; 4 verification tests require a sealed evaluation bundle that is not published. CI runs the product tests with the sealed-bundle marker deselected. The optional Qwen2.5-3B-Instruct Q4_K_M model is [available from Hugging Face](https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/blob/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf); verify SHA-256 `9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94`. Model weights are not included.
 
-## Data collection protocol (N1?N6)
+## Data collection protocol (N1-N6)
 
 The Compose kit was piloted once across 12 slots. Status and evidence are reported without a general accuracy claim:
 
 | Check | Status | Summary |
 |---|---|---|
-| N1 ? sealed labels | FAIL | 11 labels were sealed; one slot stopped before label creation |
-| N2 ? measured effect gates | PARTIAL | 8 slots passed, 3 failed a gate, 1 fail-stopped |
-| N3 ? unknown-onset detection | PARTIAL | Online replay, detection latency, and pre-onset false alarms were not evaluated |
-| N4 ? sham control | PASS | Both sham slots had no P1 alert and an empty trace-affected set |
-| N5 ? trace impact | PARTIAL | Aggregate trace audit is descriptive; see the pilot report |
-| N6 ? archive integrity | PASS | All 12 archives and the manifest chain verified |
+| N1: sealed labels | FAIL | 11 labels were sealed; one slot stopped before label creation |
+| N2: measured effect gates | PARTIAL | 8 slots passed, 3 failed a gate, 1 fail-stopped |
+| N3: unknown-onset detection | PARTIAL | Online replay, detection latency, and pre-onset false alarms were not evaluated |
+| N4: sham control | PASS | Both sham slots had no P1 alert and an empty trace-affected set |
+| N5: trace impact | PARTIAL | Aggregate trace audit is descriptive; see the pilot report |
+| N6: archive integrity | PASS | All 12 archives and the manifest chain verified |
 
 For the six valid non-sham cases, P1 had Hit@1 5/6 and Hit@3 6/6. The existing snapshot `max_z` values give 4/6 and 6/6 after post-hoc rank extraction. See the [pilot report](collection/pilot-n1n6/PILOT_REPORT_N1_N6.md), [method](collection/protocol/METHOD.md), and [hash inventory](collection/pilot-n1n6/ARCHIVE_SHA256.txt).
 
@@ -84,13 +84,13 @@ The frozen configuration is [FREEZE v1](experiments/logrca-product-freeze-202612
 - Performance is lower on external systems than on development evaluations.
 - Service graphs can be sparse or incomplete.
 - Hotel v4.1 is a descriptive sample with seven valid cases.
-- The N1?N6 pilot is descriptive; six valid non-sham cases do not establish general performance.
+- The N1-N6 pilot is descriptive; six valid non-sham cases do not establish general performance.
 - N3 online unknown-onset detection was not evaluated.
 - The Compose kit has not been validated on a later campaign. Fixes added from pilot findings are explicitly marked as unverified on a real campaign.
 
 ## Citation and acknowledgements
 
-See [CITATION.cff](CITATION.cff). Author: Tr??ng Anh K?, FPT University. Acknowledgements: TS. Tr?n Thanh Tr?c and TS. Nguy?n S? Th?n.
+See [CITATION.cff](CITATION.cff). Author: Trương Anh Kỳ, FPT University. Acknowledgements: TS. Trần Thanh Trúc and TS. Nguyễn Sĩ Thìn.
 
 ## License
 
