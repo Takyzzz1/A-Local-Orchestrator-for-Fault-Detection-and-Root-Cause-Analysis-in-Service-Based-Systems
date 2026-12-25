@@ -1,0 +1,73 @@
+services:
+  frontend:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  search:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  geo:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  rate:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  profile:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  reservation:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  user:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  recommendation:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  review:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  attractions:
+    environment: {JAEGER_SAMPLE_RATIO: "1.0"}
+  loadgen:
+    build:
+      context: ./wrk2/src
+      dockerfile: LogRCA.Dockerfile
+    image: logrca/wrk2:source-pinned
+    entrypoint: ["/usr/local/bin/wrk"]
+    profiles: ["manual"]
+  consul:
+    image: hashicorp/consul:latest@sha256:a88c5e1c766c8060c70310127b045ab9073b97e7bbeb81da63906c8e23738e04
+  jaeger:
+    image: jaegertracing/all-in-one:1.41.0@sha256:835018cf270ddbad2fe1eaa13cbfb14edef83d029818c681b6336c70e8aa91db
+  mongodb-geo:
+    image: mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+  mongodb-profile:
+    image: mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+  mongodb-rate:
+    image: mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+  mongodb-review:
+    image: mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+  mongodb-attractions:
+    image: mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+  mongodb-recommendation:
+    image: mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+  mongodb-reservation:
+    image: mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+  mongodb-user:
+    image: mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+  memcached-rate:
+    image: memcached:latest@sha256:7556bda7586467eb8af585e31bb15d105885ca3aab93e4f60c05178e3ca733ea
+  memcached-review:
+    image: memcached:latest@sha256:7556bda7586467eb8af585e31bb15d105885ca3aab93e4f60c05178e3ca733ea
+  memcached-profile:
+    image: memcached:latest@sha256:7556bda7586467eb8af585e31bb15d105885ca3aab93e4f60c05178e3ca733ea
+  memcached-reserve:
+    image: memcached:latest@sha256:7556bda7586467eb8af585e31bb15d105885ca3aab93e4f60c05178e3ca733ea
+  prometheus:
+    image: prom/prometheus:v2.55.1@sha256:2659f4c2ebb718e7695cb9b25ffa7d6be64db013daba13e05c875451cf51b0d3
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=1d"]
+    ports: ["9090:9090"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1@sha256:3cde6faf0791ebf7b41d6f8ae7145466fed712ea6f252c935294d2608b1af388
+    privileged: true
+    ports: ["8080:8080"]
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+    restart: unless-stopped

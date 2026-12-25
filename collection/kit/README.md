@@ -1,14 +1,29 @@
-# Collection kit ? prototype
+# Collection kit
 
-This directory contains a prototype contract and runner skeleton for a system-configurable collection workflow. It is not a completed general-purpose collection system and has not been used to collect official data.
+This Compose-based research kit was used for one descriptive N1?N6 pilot. The published pilot contained 12 slots: 8 effect-gate valid, 3 invalid, and 1 fail-stop. It is not a production collector or a general accuracy evaluation.
 
-The prototype documents the proposed N1?N6 workflow: preregistration and sealed labels, measurable effect gates, continuous capture with randomized onset, sham controls, trace-derived impact labels, and chained archive hashes. These are design goals and prototype interfaces, not claims that a campaign has been run.
+## Components
 
-The current exporter expects precomputed FREEZE v1 feature vectors; raw telemetry conversion is not implemented. The campaign runner requires a system-specific adapter and refuses live execution without one. No official Hotel or second-system data were collected with this kit.
+- System and fault definitions under `systems/` and `faults.yaml`.
+- Compose adapter, telemetry export, and measurable effect gates.
+- Age-sealed labels and one-way hash-chained case archives.
+- Detached runner and archive verification tools.
+- Unit tests under `tests/`.
 
-Run the prototype contract tests from the repository root:
+## Local setup
+
+A Linux host with Docker Compose, `git`, and shell tools is required. `bootstrap_vast.sh` checks or installs `age` before it clones or starts the stack. The Pumba stress helper builds stress-ng 0.22.02 from its hash-locked source archive; the large compiled binary is not stored in this repository.
+
+Run kit tests from the repository root:
 
 ```powershell
 $env:PYTHONPATH = "."
-python -m pytest collection/kit/tests -q
+python -m pytest collection/kit/tests -q -p no:cacheprovider
 ```
+
+## Known limits
+
+- The pilot exposed a missing-`age` startup check and a DELAY case whose effect on its target could not be verified from retained logs.
+- Netem is now checked in the target network namespace and its diagnostic output is archived, but this fix has not been verified on a real campaign.
+- Unknown-onset replay remains an unimplemented interface; no N3 detection result is reported.
+- Public release files contain protocol and aggregate summaries only, not telemetry, archives, or labels.

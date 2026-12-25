@@ -1,0 +1,34 @@
+name: hotel-reservation-compose
+mode: DEV
+runtime: docker-compose
+project_name: logrca-pilot
+compose_files:
+  - references/hotelReservation/docker-compose.yml
+  - collection/kit/compose/observability.compose.yaml
+prometheus_url: http://127.0.0.1:9090
+jaeger_url: http://127.0.0.1:16686
+services:
+  - {name: frontend, trace_service: frontend, faults: [CPU, MEM, DISK, DELAY, LOSS]}
+  - {name: search, trace_service: search, faults: [CPU, MEM, DISK, DELAY, LOSS]}
+  - {name: geo, trace_service: geo, faults: [CPU, MEM, DISK, DELAY, LOSS]}
+  - {name: rate, trace_service: rate, faults: [CPU, MEM, DISK, DELAY, LOSS]}
+  - {name: profile, trace_service: profile, faults: [CPU, MEM, DISK, DELAY, LOSS]}
+  - {name: reservation, trace_service: reservation, faults: [CPU, MEM, DISK, DELAY, LOSS]}
+  - {name: user, trace_service: user, faults: [CPU, MEM, DISK, DELAY, LOSS]}
+metric_map:
+  cpu_usage_seconds_total: container_cpu_usage_seconds_total
+  memory_working_set_bytes: container_memory_working_set_bytes
+  network_receive_bytes_total: container_network_receive_bytes_total
+  disk_reads_bytes_total: container_fs_reads_bytes_total
+  disk_write_bytes_total: container_fs_writes_bytes_total
+  http_requests_total: null
+  http_errors_total: null
+  http_latency_seconds: null
+pins:
+  alpine_manifest_sha256: bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+  pumba_image: ghcr.io/alexei-led/pumba:latest@sha256:11ed15538c7ec688628e2f53917d949e8c16418c146742731c3030ef276b6057
+  stress_image: ghcr.io/alexei-led/stress-ng:0.20.01@sha256:6f5de54261666970ce98abb2d710b6337c44575cd31c5886c63745323a7c12a2
+  nettools_image: ghcr.io/alexei-led/pumba-alpine-nettools:latest@sha256:02a82ce2d64796dbf08fd1277c223eae5b9c9610337ddcb8417da01038cb43a6
+health_checks:
+  - {name: jaeger-query, url: http://127.0.0.1:16686/}
+  - {name: prometheus, url: http://127.0.0.1:9090/-/ready}

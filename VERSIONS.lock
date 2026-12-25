@@ -1,0 +1,25 @@
+﻿# Pinned local experiment inputs (Linux/amd64 container digests).
+DeathStarBench/hotelReservation=commit:6ecb09706140f8730b5385c08f1386c654c3c526
+jaegertracing/all-in-one=1.41.0@sha256:835018cf270ddbad2fe1eaa13cbfb14edef83d029818c681b6336c70e8aa91db
+grafana/loki=3.7.0@sha256:ac6ad1d73bd4c3c38edc93f91ebc217672fa657c20a5dc7b4b0e25baeec7bebb
+timberio/vector=0.63.0-debian@sha256:2539fba41503cb254d07478067d3f2d5fef14c131169ead5ab6ce575bb1e3a64
+
+stress-ng=0.22.02
+stress-ng-source=https://github.com/ColinIanKing/stress-ng/archive/refs/tags/V0.22.02.tar.gz
+stress-ng-source-sha256=860004ce7484311b3296fc52796fbbc34dfb7f644a769bbd4e03935b7a1b0ccb
+stress-ng-static-linux-amd64-sha256=3323dec98d22bbf94814e484c23ea1755bad0454d9edcf6ded1d21bc90662460
+pumba=1.6.0; ghcr.io/alexei-led/pumba@sha256:11ed15538c7ec688628e2f53917d949e8c16418c146742731c3030ef276b6057
+pumba-stress-image=ghcr.io/alexei-led/stress-ng:0.20.01@sha256:6f5de54261666970ce98abb2d710b6337c44575cd31c5886c63745323a7c12a2
+pumba-nettools-image=ghcr.io/alexei-led/pumba-alpine-nettools@sha256:02a82ce2d64796dbf08fd1277c223eae5b9c9610337ddcb8417da01038cb43a6
+age=1.4.0; windows-amd64 test CLI installed outside repository
+age-windows-amd64-zip-sha256=127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f
+stress-ng-build=STATIC=1 make -j2; Alpine 3.25.0 @sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+
+
+# Multi-system Vast collection (planning pins, 2026-12-18)
+OnlineBoutique/source=GoogleCloudPlatform/microservices-demo@10186d6661521cf38c5e542a7868623d4f4c4c29
+SockShop/source=microservices-demo/microservices-demo@9dff06fae4981921caec6a62393a6ebfce4b3e3f
+OpenTelemetryDemo/source=open-telemetry/opentelemetry-demo@64e6e8d48ea10d91f2e221d62b727f0c74440ef8
+TrainTicket/source=FudanSELab/train-ticket@313886e99efb94be6cd45f085c98e0019f59829
+DeathStarBench/socialNetwork/source=delimitrou/DeathStarBench@6ecb09706140f8730b5385c08f1386c654c3c526
+# NOTE: source revisions only; per-service container image digests and rendered manifest hashes must be resolved and recorded before approval/collection.

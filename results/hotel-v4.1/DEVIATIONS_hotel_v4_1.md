@@ -1,0 +1,6 @@
+# Deviations: Hotel v4.1 FREEZE v1 scoring
+
+- One prior scorer invocation loaded the seven VALID Hotel label JSON files into process memory, then failed on its late GAIA reference hash check. It exported no result or metrics. No person viewed the label content. Do not use any intermediate in-memory score values.
+- The prediction file was generated and SHA-256 locked before that label loading: `2fa6768cde5c63ade6bfafb18b3c0b2da5ca3413a44aae7d81f502e538bec236`. The decoupled scoring amendment preserves that file and does not regenerate predictions.
+- Collection stopped at case 08 under the registered fail-stop: cases 01-07 VALID, case 08 STOP_RESET_FAIL, cases 09-25 NOT RUN. The scoring denominator is n=7/25 and results are descriptive only; no case is replaced.
+- GAIA's registered SHA-256 does not match the ignored/untracked current file, and the file is absent from the registration commit. This was recorded separately in `GAIA_HASH_CHECK.md`; the file will not be accessed for Hotel scoring.

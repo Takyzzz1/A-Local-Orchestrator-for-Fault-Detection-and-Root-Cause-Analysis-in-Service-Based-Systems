@@ -1,8 +1,8 @@
-[Tiếng Việt](README.vi.md) | English
+[Ti?ng Vi?t](README.vi.md) | English
 
 # LogRCA
 
-**A local, read-only Workbench for fault detection and root-cause analysis in microservice systems.** It analyzes incident snapshots, telemetry, and service topology, then returns ranked candidates with evidence and can abstain when input is incomplete.
+**A local, read-only Workbench for fault detection and root-cause analysis in microservice systems.** It analyzes incident snapshots, telemetry, and service topology, returns ranked candidates with evidence, and can abstain when input is incomplete.
 
 ![LogRCA architecture](docs/images/architecture.png)
 
@@ -12,21 +12,21 @@
 
 - Evaluates system and fault-type holdouts on development data with fold-aware splits.
 - Combines graph and non-graph signals in the P1 ranking method.
-- Supports an abstention path when required telemetry or evidence is missing.
+- Supports abstention when required telemetry or evidence is missing.
 - Runs locally; optional Qwen inference is separate from the frozen ranking path.
-- Keeps the product path read-only and reports evidence for human review.
-- Includes a prototype kit for repeatable microservice fault collection. It has not produced an official dataset.
+- Includes a Compose-based collection kit and a descriptive 12-slot pilot report.
 
 ## Reported results
 
-| Evaluation | P1 result | Scope |
-|---|---:|---|
-| RCAEval development, root ranking, fault-type holdout | Hit@1 0.8607 | 11-fold axis |
-| RCAEval development, root ranking, system holdout | Hit@1 0.8814 | 3-fold axis |
-| GAIA MicroSS external holdout | Hit@1 19.63%; Hit@3 48.81% | 963 cases |
-| Hotel v4.1 | Hit@1 3/7; Hit@3 6/7; MRR 0.671 | 7 valid cases; descriptive small sample |
+| Evaluation | P1 | max_z | Scope |
+|---|---:|---:|---|
+| RCAEval development, fault-type holdout | Hit@1 0.8607 | ? | 11 folds |
+| RCAEval development, system holdout | Hit@1 0.8814 | ? | 3 folds |
+| GAIA MicroSS external holdout | Hit@1 19.63%; Hit@3 48.81% | ? | 963 cases |
+| Hotel v4.1 | Hit@1 3/7; Hit@3 6/7; MRR 0.671 | Hit@1 2/7; Hit@3 6/7; MRR 0.556 | descriptive, n = 7 |
+| N1?N6 collection pilot | Hit@1 5/6; Hit@3 6/6 | 4/6; 6/6 (post-hoc) | descriptive, 6 valid non-sham cases |
 
-The external system results are substantially below the development results. See [results and sources](docs/results.md) and the limitations below.
+The external-system results are substantially below development results. See [results and sources](docs/results.md) for confidence intervals and limitations.
 
 ## Quick start
 
@@ -42,16 +42,31 @@ python -m uvicorn logrca.api:app --host 127.0.0.1 --port 8816
 
 Open <http://127.0.0.1:8816/v3/>. Example snapshots are in `demo/`.
 
-To verify the frozen file hashes and run product tests:
+Verify frozen file hashes and run product tests:
 
 ```powershell
 python scripts/verify_freeze.py
 python -m pytest src/logrca/tests -q --import-mode=importlib -p no:cacheprovider -m "not requires_sealed_bundle"
 ```
 
-31 product tests pass; 4 A4 verification tests require a sealed evaluation bundle that is not published. CI runs `pytest -m "not requires_sealed_bundle"`. The optional Qwen2.5-3B-Instruct Q4_K_M model is [available from Hugging Face](https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/blob/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf); verify its SHA-256 as `9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94`. Do not commit model weights.
+31 product tests pass; 4 verification tests require a sealed evaluation bundle that is not published. CI runs the product tests with the sealed-bundle marker deselected. The optional Qwen2.5-3B-Instruct Q4_K_M model is [available from Hugging Face](https://huggingface.co/bartowski/Qwen2.5-3B-Instruct-GGUF/blob/main/Qwen2.5-3B-Instruct-Q4_K_M.gguf); verify SHA-256 `9c9f56a391a3abbd5b89d0245bf6106081bcc3173119d4229235dd9d23253f94`. Model weights are not included.
 
-## Pipeline
+## Data collection protocol (N1?N6)
+
+The Compose kit was piloted once across 12 slots. Status and evidence are reported without a general accuracy claim:
+
+| Check | Status | Summary |
+|---|---|---|
+| N1 ? sealed labels | FAIL | 11 labels were sealed; one slot stopped before label creation |
+| N2 ? measured effect gates | PARTIAL | 8 slots passed, 3 failed a gate, 1 fail-stopped |
+| N3 ? unknown-onset detection | PARTIAL | Online replay, detection latency, and pre-onset false alarms were not evaluated |
+| N4 ? sham control | PASS | Both sham slots had no P1 alert and an empty trace-affected set |
+| N5 ? trace impact | PARTIAL | Aggregate trace audit is descriptive; see the pilot report |
+| N6 ? archive integrity | PASS | All 12 archives and the manifest chain verified |
+
+For the six valid non-sham cases, P1 had Hit@1 5/6 and Hit@3 6/6. The existing snapshot `max_z` values give 4/6 and 6/6 after post-hoc rank extraction. See the [pilot report](collection/pilot-n1n6/PILOT_REPORT_N1_N6.md), [method](collection/protocol/METHOD.md), and [hash inventory](collection/pilot-n1n6/ARCHIVE_SHA256.txt).
+
+## Pipeline and reproducibility
 
 | Stage | Role |
 |---|---|
@@ -60,39 +75,22 @@ python -m pytest src/logrca/tests -q --import-mode=importlib -p no:cacheprovider
 | T2 | Rank root-cause candidates |
 | TP | Estimate affected services |
 | T4 | Explain evidence and propose checks |
-| T3 | Present the result and uncertainty |
+| T3 | Present results and uncertainty |
 
-See [architecture](docs/architecture.md) for the data flow and state handling.
-
-## Reproducibility
-
-The frozen configuration is [FREEZE v1](experiments/logrca-product-freeze-20261209/FREEZE.json). Run `python scripts/verify_freeze.py` before evaluation. The protocol, split definitions, and development result tables are described in [evaluation protocol](docs/evaluation-protocol.md) and [results](docs/results.md). Raw RCAEval data, external holdout labels, and model weights are not distributed.
-
-A Workbench screenshot is not included because no suitable sanitized screenshot was available in this release snapshot.
-
-## Repository map
-
-```text
-src/logrca/       product and Workbench
-scripts/          evaluation and utility scripts
-experiments/      frozen artifacts, preregistrations, aggregate results
-collection/       experimental collection prototype
-bench/            latency/resource benchmarks
-docs/             methods and reproducibility notes
-demo/             example inputs
-```
+The frozen configuration is [FREEZE v1](experiments/logrca-product-freeze-20261209/FREEZE.json). Run `python scripts/verify_freeze.py` before evaluation. See the [evaluation protocol](docs/evaluation-protocol.md), [results](docs/results.md), and [reproducibility notes](docs/reproducibility.md). Raw RCAEval data, external holdout labels, pilot telemetry, and model weights are not distributed.
 
 ## Limitations
 
-- Performance drops on newly observed systems compared with development evaluation.
+- Performance is lower on external systems than on development evaluations.
 - Service graphs can be sparse or incomplete.
-- Raw log text is not a primary learned signal in the frozen ranking model.
-- External labels are limited; the Hotel evaluation has only seven valid cases.
-- The collection kit is a prototype and has not produced official collection results.
+- Hotel v4.1 is a descriptive sample with seven valid cases.
+- The N1?N6 pilot is descriptive; six valid non-sham cases do not establish general performance.
+- N3 online unknown-onset detection was not evaluated.
+- The Compose kit has not been validated on a later campaign. Fixes added from pilot findings are explicitly marked as unverified on a real campaign.
 
 ## Citation and acknowledgements
 
-See [CITATION.cff](CITATION.cff). Author: Trương Anh Kỳ, FPT University. Acknowledgements: TS. Tr?n Thanh Tr?c and TS. Nguy?n S? Th?n.
+See [CITATION.cff](CITATION.cff). Author: Tr??ng Anh K?, FPT University. Acknowledgements: TS. Tr?n Thanh Tr?c and TS. Nguy?n S? Th?n.
 
 ## License
 

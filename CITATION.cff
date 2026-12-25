@@ -1,10 +1,12 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the thesis."
+message: "If you use this software, please cite it."
 title: "LogRCA: Fault Detection and Root-Cause Analysis for Microservice Systems"
 authors:
-  - family-names: K?
-    given-names: Tr??ng Anh
-    affiliation: FPT University
+  - family-names: "K?"
+    given-names: "Tr??ng Anh"
+    affiliation: "FPT University"
 year: 2026
-type: thesis
-institution: FPT University
+type: software
+version: 1.2.0
+date-released: 2026-12-25
+license: MIT

@@ -1,0 +1,170 @@
+{
+  "bootstrap": {
+    "repeats": 10000,
+    "seed": 1305,
+    "unit": "case"
+  },
+  "candidate_rule": "all service entities with mapped metric telemetry in that case snapshot",
+  "case_level_records_included": false,
+  "cohort": {
+    "invalid": 1,
+    "not_run": 17,
+    "registered": 25,
+    "scoring_input_available": 7,
+    "scoring_input_missing": 0,
+    "valid": 7
+  },
+  "dataset": "Hotel Reservation v4.1",
+  "freeze_sha256": "83105469ace4b8325c0bab8afb8393abc4b985440e68d042207c47a94529c2f5",
+  "interpretation": "descriptive, small sample; not a generalization claim",
+  "labels_opened": true,
+  "metrics": {
+    "max_z": {
+      "ci95": {
+        "hit1": {
+          "high": 0.5714285714285714,
+          "low": 0.0,
+          "valid_replicates": 10000
+        },
+        "hit3": {
+          "high": 1.0,
+          "low": 0.5714285714285714,
+          "valid_replicates": 10000
+        },
+        "mrr": {
+          "high": 0.7857142857142857,
+          "low": 0.32633053221288516,
+          "valid_replicates": 10000
+        },
+        "mrr_at_5": {
+          "high": 0.7857142857142857,
+          "low": 0.3095238095238095,
+          "valid_replicates": 10000
+        }
+      },
+      "metrics": {
+        "hit1": 0.2857142857142857,
+        "hit3": 0.8571428571428571,
+        "mrr": 0.5560224089635855,
+        "mrr_at_5": 0.5476190476190476
+      }
+    },
+    "p1": {
+      "ci95": {
+        "accuracy_answered_gamma": {
+          "high": 0.7142857142857143,
+          "low": 0.14285714285714285,
+          "valid_replicates": 10000
+        },
+        "coverage_gamma": {
+          "high": 1.0,
+          "low": 1.0,
+          "valid_replicates": 10000
+        },
+        "hit1": {
+          "high": 0.7142857142857143,
+          "low": 0.14285714285714285,
+          "valid_replicates": 10000
+        },
+        "hit3": {
+          "high": 1.0,
+          "low": 0.5714285714285714,
+          "valid_replicates": 10000
+        },
+        "mrr": {
+          "high": 0.8571428571428571,
+          "low": 0.44285714285714295,
+          "valid_replicates": 10000
+        },
+        "mrr_at_5": {
+          "high": 0.8571428571428571,
+          "low": 0.44285714285714295,
+          "valid_replicates": 10000
+        }
+      },
+      "metrics": {
+        "accuracy_answered_gamma": 0.42857142857142855,
+        "coverage_gamma": 1.0,
+        "hit1": 0.42857142857142855,
+        "hit3": 0.8571428571428571,
+        "mrr": 0.6714285714285715,
+        "mrr_at_5": 0.6714285714285715
+      }
+    },
+    "random": {
+      "ci95": {
+        "hit1": {
+          "high": 0.046257142857142865,
+          "low": 0.04461428571428572,
+          "valid_replicates": 10000
+        },
+        "hit3": {
+          "high": 0.13788571428571428,
+          "low": 0.13534285714285715,
+          "valid_replicates": 10000
+        },
+        "mrr": {
+          "high": 0.16887067702247904,
+          "low": 0.16750315944148486,
+          "valid_replicates": 10000
+        },
+        "mrr_at_5": {
+          "high": 0.10502166666666667,
+          "low": 0.10323069047619048,
+          "valid_replicates": 10000
+        }
+      },
+      "metrics": {
+        "hit1": 0.045414285714285706,
+        "hit3": 0.13654285714285713,
+        "mrr": 0.1681779808228653,
+        "mrr_at_5": 0.10408404761904762
+      }
+    }
+  },
+  "paired_p1_minus_baseline": {
+    "max_z": {
+      "hit1": {
+        "high": 0.42857142857142855,
+        "low": 0.0,
+        "point": 0.14285714285714285,
+        "valid_replicates": 10000
+      },
+      "hit3": {
+        "high": 0.0,
+        "low": 0.0,
+        "point": 0.0,
+        "valid_replicates": 10000
+      },
+      "mrr": {
+        "high": 0.2582633053221289,
+        "low": 0.020168067226890758,
+        "point": 0.115406162464986,
+        "valid_replicates": 10000
+      }
+    },
+    "random": {
+      "hit1": {
+        "high": 0.6696296428571429,
+        "low": 0.09698571428571431,
+        "point": 0.38315714285714286,
+        "valid_replicates": 10000
+      },
+      "hit3": {
+        "high": 0.8644285714285714,
+        "low": 0.4346428571428572,
+        "point": 0.7206,
+        "valid_replicates": 10000
+      },
+      "mrr": {
+        "high": 0.6895506437704514,
+        "low": 0.274492384091902,
+        "point": 0.5032505906057062,
+        "valid_replicates": 10000
+      }
+    }
+  },
+  "predictions_sha256": "2fa6768cde5c63ade6bfafb18b3c0b2da5ca3413a44aae7d81f502e538bec236",
+  "schema": "logrca.public-result-summary.v1",
+  "scorer_sha256": "0ab65f387c419d93e055f3947542a6eb5449b0d91b8671cb8184089ad687b5ab"
+}

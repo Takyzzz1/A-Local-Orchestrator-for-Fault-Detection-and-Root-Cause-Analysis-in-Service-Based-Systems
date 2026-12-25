@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 ? 2026-12-25
+
+- Added the Compose N1?N6 collection kit, its preregistration/amendment record, a descriptive pilot report, aggregate summary, and public archive hashes. Pilot telemetry, archives, and labels are not included.
+- Added the Hotel v4.1 FREEZE v1 aggregate summary with case-level target and fault fields removed.
+- Added collection method and results documentation; clarified that the pilot is descriptive and N3 online detection was not evaluated.
+- Added fail-early `age` checking, target-network-namespace qdisc verification, and retained injection diagnostics. These kit changes have **not been verified on a real campaign**.
+- Added an explicit unimplemented interface for future unknown-onset replay. It produces no pilot result.
+
 ## 1.1.0
 
 - Added external holdout summaries and a warm-call latency/resource benchmark.

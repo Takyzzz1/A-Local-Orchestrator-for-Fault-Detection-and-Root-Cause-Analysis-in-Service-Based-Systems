@@ -1,0 +1,35 @@
+{
+  "archive_count": 12,
+  "contains_case_level_labels": false,
+  "contains_onset_values": false,
+  "descriptive_valid_non_sham": {
+    "max_z_existing_snapshot_post_hoc": {
+      "hit_at_1": "4/6",
+      "hit_at_3": "6/6"
+    },
+    "n": 6,
+    "p1": {
+      "hit_at_1": "5/6",
+      "hit_at_3": "6/6"
+    }
+  },
+  "final_case_manifest_sha256": "d0dcc12bc1150a8483886a2089aeb1cec8b0fba6a890f570a0e8a4ef09b4b4ec",
+  "final_manifest_chain_sha256": "97b6f1f8dcfa57c1913ee6f97ac4a1ae8f39b7725c4f9208d738cf59512cada8",
+  "n1": "FAIL",
+  "n2": "PARTIAL",
+  "n3": "PARTIAL",
+  "n4": "PASS",
+  "n5": "PARTIAL",
+  "n6": "PASS",
+  "prediction_manifest_sha256": "141990f9da62994d10a97d0995b0c58239b2c093434e782879f81af3421376c9",
+  "schema": "logrca.pilot-summary.v1",
+  "score_output_sha256": "681e503bff4b3543081eb16b5a4376280e56f1d830a2777576c3b0c7004150b2",
+  "slot_count": 12,
+  "slot_outcomes": {
+    "fail_stop": 1,
+    "gate_invalid": 3,
+    "gate_valid": 8
+  },
+  "status": "descriptive pilot; not a general accuracy estimate",
+  "unknown_onset_t1_replay": "not evaluated"
+}

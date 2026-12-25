@@ -1,0 +1,20 @@
+﻿# Linux/amd64 registry manifest digests resolved 2026-12-24; verified with docker buildx imagetools inspect.
+DeathStarBench.source=delimitrou/DeathStarBench@6ecb09706140f8730b5385c08f1386c654c3c526
+jaegertracing/all-in-one:1.41.0@sha256:835018cf270ddbad2fe1eaa13cbfb14edef83d029818c681b6336c70e8aa91db
+prom/prometheus:v2.55.1@sha256:2659f4c2ebb718e7695cb9b25ffa7d6be64db013daba13e05c875451cf51b0d3
+gcr.io/cadvisor/cadvisor:v0.49.1@sha256:3cde6faf0791ebf7b41d6f8ae7145466fed712ea6f252c935294d2608b1af388
+hashicorp/consul:latest@sha256:a88c5e1c766c8060c70310127b045ab9073b97e7bbeb81da63906c8e23738e04
+mongo:5.0@sha256:41108d183e972dcbf98d09ed83f6cfc89a471a3f15d06f9d64a95e45d9db8dd2
+memcached:latest@sha256:7556bda7586467eb8af585e31bb15d105885ca3aab93e4f60c05178e3ca733ea
+ghcr.io/alexei-led/pumba:latest@sha256:11ed15538c7ec688628e2f53917d949e8c16418c146742731c3030ef276b6057
+ghcr.io/alexei-led/stress-ng:0.20.01@sha256:6f5de54261666970ce98abb2d710b6337c44575cd31c5886c63745323a7c12a2 = pinned cg-inject source only; do not use its stress-ng binary
+stress-ng-in-pumba=0.22.02 static linux/amd64; sha256:3323dec98d22bbf94814e484c23ea1755bad0454d9edcf6ded1d21bc90662460
+ghcr.io/alexei-led/pumba-alpine-nettools:latest@sha256:02a82ce2d64796dbf08fd1277c223eae5b9c9610337ddcb8417da01038cb43a6
+hotel-reservation=local-build; record docker image inspect digest after build; source fixed by DeathStarBench commit above
+wrk2=giltene/wrk2@44a94c17d8e6a0bac8559b53da76848e430cb7a7
+wrk2-build-base=ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
+netem-helper=local-build; base alpine:3.21@sha256:bc21487101ae47172509130ee1092cc273a831968d64b617776d1f69c81e42ab
+stress-ng=0.22.02; static_linux_amd64_sha256=3323dec98d22bbf94814e484c23ea1755bad0454d9edcf6ded1d21bc90662460
+logrca/wrk2:source-pinned=sha256:30f68640d1842b15fc2abf2b873f31133f2b4521c3febae7816d4f5f05dabcf4
+logrca/pumba-stress:0.22.02-local=sha256:ca16fcd7be5a8a25b72b0f0fe66cae1924080972715e02d4a9b03b6440cb04db
+pumba-stress-runtime=stress-ng 0.22.02 static linux/amd64; sha256:3323dec98d22bbf94814e484c23ea1755bad0454d9edcf6ded1d21bc90662460

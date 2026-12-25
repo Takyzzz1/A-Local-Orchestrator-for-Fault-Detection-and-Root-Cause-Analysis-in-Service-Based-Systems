@@ -26,5 +26,9 @@ jobs:
         env:
           PYTHONPATH: src:scripts
         run: python -m pytest src/logrca/tests -m "not requires_sealed_bundle" -q --import-mode=importlib -p no:cacheprovider
+      - name: Collection kit tests
+        env:
+          PYTHONPATH: .:src:scripts
+        run: python -m pytest collection/kit/tests -q --import-mode=importlib -p no:cacheprovider
       - name: Verify frozen files
         run: python scripts/verify_freeze.py

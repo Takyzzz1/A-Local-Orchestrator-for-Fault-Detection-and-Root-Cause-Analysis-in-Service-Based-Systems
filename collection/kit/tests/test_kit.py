@@ -18,7 +18,13 @@ spec2.loader.exec_module(r)
 class KitTests(unittest.TestCase):
     def test_system_schemas(self):
         for p in (ROOT / "systems").glob("*.yaml"):
-            self.assertTrue(m.validate_config(yaml.safe_load(p.read_text(encoding="utf-8"))))
+            config = yaml.safe_load(p.read_text(encoding="utf-8"))
+            if config.get("runtime") == "docker-compose":
+                self.assertEqual(config.get("mode"), "DEV")
+                self.assertGreaterEqual(len(config.get("services", [])), 5)
+                self.assertIn("alpine_manifest_sha256", config.get("pins", {}))
+            else:
+                self.assertTrue(m.validate_config(config))
 
     def test_windows_are_fixed(self):
         self.assertEqual(

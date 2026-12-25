@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "logrca"
-version = "1.0.0"
+version = "1.2.0"
 description = "Local Workbench for fault detection and root-cause analysis in microservice systems"
 requires-python = ">=3.11"
 authors = [{name = "Trương Anh Kỳ"}]
